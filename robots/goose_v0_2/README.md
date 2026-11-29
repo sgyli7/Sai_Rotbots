@@ -1,6 +1,63 @@
 <div align="center">
 
-# Goose V0.2 (`assembly_finish_005`)
+# Goose V0.3R3 — Digital Prototype Preview
+
+**Interactive Long-Neck Biped with Parallel Four-Bar Gripping Beak · 280 mm Hip Stance · 18 Active DOF**
+
+[![Prototype](https://img.shields.io/badge/Goose_V0.3R3-Digital_Prototype-FF6A13?style=for-the-badge)](#r3-technical-poster)
+[![Mass](https://img.shields.io/badge/21--Body_MCI-16.348_kg-454952?style=for-the-badge)](evidence/v03r3_20261130/showcase_receipt.json)
+[![EVT](https://img.shields.io/badge/Hardware-EVT_Hold-F5C724?style=for-the-badge&logoColor=black)](#r3-validation)
+
+[Technical Poster](#r3-technical-poster) ·
+[Studio Colorways](#r3-studio-colorways) ·
+[Motion and Validation](#r3-validation) ·
+[Assembly Finish 005](#assembly-finish-005) ·
+[Historical Lineage](#historical-lineage)
+
+</div>
+
+---
+
+<a id="r3-technical-poster"></a>
+## 🖼️ V0.3R3 Technical Poster
+
+[![Goose V0.3R3 4K technical poster](images/v03r3_20261130/goose_v03r3_flagship_poster.png)](images/v03r3_20261130/goose_v03r3_flagship_poster.png)
+
+The studio views use the frozen R3 CAD with the original shoe geometry. The three poses show standing, **54.0 mm** of right-foot clearance, and **197.001 mm** of flat-foot brooding, each taken from a recorded simulation frame.
+
+<a id="r3-studio-colorways"></a>
+## 🎨 005-Inspired Studio Colorways
+
+Sky, Graphite, Warm Cream and Lavender use the published [005 palette](configs/microduck_four_colorways_005.json). Each finish continues across the thigh shells and knee covers. The dark mechanical pieces retain their neutral finishes.
+
+![Goose V0.3R3 four-colorway lineup](images/v03r3_20261130/goose_v03r3_four_colorways_squad.png)
+
+| Sky | Graphite | Warm Cream | Lavender |
+|---|---|---|---|
+| [`#6BC4E8`](images/v03r3_20261130/goose_v03r3_theme_sky.png) | [`#454952`](images/v03r3_20261130/goose_v03r3_theme_graphite.png) | [`#F2E5CF`](images/v03r3_20261130/goose_v03r3_theme_cream.png) | [`#B69CE2`](images/v03r3_20261130/goose_v03r3_theme_lavender.png) |
+
+[Four finishes and three poses](images/v03r3_20261130/goose_v03r3_color_pose_matrix.png) · [Warm Cream motion triptych](images/v03r3_20261130/goose_v03r3_brooding_triptych.png) · [Source and render receipt](evidence/v03r3_20261130/showcase_receipt.json)
+
+<a id="r3-validation"></a>
+## 📊 V0.3R3 Motion and Validation
+
+| Current R3 check | Recorded result |
+|---|---|
+| Native assembly and inertia | 953 occurrences, 1,659 solids, 21 bodies, 16.348 kg nominal, 16.748 kg pressure case |
+| Brooding and return to stand | Numeric CPU **4/4** and GB10 **4/4** |
+| Single-foot transfer | CPU **4/8** and GB10 **8/8** at the +10 mm lift setting |
+| Beak grasp and static tow preposes | Numeric **24/24** grip/release and **2/2** ±38 N static preposes |
+| Runtime diagnostics | CPU and GB10 three-process checkpoint replay bit-exact. GB10 timed throughput **329.73 world physics steps/s** across 32 environments |
+
+**SaiLab training admission is held.** Four CPU light-load transfers exceeded 15 mm of return-to-stand drift. Native checks also found cross-knee fastener interference in the motion traces. **Hardware EVT is held.** The frozen exterior views retain the visible ankle XT30 leads while harness termination and strain relief are pending.
+
+---
+
+<a id="assembly-finish-005"></a>
+
+<div align="center">
+
+## Goose V0.2 (`assembly_finish_005`)
 
 **Interactive Long-Neck Biped with Parallel Four-Bar Gripping Beak · 310 mm Widened Stance · 18 Active DOF**
 

@@ -4,11 +4,13 @@
 
 **Open-Source Embodied Robotics Engineering — Interactive Bipeds, Dual-Arm Humanoids & Wheel-Leg Cargo Platforms**
 
+[![Goose V0.3R3](https://img.shields.io/badge/Goose_V0.3R3-Prototype_Preview-FF6A13?style=for-the-badge)](robots/goose_v0_2/README.md)
 [![Goose V0.2](https://img.shields.io/badge/Goose_V0.2-assembly__finish__005_Verified-845EC2?style=for-the-badge)](robots/goose_v0_2/README.md)
 [![SaiLab GPU](https://img.shields.io/badge/SaiLab_GPU-1,330_world--steps%2Fs-F9C80E?style=for-the-badge&logoColor=black)](robots/goose_v0_2/models/full/goose_v02_005_exterior_roles_v1/)
 [![6L PCB DRC](https://img.shields.io/badge/Env_PCB-0_DRC_Violations-2ECC71?style=for-the-badge)](robots/goose_v0_2/hardware/closeout_20261125/environment_board_eda_fab_release_003/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge)](LICENSE)
 
+[Goose V0.3R3](#goose-v03r3) ·
 [Goose V0.2](#goose-v02) ·
 [Gorilla V0.1](#gorilla-v01) ·
 [Goose V0.1](#goose-v01) ·
@@ -20,17 +22,32 @@
 
 ---
 
-面向真实世界互动与任务的开源机器人工程。仓库由 `Sai_Agent_001` 直接改名（保留完整提交历史、Goose V0.1 与旧版本发布），现统一维护五款机器人平台：从旗舰互动双足 **Goose V0.2**、探索性 2.65 m 双足双手 **Gorilla V0.1**、长颈衔取原型 **Goose V0.1**，到轮腿载货机器人 **Sai_Agent_002** 与保留原装对夹皮带的 **Sai_Agent_001**。
+面向真实世界互动与任务的开源机器人工程。仓库由 `Sai_Agent_001` 直接改名（保留完整提交历史、Goose V0.1 与旧版本发布），现统一维护五款机器人平台：从旗舰互动双足 **Goose V0.2 / V0.3R3**、探索性 2.65 m 双足双手 **Gorilla V0.1**、长颈衔取原型 **Goose V0.1**，到轮腿载货机器人 **Sai_Agent_002** 与保留原装对夹皮带的 **Sai_Agent_001**。
 
 ## 🤖 Robot Family Overview
 
 | Robot ID | Stage & Role | Key Mechanism / Highlights | Dedicated Page |
 |---|---|---|---|
-| **`goose_v0_2`** | **Flagship Digital Hardware Closeout (`assembly_finish_005`)** | 18.768 kg · 18 active DOF · 310 mm stance · Al 7075-T6 anchored hip bridge (`opt_b2_r2`, 8/8 FEA gates PASS) · 0-DRC 6L PCB · 43-collider SaiLab GPU bundle (`1,330.2 world-steps/s`) · MicroDuck 4-Colorway Theme | **[Goose V0.2 →](robots/goose_v0_2/README.md)** |
+| **`goose_v0_2`** | **V0.3R3 digital prototype preview** | 16.348 kg nominal · 18 active DOF · 280 mm hip stance · four studio finishes · [V0.2 verified 005 baseline](#goose-v02) | **[Goose →](robots/goose_v0_2/README.md)** |
 | **`Goose_V0.1`** | Long-neck interactive biped prototype | Parallel four-bar gripping beak (`Untitled Goose Game` × `MicroDuck`); 11-collider Sim2Sim task proxy (MuJoCo + Rapier) & initial training checkpoint | **[Goose V0.1 →](robots/Goose_V0.1/README.md)** |
 | **`gorilla_v0_1`** | Exploratory 2.65 m biped & dual-arm layout | AA3 four-view appearance baseline; C15 segmented-foot (forefoot/arch/heel) stage, physical gates open | **[Gorilla V0.1 →](robots/gorilla_v0_1/README.md)** |
 | **`Sai_Agent_002`** | Flat-bed wheel-leg cargo platform | Front SO101 arm + four wheel-legs + continuous flat open cargo bay (contact-only passive transport, Godot 4.7.2 ready) | **[Sai_Agent_002 →](robots/Sai_Agent_002/README.md)** |
 | **`Sai_Agent_001`** | Original wheel-leg platform *(default `--robot`)* | Preserved original powered opposed cargo pads and belt clamping mechanism (Godot 4.7.2 ready) | **[Sai_Agent_001 →](robots/Sai_Agent_001/README.md)** |
+
+---
+
+<a id="goose-v03r3"></a>
+## 🪿 Goose V0.3R3 — Digital Prototype Preview
+
+Goose V0.3R3 pairs a **280 mm hip stance** with a **16.348 kg nominal mass** and a **197.001 mm flat-foot brooding pose** captured in the simulator. The studio renders use the same frozen geometry across all four finishes.
+
+[![Goose V0.3R3 4K technical poster](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_flagship_poster.png)](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_flagship_poster.png)
+
+![Goose V0.3R3 in Sky, Graphite, Warm Cream and Lavender](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_four_colorways_squad.png)
+
+Sky, Graphite and Lavender carry their own shell finish through the thighs and knee covers. The preview records the current digital prototype. **SaiLab training admission and hardware EVT are held.**
+
+[Goose project page](robots/goose_v0_2/README.md) · [Four finishes and three poses](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_color_pose_matrix.png) · [Source and render receipt](robots/goose_v0_2/evidence/v03r3_20261130/showcase_receipt.json)
 
 ---
 
