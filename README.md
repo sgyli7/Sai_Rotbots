@@ -39,15 +39,15 @@
 <a id="goose-v03r3"></a>
 ## 🪿 Goose V0.3R3 — Digital Prototype Preview
 
-Goose V0.3R3 pairs a **280 mm hip stance** with a **16.348 kg nominal mass** and a **197.001 mm flat-foot brooding pose** captured in the simulator. The studio renders use the same frozen geometry across all four finishes.
+Goose pairs a long, articulated neck with a four-bar gripping beak. The published R3 model has a **280 mm hip stance** and a **16.348 kg nominal mass**. In the simulated brooding pose it lowers its body **197 mm** while keeping both feet flat.
 
-[![Goose V0.3R3 4K technical poster](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_flagship_poster.png)](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_flagship_poster.png)
+[![Goose V0.3R3 studio poster with Warm Cream, Harbor, Graphite and Iris](robots/goose_v0_2/images/v03r3_graphic_20261212/goose_v03r3_flagship_poster.png)](robots/goose_v0_2/images/v03r3_graphic_20261212/goose_v03r3_flagship_poster.png)
 
-![Goose V0.3R3 in Sky, Graphite, Warm Cream and Lavender](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_four_colorways_squad.png)
+**Warm Cream** keeps the original ivory shell and tangerine feet. **Harbor**, **Graphite** and **Iris** pair two-tone shells with coral, amber and apricot bills. The head and chest stay clear, with small graphics on the flanks and heels.
 
-Sky, Graphite and Lavender carry their own shell finish through the thighs and knee covers. The preview records the current digital prototype. **SaiLab training admission and hardware EVT are held.**
+[![Goose in Harbor blue and coral, Graphite and amber, Warm Cream and tangerine, and Iris violet and apricot](robots/goose_v0_2/images/v03r3_graphic_20261212/goose_v03r3_four_colorways_squad.png)](robots/goose_v0_2/README.md#r3-studio-colorways)
 
-[Goose project page](robots/goose_v0_2/README.md) · [Four finishes and three poses](robots/goose_v0_2/images/v03r3_20261130/goose_v03r3_color_pose_matrix.png) · [Source and render receipt](robots/goose_v0_2/evidence/v03r3_20261130/showcase_receipt.json)
+[Goose project page](robots/goose_v0_2/README.md) · [Four finishes in three poses](robots/goose_v0_2/images/v03r3_graphic_20261212/goose_v03r3_color_pose_matrix.png) · [Render sources](robots/goose_v0_2/evidence/v03r3_graphic_20261212/showcase_receipt.json) · [Prototype validation and open hardware work](robots/goose_v0_2/README.md#r3-validation)
 
 ---
 

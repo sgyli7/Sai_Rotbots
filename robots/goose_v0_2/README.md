@@ -8,7 +8,7 @@
 [![Mass](https://img.shields.io/badge/21--Body_MCI-16.348_kg-454952?style=for-the-badge)](evidence/v03r3_20261130/showcase_receipt.json)
 [![EVT](https://img.shields.io/badge/Hardware-EVT_Hold-F5C724?style=for-the-badge&logoColor=black)](#r3-validation)
 
-[Technical Poster](#r3-technical-poster) ·
+[Studio Poster](#r3-technical-poster) ·
 [Studio Colorways](#r3-studio-colorways) ·
 [Motion and Validation](#r3-validation) ·
 [Assembly Finish 005](#assembly-finish-005) ·
@@ -19,29 +19,35 @@
 ---
 
 <a id="r3-technical-poster"></a>
-## 🖼️ V0.3R3 Technical Poster
+## 🖼️ V0.3R3 Studio Poster
 
-[![Goose V0.3R3 4K technical poster](images/v03r3_20261130/goose_v03r3_flagship_poster.png)](images/v03r3_20261130/goose_v03r3_flagship_poster.png)
+[![Goose V0.3R3 studio colorways and motion in 4K](images/v03r3_graphic_20261212/goose_v03r3_flagship_poster.png)](images/v03r3_graphic_20261212/goose_v03r3_flagship_poster.png)
 
 The studio views use the frozen R3 CAD with the original shoe geometry. The three poses show standing, **54.0 mm** of right-foot clearance, and **197.001 mm** of flat-foot brooding, each taken from a recorded simulation frame.
 
 <a id="r3-studio-colorways"></a>
-## 🎨 005-Inspired Studio Colorways
+## 🎨 Studio Colorways
 
-Sky, Graphite, Warm Cream and Lavender use the published [005 palette](configs/microduck_four_colorways_005.json). Each finish continues across the thigh shells and knee covers. The dark mechanical pieces retain their neutral finishes.
+**Warm Cream** retains the original ivory and tangerine finish. The three new colorways use a lighter upper shell and a deeper tone on the thighs and knee covers. Each has a solid-color head and a contrasting bill.
 
-![Goose V0.3R3 four-colorway lineup](images/v03r3_20261130/goose_v03r3_four_colorways_squad.png)
+[![Harbor, Graphite, Warm Cream and Iris in the same studio pose](images/v03r3_graphic_20261212/goose_v03r3_four_colorways_squad.png)](images/v03r3_graphic_20261212/goose_v03r3_four_colorways_squad.png)
 
-| Sky | Graphite | Warm Cream | Lavender |
+| [Harbor](images/v03r3_graphic_20261212/goose_v03r3_theme_harbor.png) | [Graphite](images/v03r3_graphic_20261212/goose_v03r3_theme_graphite.png) | [Warm Cream](images/v03r3_20261130/goose_v03r3_theme_cream.png) | [Iris](images/v03r3_graphic_20261212/goose_v03r3_theme_iris.png) |
 |---|---|---|---|
-| [`#6BC4E8`](images/v03r3_20261130/goose_v03r3_theme_sky.png) | [`#454952`](images/v03r3_20261130/goose_v03r3_theme_graphite.png) | [`#F2E5CF`](images/v03r3_20261130/goose_v03r3_theme_cream.png) | [`#B69CE2`](images/v03r3_20261130/goose_v03r3_theme_lavender.png) |
+| Blue + coral | Charcoal + amber | Ivory + tangerine | Violet + apricot |
 
-[Four finishes and three poses](images/v03r3_20261130/goose_v03r3_color_pose_matrix.png) · [Warm Cream motion triptych](images/v03r3_20261130/goose_v03r3_brooding_triptych.png) · [Source and render receipt](evidence/v03r3_20261130/showcase_receipt.json)
+The chest stays clear. A small SAI wordmark sits behind each hip. The shoes pair a diagonal heel stripe with two short bars above the sole. Graphite uses lime trim and Iris uses mint.
+
+![Close-ups of the plain blue head, the SAI lettering behind the hip and the graphite heel stripe](images/v03r3_graphic_20261212/goose_v03r3_finish_details.png)
+
+[Four finishes in three poses](images/v03r3_graphic_20261212/goose_v03r3_color_pose_matrix.png) · [Warm Cream in motion](images/v03r3_20261130/goose_v03r3_brooding_triptych.png) · [Paint specifications](configs/goose_v03r3_graphic_finishes.json) · [Vector artwork](source/v03r3_graphic_20261212) · [Render sources](evidence/v03r3_graphic_20261212/showcase_receipt.json) · [Visual review](evidence/v03r3_graphic_20261212/visual_review.json)
+
+The studio edition changes materials only. All four finishes use the same R3 geometry, camera positions and simulation frames. The [November technical poster](images/v03r3_20261130/goose_v03r3_flagship_poster.png) and [original R3 palette](images/v03r3_20261130/goose_v03r3_four_colorways_squad.png) remain available for comparison.
 
 <a id="r3-validation"></a>
 ## 📊 V0.3R3 Motion and Validation
 
-| Current R3 check | Recorded result |
+| Published R3 snapshot · November 2026 | Recorded result |
 |---|---|
 | Native assembly and inertia | 953 occurrences, 1,659 solids, 21 bodies, 16.348 kg nominal, 16.748 kg pressure case |
 | Brooding and return to stand | Numeric CPU **4/4** and GB10 **4/4** |
@@ -49,7 +55,7 @@ Sky, Graphite, Warm Cream and Lavender use the published [005 palette](configs/m
 | Beak grasp and static tow preposes | Numeric **24/24** grip/release and **2/2** ±38 N static preposes |
 | Runtime diagnostics | CPU and GB10 three-process checkpoint replay bit-exact. GB10 timed throughput **329.73 world physics steps/s** across 32 environments |
 
-**SaiLab training admission is held.** Four CPU light-load transfers exceeded 15 mm of return-to-stand drift. Native checks also found cross-knee fastener interference in the motion traces. **Hardware EVT is held.** The frozen exterior views retain the visible ankle XT30 leads while harness termination and strain relief are pending.
+The [November validation record](evidence/v03r3_20261130/showcase_receipt.json) held training admission for this snapshot. Four CPU light-load transfers exceeded 15 mm of return-to-stand drift. Native checks also found cross-knee fastener interference in the motion traces. **Hardware EVT remains on hold.** The exterior views retain the visible ankle XT30 leads. This color update leaves the simulation package and validation results unchanged.
 
 ---
 

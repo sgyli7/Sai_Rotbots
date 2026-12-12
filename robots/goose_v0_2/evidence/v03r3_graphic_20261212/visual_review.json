@@ -1,0 +1,54 @@
+{
+  "product": "Goose V0.3R3",
+  "date": "2026-12-12",
+  "purpose": "Compare three contrasting finishes with the original Warm Cream flagship on identical registered R3 geometry and simulated poses.",
+  "verdict": "pass_for_studio_color_preview",
+  "maturity": "Digital material and graphics preview on the published November R3 exterior",
+  "receipt_sha256": "40fb74108670c9b6bf0696114a6f035c51555253a2c9c6db465bdfd2c1c7e879",
+  "source_commit": "db853a42c06afdf2059a4c9c8ec799a231d4bf99",
+  "review_gate_sha256": "b59523fa0927f6c137b646b14f277fcf4c41f33d6396a3e249ae7605e84ec600",
+  "previous_proof_receipt_sha256": "bc76bd2a0771b87b14681ba1bef722b475cd7c8cf61445e5ecd08d5ebc5fc2e8",
+  "reviewed_set": "54 new Blender renders and 18 inherited Warm Cream frames at 1600 × 1600. Three poses, six cameras per pose. Seven GitHub images inspected separately.",
+  "design_reference": {
+    "url": "https://www.artstation.com/artwork/5Wmm1g",
+    "use": "Color blocking and scale of small industrial markings. Original Goose vector artwork. No imported artwork or geometry."
+  },
+  "feedback": "Applied requests for plain heads, clear chests, smaller markings, revised bill colors and the existing Warm Cream appearance. Publication authorized. The final palette selection is the designer's.",
+  "checks": {
+    "form": {
+      "verdict": "pass",
+      "evidence": "Side and three-quarter views preserve the long neck, horizontal tapered body, side-mounted legs and rounded feet. Color changes follow the existing articulation."
+    },
+    "continuity": {
+      "verdict": "pass",
+      "evidence": "Moved the lettering aft of the torso split. Checked both flanks, the rear wrap and the heel stripe ending at the welt. Dark inboard hardware remains visible through the original openings."
+    },
+    "subtraction": {
+      "verdict": "pass",
+      "evidence": "Removed the chest numerals, front badge and fine print. Removed head decals and stripes. Replaced the lime and mint bills with amber and apricot. Kept the small flank signature, knee index and paired shoe bars."
+    },
+    "coverage": {
+      "verdict": "pass",
+      "evidence": "Checked front, front three-quarter, right side, rear three-quarter, left inboard and underside for standing, one-foot support and brooding. Both thigh shells and knee caps follow each finish. Folding naturally occludes part of the tail signature. The original ankle leads are visible at low angles."
+    },
+    "truth": {
+      "verdict": "pass",
+      "evidence": "The original CAD, MCI, studio plan, source meshes, inherited images, per-frame hashes and published images are bound by showcase_receipt.json. Product images use registered solve poses. The detail strip uses crops of those renders."
+    },
+    "function": {
+      "verdict": "pass",
+      "evidence": "Material-only scope. Graphics use object-space coordinates on the original mesh groups, preserving the original joints, shoe contact shapes, motion data, camera poses and control package."
+    }
+  },
+  "engineering_disposition": "No hardware approval. Original exposed ankle lead ends, shell and service openings remain in the geometry. The separate engineering candidate is outside this artwork. No changes to the active SaiLab package.",
+  "open_engineering": [
+    "Complete structural load, power and harness qualification before powered hardware use.",
+    "Check ink, masking, gloss, wear and color matching on physical samples before specifying production finishes."
+  ],
+  "reproduction": {
+    "public_verification": "node scripts/diagnostics/publish_goose_v03r3_studio.mjs --verify",
+    "authoring_environment": "Blender 4.0.2 EEVEE, 64 samples, AgX Punchy, librsvg 2.58, DejaVu Sans and Noto Sans. Rebuilding requires the original registered CAD workspace, its studio helper files and the 18 Warm Cream studio originals.",
+    "render": "blender -b --factory-startup --python-exit-code 2 -P scripts/models/render_goose_v03r3_graphic.py -- --out artifacts/goose_v0_2/v03r3_graphic_20261212/studio_release",
+    "compose": "node scripts/diagnostics/publish_goose_v03r3_studio.mjs --build"
+  }
+}
