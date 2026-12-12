@@ -88,3 +88,20 @@ quaternion normalization. Inherited changes and this variant's scope are listed
 in `LOCAL_CHANGES.md` and `GOOSE_CONTACT_CHANGES.md`. The standalone receiver's
 Goose tree, SI conversion and actuator boundary derive from the project's existing
 Sai_Lab/Bevy_Sim2Sim Goose implementation; existing production modules are untouched.
+
+## Gorilla V0.2 · V10 Frame
+
+The knee packaging study incorporates two principal solids of the CubeMars
+[RI115-PH KV40 connector model](https://www.cubemars.com/product/ri115-ph-kv40-potting-frameless-torque-motor.html)
+at each of four mounts. The input STEP has SHA-256
+`eb707e5e75dc8e4396dfeba39804f20f1015753d055cf0f273f1b131e5ce308e`.
+Each placement is rigid, omitting separate tiny print bodies. The visual
+versions tessellate the solids and the smaller preview also simplifies them.
+The original download archive is excluded. CubeMars retains its rights to
+the supplier geometry. This project's license grants no rights in that material,
+and no endorsement or independent redistribution permission is claimed.
+
+The [component register](robots/gorilla_v0_2/evidence/v10_frame/parts.csv)
+identifies the eight entries as `supplier_step`. Other purchased items shown
+as nominal envelopes represent space allocations. The five dimensional IMU
+and mounting references come from the project's Goose R3 fit study.

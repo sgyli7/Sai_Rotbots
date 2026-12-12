@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import struct
 import subprocess
 import tomllib
 import xml.etree.ElementTree as ET
@@ -20,6 +21,33 @@ from sai_agent.legacy_crawl import CrawlTransport
 
 def _sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_gorilla_frame_preview(root):
+    """Load the catalogued visual GLB without optional CAD or mesh dependencies."""
+    entry = robot_catalog(root)['gorilla_v0_2']
+    folder = model_root('gorilla_v0_2', root) / 'full' / 'v10_frame'
+    assert entry['current_candidate'] == folder.name
+    assert not any(entry[k] for k in ('godot_supported', 'bevy_acceptance',
+                                      'policy_included', 'training_recommended'))
+    asset = root / entry['current_model']
+    assert asset == folder / 'preview.glb'
+    info = json.loads(asset.with_suffix('.json').read_text())
+    assert info['robot_id'] == 'gorilla_v0_2' and info['units'] == 'm'
+    assert info['revision'] == folder.name and info['preview_sha256'] == _sha256(asset)
+    with asset.open('rb') as stream:
+        magic, version, length, size, kind = struct.unpack('<4sIII4s', stream.read(20))
+        assert (magic, version, length, kind) == (b'glTF', 2, asset.stat().st_size, b'JSON')
+        scene = json.loads(stream.read(size))
+        payload, kind = struct.unpack('<I4s', stream.read(8))
+        assert kind == b'BIN\0' and stream.tell() + payload == length
+    assert len(scene['meshes']) == info['meshes'] == 1034
+    assert {node['mesh'] for node in scene['nodes'] if 'mesh' in node} == set(range(1034))
+    assert all('uri' not in buf for buf in scene['buffers'])
+    indices = sum(scene['accessors'][prim['indices']]['count']
+                  for mesh in scene['meshes'] for prim in mesh['primitives'])
+    assert indices == 3 * info['triangles']
+    return scene
 
 
 def _check_gorilla_model(contract, model):
@@ -253,6 +281,8 @@ def main():
         print(f'{robot_id}: installed models, default/experimental policies and cargo passed')
     CrawlTransport()
     catalog = robot_catalog(root)
+    check_gorilla_frame_preview(root)
+    print('gorilla_v0_2: installed V10 Frame visual GLB and metadata passed')
     gorilla = catalog['gorilla_v0_1']
     assert gorilla['godot_supported'] is False and gorilla['bevy_acceptance'] is False
     assert gorilla['policy_included'] is False
