@@ -1,4 +1,4 @@
-[![Sai Robots · Gorilla V10.1 Amber 与 Harbor 蓝 Goose V0.3R3](docs/releases/20261212/sai_robots_amber.jpg)](docs/releases/20261212/sai_robots_amber.jpg)
+[![Sai Robots · Gorilla V10.1 Amber 与 Harbor 蓝 Goose V0.3R3](docs/releases/20261212/sai_robots_amber.png)](docs/releases/20261212/sai_robots_amber.png)
 
 <p align="center">
   <a href="#gorilla-v02"><b>Gorilla</b></a> · <a href="#goose-v03r3"><b>Goose</b></a> · <a href="#quick-start">快速开始</a> · <a href="#archive">历史设计</a>
