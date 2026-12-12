@@ -105,3 +105,20 @@ The [component register](robots/gorilla_v0_2/evidence/v10_frame/parts.csv)
 identifies the eight entries as `supplier_step`. Other purchased items shown
 as nominal envelopes represent space allocations. The five dimensional IMU
 and mounting references come from the project's Goose R3 fit study.
+
+## Gorilla V0.2 · V10.1
+
+The C and Amber assemblies carry forward the same eight CubeMars knee
+placements listed above. Other catalog-based parts use project-authored
+envelopes, and the supplier download archive remains outside the repository.
+
+The V10.1 Amber Blender and GLB files use adapted DG-5F-M short-wrist palm and
+finger meshes from [Tesollo's model repository](https://github.com/tesollodelto/tesollo_model/tree/2ce9aca00945af09bb1ad038f3f509824167119e/dg5f).
+The mesh scale is 1.37. The moving pose, wrist mounts and external covers are
+project study geometry. [Tesollo's BSD 3-Clause notice](robots/gorilla_v0_2/cad/exports/v10_1_service/LICENSE.Tesollo)
+accompanies the published derivatives. The native STEP has no palm or finger
+mesh bodies. Tesollo's rated specifications do not describe the adaptation.
+
+The [Shadow DEX-EE comparison image](robots/gorilla_v0_2/images/v10_1_hands/dexee.png)
+uses the [MuJoCo Menagerie model](https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26/shadow_dexee)
+and carries its [Apache 2.0 license](robots/gorilla_v0_2/images/v10_1_hands/LICENSE.Shadow).

@@ -1,0 +1,4383 @@
+{
+  "scope": "Reopen the field delta from checked native sources. Separate visual-only links.\n\nFor a non-closed visual hand, test whether actual triangle vertices and face\nsamples lie strictly inside the target solid. Do not invent a hand volume.\n Visual witnesses in stationary target coordinates. No closed-volume conclusion from non-watertight meshes.",
+  "source": "ced3417b4303a4401793737e99bd831d6cd41a18d2d768b1542109626143322b",
+  "script": "0cfcf62e86ad4883fe30e51ccfe87bd598e3afe855a7bc8dab0f6d8b45e8744d",
+  "screen_sha256": "e9d0bcabf0fff842d82294fae0ae6deedafef5958cc1ecef29c7dfaeac19dd22",
+  "sources": {
+    "torso_shoulder_truss_brace_R": {
+      "path": "parts/shoulder_fit/torso_shoulder_truss_brace_R.brep",
+      "sha256": "8da385e4576d35430790b39fddac456eaf4582e19b312e3deba47c4d3f276713"
+    },
+    "torso_flank_bulkhead_frame": {
+      "path": "parts/coolant/torso_flank_bulkhead_frame.brep",
+      "sha256": "1a5238fd2c8c9e8bc46ee9249d486df5f8c0fd5e641847cd6aa468655fe46bfe"
+    },
+    "torso_shoulder_truss_brace_L": {
+      "path": "parts/shoulder_fit/torso_shoulder_truss_brace_L.brep",
+      "sha256": "cb9d3d45312ad325b70c25eba59553a11bc0c87cec397b9b3592d52f4c5bfa44"
+    },
+    "torso_shoulder_socket_housing_R": {
+      "path": "revision_c/neutral/native/torso_shoulder_socket_housing_R.brep",
+      "sha256": "cdb76b6f3be8923c400b85cb10514ac8c2b7981eefb1c20fa2612958a1962787"
+    },
+    "torso_shoulder_lock_ring_R": {
+      "path": "parts/shoulder_fit/torso_shoulder_lock_ring_R.brep",
+      "sha256": "73da57714f114beea7e9fd2bb23bd1d320a0952b936e8edfcd02136b488a0b68"
+    },
+    "torso_crown_wing_R": {
+      "path": "revision_c/neutral/native/torso_crown_wing_R.brep",
+      "sha256": "70439325a88064e3262a3466b86750e12ad21fa5564c40b31b1167a7e8627e73"
+    },
+    "torso_shoulder_socket_housing_L": {
+      "path": "revision_c/neutral/native/torso_shoulder_socket_housing_L.brep",
+      "sha256": "e7f270e60623705d125bf42b8a22dca7c8e7c809ef2c91488a97d818aaf9b12d"
+    },
+    "torso_shoulder_lock_ring_L": {
+      "path": "parts/shoulder_fit/torso_shoulder_lock_ring_L.brep",
+      "sha256": "174f9c7f1031df5760824be8b1bc617326399dd5c69121c0fd865f6d1165b5ed"
+    },
+    "torso_crown_wing_L": {
+      "path": "revision_c/neutral/native/torso_crown_wing_L.brep",
+      "sha256": "f6d214b1e2ce1985aab77d3fd335b695f7ed3117b4fce615ffe4f553b1bdee72"
+    },
+    "waist_yaw_titanium_collar": {
+      "path": "parts/waist_fit/waist_yaw_titanium_collar.brep",
+      "sha256": "320af3155a6e57b7ae3b676b94d9d986f63fcf5e7e34b92262ba2b173b75d7f6"
+    },
+    "waist_gimbal_yoke": {
+      "path": "parts/waist_fit/waist_gimbal_yoke.brep",
+      "sha256": "50bfede531e65f6c4d80ffc6a60ec6f35f4d1bd719eb27012e4238105d6533ed"
+    },
+    "rotary_waist_yaw_boss": {
+      "path": "parts/rotary/rotary_waist_yaw_boss.brep",
+      "sha256": "61b027e14049d0010cd9dc386cbd99f4620a8b35ca4242f8437ff0c7805dd436"
+    },
+    "waist_yoke_keeper_0_L": {
+      "path": "parts/waist_fit/waist_yoke_keeper_0_L.brep",
+      "sha256": "a05c45bb45ca921ac9d3915dd8498d77603e58511b022c00176f2759a38964cf"
+    },
+    "waist_yoke_keeper_1_L": {
+      "path": "parts/waist_fit/waist_yoke_keeper_1_L.brep",
+      "sha256": "003a3a35190eb5ebd1216921a0dc881e969cda71cdfdbd905bc9f97c05cf2edb"
+    },
+    "waist_yoke_keeper_0_R": {
+      "path": "parts/waist_fit/waist_yoke_keeper_0_R.brep",
+      "sha256": "f1afdfc985426c26a1be50e115e5d0cacd93c7b928c175648ba093f657b21d4a"
+    },
+    "waist_yoke_keeper_1_R": {
+      "path": "parts/waist_fit/waist_yoke_keeper_1_R.brep",
+      "sha256": "28d990023723beea770b6a43d6e11c85127cbf39c2d415fc16ff6cd6db6a085a"
+    },
+    "waist_pitch_actuator_drum": {
+      "path": "parts/rotary/waist_pitch_actuator_drum.brep",
+      "sha256": "96d05dafc4ed987d029ddf0c5c0037b266d582b9e71e7fb9228d529de8b8e1ce"
+    },
+    "rotary_waist_yaw_spindle": {
+      "path": "parts/rotary/rotary_waist_yaw_spindle.brep",
+      "sha256": "665dcce0e2b8e4ff19a2917369e37152f38d3002aedc2bd7b9c19d8f8cfec2c0"
+    },
+    "waist_pitch_trunnion_cap_R": {
+      "path": "parts/waist_caps/waist_pitch_trunnion_cap_R.brep",
+      "sha256": "63a2d62bab03d30706cd621a94977590967220ee243ed5bcd7032e33419bf786"
+    },
+    "waist_pitch_trunnion_cap_L": {
+      "path": "parts/waist_caps/waist_pitch_trunnion_cap_L.brep",
+      "sha256": "b18ea0f540cdda5ecb8bc156f9cf8d5164a03c19d30b11f3cd3326ff728c389b"
+    },
+    "shoulder_pitch_stator_L": {
+      "path": "parts/shoulder_fit/shoulder_pitch_stator_L.brep",
+      "sha256": "5c96254962fac011abc253d502778d3836125750840bd9ce6f699ced73ca100a"
+    },
+    "shoulder_pitch_lock_ring_L": {
+      "path": "parts/shoulder_fit/shoulder_pitch_lock_ring_L.brep",
+      "sha256": "7b177edb75e8be38da36da4d256fdf59f789d2792ba62a4b8eeb90561c2798a2"
+    },
+    "shoulder_pitch_bronze_washer_L": {
+      "path": "parts/shoulder_fit/shoulder_pitch_bronze_washer_L.brep",
+      "sha256": "11ae57acd71f3d092c1752fc982a009ae83cfde68201d47efbbceb9f2132cb06"
+    },
+    "shoulder_roll_carrier_L": {
+      "path": "parts/shoulder/shoulder_roll_carrier_L.brep",
+      "sha256": "67df251848764ed7b9e54e60024bd0399907e60ed70798864a80530f5bf3ac45"
+    },
+    "shoulder_roll_arch_L": {
+      "path": "revision_c/neutral/native/shoulder_roll_arch_L.brep",
+      "sha256": "77378c3c387e24ecaa39072581904a296b3111f85f8d8ed6c2ab620be3c460fd"
+    },
+    "shoulder_pitch_spline_axle_L": {
+      "path": "parts/shoulder_fit/shoulder_pitch_spline_axle_L.brep",
+      "sha256": "5c4acaf98eced82df10c57955524bc19215265a7f17a8b6eef1d6f45f60572c9"
+    },
+    "shoulder_roll_drum_L": {
+      "path": "parts/shoulder_fit/shoulder_roll_drum_L.brep",
+      "sha256": "dc8a484bee10109c878f3a68fda18a82793e58d08e9b0f4a42215c74f9a4a32b"
+    },
+    "shoulder_roll_drive_hub_L": {
+      "path": "parts/shoulder_fit/shoulder_roll_drive_hub_L.brep",
+      "sha256": "a7d40e83e2376eea968eed26079c5cda64a2753ce176b204f194305f0245d1be"
+    },
+    "arm_roll_motor_L": {
+      "path": "parts/upper/arm_roll_motor_L.brep",
+      "sha256": "65c27fd5dd94ac2c1a33ba00da96e2c8a3b9e6cc8f8b3738c4e75d695da4153b"
+    },
+    "arm_roll_seat_L": {
+      "path": "parts/upper/arm_roll_seat_L.brep",
+      "sha256": "5eeb53da801788ae869cf1daa8bfb06544dcd3d152fab40f9b4710f1bd2b27f8"
+    },
+    "arm_roll_bearing_L": {
+      "path": "parts/upper/arm_roll_bearing_L.brep",
+      "sha256": "64e8d8219e1518c5e5e06c3ced4fa2dd082e2609fc6cb92b047979e135aa28ca"
+    },
+    "arm_roll_reduction_L": {
+      "path": "parts/upper/arm_roll_reduction_L.brep",
+      "sha256": "2eb6722e4d9b26949092918c0afd16e5bc7d1a9b36e9d21c8d7b25beeb4692bc"
+    },
+    "arm_roll_sensor_L": {
+      "path": "parts/upper/arm_roll_sensor_L.brep",
+      "sha256": "192a161ce9ed6b8e38b2f48f0cc087233fdd13aadc2f92006884c8dbc060a0d5"
+    },
+    "arm_roll_retainer_L": {
+      "path": "parts/upper/arm_roll_retainer_L.brep",
+      "sha256": "d9caba9cfdcfc3ad27ba5c99cf6e19724be8d3144ca63e4ec96b3764be07b850"
+    },
+    "shoulder_yaw_drum_L": {
+      "path": "parts/upper/shoulder_yaw_drum_L.brep",
+      "sha256": "87441718e48c693b3620c1311bca06413a6ef03fcb13e22945046f1f82678105"
+    },
+    "shoulder_yaw_lock_ring_L": {
+      "path": "parts/shoulder_fit/shoulder_yaw_lock_ring_L.brep",
+      "sha256": "2882ebfb24910ee57bbae154957251162bc529cc7b5da0329e20f847c7bd75db"
+    },
+    "arm_yaw_retainer_L": {
+      "path": "parts/upper/arm_yaw_retainer_L.brep",
+      "sha256": "e848bacbfc1c40053a0b98ec49e6335287331402256a59026c1f664d51757c13"
+    },
+    "shoulder_yaw_drive_axle_L": {
+      "path": "parts/shoulder_fit/shoulder_yaw_drive_axle_L.brep",
+      "sha256": "e74cd74948581adcf23653f65423d4d79fb4d0f1fbf41e52d2630980ef59b8b9"
+    },
+    "humerus_outer_cortical_bone_L": {
+      "path": "parts/arms_yaw/humerus_outer_cortical_bone_L.brep",
+      "sha256": "5ef3a59a49c1f52f7796d2f2a44865ca37cfd42f7731f979b16c87902d165eb7"
+    },
+    "shoulder_pitch_stator_R": {
+      "path": "parts/shoulder_fit/shoulder_pitch_stator_R.brep",
+      "sha256": "cf71a2bbb76ef7220f3846471d2888734ec6d7cb081b4cf479b36b09c0799974"
+    },
+    "shoulder_pitch_lock_ring_R": {
+      "path": "parts/shoulder_fit/shoulder_pitch_lock_ring_R.brep",
+      "sha256": "c7fab1f1b0bd6a902ceb5b626092478f2746b24aa32b22063c6710a59cba4d66"
+    },
+    "shoulder_pitch_bronze_washer_R": {
+      "path": "parts/shoulder_fit/shoulder_pitch_bronze_washer_R.brep",
+      "sha256": "bec31d1e767e96066e7452572a08f096ae212e397602521885467cfd43af3c4e"
+    },
+    "shoulder_roll_carrier_R": {
+      "path": "parts/shoulder/shoulder_roll_carrier_R.brep",
+      "sha256": "d22022416d7b4b977727afcb2d92890c3601d2e4ba545104c83a59e2178dad4a"
+    },
+    "shoulder_roll_arch_R": {
+      "path": "revision_c/neutral/native/shoulder_roll_arch_R.brep",
+      "sha256": "acfe6d18036cfde4ce09a389ba37150c971e7c0fbc35c9fcb96edc4f0e0d7413"
+    },
+    "shoulder_pitch_spline_axle_R": {
+      "path": "parts/shoulder_fit/shoulder_pitch_spline_axle_R.brep",
+      "sha256": "08e3ed320c55525047a354a356ab5f73b3d969ce8c3031258e6521510395abf6"
+    },
+    "shoulder_roll_drum_R": {
+      "path": "parts/shoulder_fit/shoulder_roll_drum_R.brep",
+      "sha256": "b3e11e1bedd982c4b76f1a236761157f62cf77935126464fc1809e5461acef03"
+    },
+    "shoulder_roll_drive_hub_R": {
+      "path": "parts/shoulder_fit/shoulder_roll_drive_hub_R.brep",
+      "sha256": "5e113e8554cc8b66a92d167879e436fc79ad92cdbd49a33b1ebc3e8b8f48fcef"
+    },
+    "arm_roll_motor_R": {
+      "path": "parts/upper/arm_roll_motor_R.brep",
+      "sha256": "32d975da7d8c0a4717d28b8cbba0674c6116fcf2116fb19ba8ca8e0fe50370a0"
+    },
+    "arm_roll_seat_R": {
+      "path": "parts/upper/arm_roll_seat_R.brep",
+      "sha256": "26da8f5d46e1a6e0d5284419c524ccaebcbd52e781913cbbffb7b986ba2afbbc"
+    },
+    "arm_roll_bearing_R": {
+      "path": "parts/upper/arm_roll_bearing_R.brep",
+      "sha256": "8f3944af9a339411b88c14bf7e766ae03e077cb6a07002eee5eaaebbcdd8595a"
+    },
+    "arm_roll_reduction_R": {
+      "path": "parts/upper/arm_roll_reduction_R.brep",
+      "sha256": "b9236e748f46213de2a244b61c43ca9f0408b1558759b5f7065a51db695f8b3e"
+    },
+    "arm_roll_sensor_R": {
+      "path": "parts/upper/arm_roll_sensor_R.brep",
+      "sha256": "7bfadc1f87bdc5e2004ab2be7264228d5784f0cc20464648c97814a71fa1d273"
+    },
+    "arm_roll_retainer_R": {
+      "path": "parts/upper/arm_roll_retainer_R.brep",
+      "sha256": "0d0fd1107c25b49cd0517a2cc59ab0000344c7d28f9b41f867f7aabe0fcaac39"
+    },
+    "shoulder_yaw_drum_R": {
+      "path": "parts/upper/shoulder_yaw_drum_R.brep",
+      "sha256": "48c76eac30f7913a9f4ef49e106600091f501bdccb2e58384c6fc63afda1a891"
+    },
+    "shoulder_yaw_lock_ring_R": {
+      "path": "parts/shoulder_fit/shoulder_yaw_lock_ring_R.brep",
+      "sha256": "55083a112776e10a3b37d779d4f24084119f540b69cad4441a63dbce1905cfe5"
+    },
+    "arm_yaw_retainer_R": {
+      "path": "parts/upper/arm_yaw_retainer_R.brep",
+      "sha256": "fe1987b6bdfccc6c8459245ece6a056babc582fc3aebda7271d88691aff5f1e9"
+    },
+    "shoulder_yaw_drive_axle_R": {
+      "path": "parts/shoulder_fit/shoulder_yaw_drive_axle_R.brep",
+      "sha256": "308cc1723b4a58537ff5e3b71ae714ea7dd73fcf34d98f48531826598beb1605"
+    },
+    "humerus_outer_cortical_bone_R": {
+      "path": "parts/arms_yaw/humerus_outer_cortical_bone_R.brep",
+      "sha256": "f80eb7a3d20f108f85ecb392e23e1d25d8ba5beb2246a99f3e018ce367dc4a4c"
+    },
+    "shoulder_roll_spindle_R": {
+      "path": "revision_c/neutral/native/shoulder_roll_spindle_R.brep",
+      "sha256": "bfa5b5ac2d1187412d184644f0dc9992f78a744b5878730fbb959fdb76769249"
+    },
+    "shoulder_roll_spindle_L": {
+      "path": "revision_c/neutral/native/shoulder_roll_spindle_L.brep",
+      "sha256": "7d4bca44b0be14c9f972a97e786a6a6234a24f6f8750ff8b4ec823f3f4694f0c"
+    },
+    "waist_yaw_stator_drum": {
+      "path": "parts/rotary/waist_yaw_stator_drum.brep",
+      "sha256": "39c5e0197afd0fd1759e7af25f03c6e2b5b8ebcafd65e5852800163c480ea439"
+    },
+    "torso_flank_bionic_ribs_R": {
+      "path": "revision_c/neutral/native/torso_flank_bionic_ribs_R.brep",
+      "sha256": "95af397c4a463602dcfb3488b6f0868881feee75fa5c0112a8395063c44d413d"
+    },
+    "torso_thoracic_rib_heel_R": {
+      "path": "parts/rib_fit/torso_thoracic_rib_heel_R.brep",
+      "sha256": "c974b1339b61739a31cb99c8440739566d5d33ff5e0fd344f79637d3461f208a"
+    },
+    "torso_thoracic_rib_apex_R": {
+      "path": "parts/rib_fit/torso_thoracic_rib_apex_R.brep",
+      "sha256": "15c7454642c06d038d87c1d134c6aae840e4b63f7bdd111db4db8bb2107e255d"
+    },
+    "torso_dorsal_intake_plenum_R": {
+      "path": "revision_c/neutral/native/torso_dorsal_intake_plenum_R.brep",
+      "sha256": "3bacd7d40f4a6e28f74c93feefd737a889d1c8cf09b33514ba46df2213d08825"
+    },
+    "torso_dorsal_side_duct_R": {
+      "path": "parts/coolant/torso_dorsal_side_duct_R.brep",
+      "sha256": "a8163e6bed57eab79f8cced3b419242041f1402a070837f82465d50960a4b343"
+    },
+    "torso_intake_longeron_R": {
+      "path": "revision_c/neutral/native/torso_intake_longeron_R.brep",
+      "sha256": "2898396cfdc1eb384a2e21d9ffa1a0ccc2eb49cd362e3ec4b85ed2a64ec14c21"
+    },
+    "torso_side_rib_manifold_R": {
+      "path": "revision_c/neutral/native/torso_side_rib_manifold_R.brep",
+      "sha256": "5fda7ba35d8ae823aaa592dc5a74c74957ab5838bdfe38e989dad4fc45e49a5d"
+    },
+    "torso_thoracic_web_aft_R": {
+      "path": "parts/rib_fit/torso_thoracic_web_aft_R.brep",
+      "sha256": "f8a170d6bb2ea0763f6e835aef725e6160d094d7130d072847e274d0ab9bcdae"
+    },
+    "torso_thoracic_upper_aft_R": {
+      "path": "parts/rib_fit/torso_thoracic_upper_aft_R.brep",
+      "sha256": "985b8f6159e437ac48daa223c00c736089e933ede79027e9a1b70a4f29ccfe00"
+    },
+    "torso_thoracic_web_fore_R": {
+      "path": "parts/rib_fit/torso_thoracic_web_fore_R.brep",
+      "sha256": "f44dd293b2b17eb6f68ca45302ee1de7074194fcb61440ee9723af4da9deb9aa"
+    },
+    "torso_thoracic_upper_fore_R": {
+      "path": "parts/rib_fit/torso_thoracic_upper_fore_R.brep",
+      "sha256": "697bd044c54780e73628d136b180dce48077e7b2063fd4012bf83faa78f397eb"
+    },
+    "torso_thoracic_plug_seat_R": {
+      "path": "parts/rib_fit/torso_thoracic_plug_seat_R.brep",
+      "sha256": "6fdaa336d45ec6906f33572fdf5cf5b84358fa12568fcaedaf419e8d11fbaba0"
+    },
+    "torso_side_manifold_cap_R": {
+      "path": "revision_c/neutral/native/torso_side_manifold_cap_R.brep",
+      "sha256": "8e411ab38f26af0f95e398f61497d0c14f4a492ef1bbcafec06374179384b4f4"
+    },
+    "torso_thoracic_socket_flex_hose_R": {
+      "path": "parts/rib_fit/torso_thoracic_socket_flex_hose_R.brep",
+      "sha256": "9c6f4309f19be8ee8108fae618b4c9c9be9c18a7e111e28d5389f99961cd908b"
+    },
+    "torso_ribcage_flex_hose_R": {
+      "path": "revision_c/neutral/native/torso_ribcage_flex_hose_R.brep",
+      "sha256": "ab97590881e3f834a5b555166c5d4678a101e60756d5382b3a06bf6e1ada4e36"
+    },
+    "torso_thoracic_socket_copper_line_R": {
+      "path": "parts/rib_fit/torso_thoracic_socket_copper_line_R.brep",
+      "sha256": "12380bf62e9dfa3e0cf1b9d06c51628aa4ad66db40ad16a5b9f2c5300081362e"
+    },
+    "torso_ribcage_copper_line_R": {
+      "path": "revision_c/neutral/native/torso_ribcage_copper_line_R.brep",
+      "sha256": "84a4fbf1dbaaa839fc0c5fc694a275165b5631185f291e6c2a2ed4757a1d5d2f"
+    },
+    "torso_flank_bionic_ribs_L": {
+      "path": "revision_c/neutral/native/torso_flank_bionic_ribs_L.brep",
+      "sha256": "8f524945805e4715ce54e91cc74d0021f04869b874368b732d6711b79e0cb6b0"
+    },
+    "torso_thoracic_rib_heel_L": {
+      "path": "parts/rib_fit/torso_thoracic_rib_heel_L.brep",
+      "sha256": "344dc0549f17f1d8297e5e71aaba80dbe5077dc5b020de1186098b152e8377ce"
+    },
+    "torso_thoracic_rib_apex_L": {
+      "path": "parts/rib_fit/torso_thoracic_rib_apex_L.brep",
+      "sha256": "19067afc281ff49c6e6d0660c8459f29091287da19da7078df261f743996a320"
+    },
+    "torso_dorsal_intake_plenum_L": {
+      "path": "revision_c/neutral/native/torso_dorsal_intake_plenum_L.brep",
+      "sha256": "5c00b7452573d52e1deff0fa5f6955226c8b7135f31ec4bc31771116460f2021"
+    },
+    "torso_dorsal_side_duct_L": {
+      "path": "parts/coolant/torso_dorsal_side_duct_L.brep",
+      "sha256": "814bf818aea7fdd9be231e689714cd460775d182de652896bbc9b727eb938de3"
+    },
+    "torso_intake_longeron_L": {
+      "path": "revision_c/neutral/native/torso_intake_longeron_L.brep",
+      "sha256": "eb5b1f7ddef6cfa3c6f8eb4b9efd29b8d529be1c8b2464b3db4cdbccab2beb47"
+    },
+    "torso_side_rib_manifold_L": {
+      "path": "revision_c/neutral/native/torso_side_rib_manifold_L.brep",
+      "sha256": "1810dbaa5f3b31b58cb2989c77c28dff2a2190bc3113c9cc906a4c27e5d32059"
+    },
+    "torso_thoracic_web_aft_L": {
+      "path": "parts/rib_fit/torso_thoracic_web_aft_L.brep",
+      "sha256": "c35cc4eadefc241a413d0e66a075b8fbd71d9e7c8a05fa5a64cb19374d321732"
+    },
+    "torso_thoracic_upper_aft_L": {
+      "path": "parts/rib_fit/torso_thoracic_upper_aft_L.brep",
+      "sha256": "fa7977fdfe0153aebb1ab8e8824fce082966db5ac308f5ab6eaca30d4e313c53"
+    },
+    "torso_thoracic_web_fore_L": {
+      "path": "parts/rib_fit/torso_thoracic_web_fore_L.brep",
+      "sha256": "fa27040cacb996fc73e27266a963aa3650f8072715ff254372df064cc8c7fd4a"
+    },
+    "torso_thoracic_upper_fore_L": {
+      "path": "parts/rib_fit/torso_thoracic_upper_fore_L.brep",
+      "sha256": "4a90e58867e710cdec4a147b9ff69b3364a662760ecbe49affb410327db74f12"
+    },
+    "torso_thoracic_plug_seat_L": {
+      "path": "parts/rib_fit/torso_thoracic_plug_seat_L.brep",
+      "sha256": "f17f4fba0cad1de674ec7bb2a3780d4edf881ea840f7bf91ba5551e13028fe51"
+    },
+    "torso_side_manifold_cap_L": {
+      "path": "revision_c/neutral/native/torso_side_manifold_cap_L.brep",
+      "sha256": "bfa73d7b2c6283231179e3e0a7c1f47e5064da98aef472afb6eb9a56e01d5f7b"
+    },
+    "torso_thoracic_socket_flex_hose_L": {
+      "path": "parts/rib_fit/torso_thoracic_socket_flex_hose_L.brep",
+      "sha256": "eaec684fcf65c0134eea290241d08e9a38660285f6a28a31fbf05848c3b83318"
+    },
+    "torso_ribcage_flex_hose_L": {
+      "path": "revision_c/neutral/native/torso_ribcage_flex_hose_L.brep",
+      "sha256": "c7b59e5d5140763c3ee1cc2912c58aae87551b7238f8209b89345ed78d5549b4"
+    },
+    "torso_thoracic_socket_copper_line_L": {
+      "path": "parts/rib_fit/torso_thoracic_socket_copper_line_L.brep",
+      "sha256": "0fe943d6db542bbbf4044035afe11dd51efaf455018c5d006294467677e753a8"
+    },
+    "torso_ribcage_copper_line_L": {
+      "path": "revision_c/neutral/native/torso_ribcage_copper_line_L.brep",
+      "sha256": "652430fbc37b99703f6711486e39bc5ce69e27cb929728d707b2195651bde9f1"
+    },
+    "duct_fit_pull_saddle_0_R": {
+      "path": "parts/duct_fit/duct_fit_pull_saddle_0_R.brep",
+      "sha256": "7c1bde00d60ab90058e785bb970c0b6ae0597ebb09f18a8097400d080c12fb67"
+    },
+    "torso_dorsal_service_rail_R": {
+      "path": "revision_c/neutral/native/torso_dorsal_service_rail_R.brep",
+      "sha256": "36d745a58fad75acda4da10c4b4c0953f6cf4c1e52b7987c3fe4704c768ee9e2"
+    },
+    "duct_fit_pull_saddle_0_L": {
+      "path": "parts/duct_fit/duct_fit_pull_saddle_0_L.brep",
+      "sha256": "65cb68d083de3eab83195eb7ebbe5a1183f19b83182f8c9c4faec2adda7b64ca"
+    },
+    "torso_dorsal_service_rail_L": {
+      "path": "revision_c/neutral/native/torso_dorsal_service_rail_L.brep",
+      "sha256": "5ea7887c9a73d212a0ae3cfbf26281fcee71ebe29d8eae1603d78b9d118dd037"
+    },
+    "duct_fit_pull_saddle_1_R": {
+      "path": "parts/duct_fit/duct_fit_pull_saddle_1_R.brep",
+      "sha256": "a968f04b8137771278975e9dffc5c5a8d92df1723e769f1ad8eea5fc1aa4c360"
+    },
+    "duct_fit_pull_saddle_1_L": {
+      "path": "parts/duct_fit/duct_fit_pull_saddle_1_L.brep",
+      "sha256": "73547d443dbd1c2c83c9f7ff3d0427dc7abad5759d91ad3d7ad01681ad046dea"
+    },
+    "duct_fit_plenum_key_0_R": {
+      "path": "parts/duct_fit/duct_fit_plenum_key_0_R.brep",
+      "sha256": "506f50669cc7b3e398f2bdf31eeb9f99e50892d0ade05d6cf1fc2a6ca48c989c"
+    },
+    "torso_dorsal_spine": {
+      "path": "parts/touch_fix/torso_dorsal_spine.brep",
+      "sha256": "eecdd2a24c8faa33a8b44dcab8141889d079ab74aeac1bdbf28d10847b17393b"
+    },
+    "duct_fit_plenum_key_0_L": {
+      "path": "parts/duct_fit/duct_fit_plenum_key_0_L.brep",
+      "sha256": "ee2d53a4bb22e6a544ebe138310ef6360b66f049d8cee3fd307c052202faf961"
+    },
+    "duct_fit_plenum_key_1_R": {
+      "path": "parts/duct_fit/duct_fit_plenum_key_1_R.brep",
+      "sha256": "225c7bdf84f45e95697eb701a27d92a0cfd0222184878b0f5d36431bde7a5096"
+    },
+    "duct_fit_plenum_key_1_L": {
+      "path": "parts/duct_fit/duct_fit_plenum_key_1_L.brep",
+      "sha256": "a4ee0d0f1652cc89a9b4c901d67281829a215be4b8100b144ffbf8ed7ac821c3"
+    },
+    "torso_dorsal_coolant_return_R": {
+      "path": "revision_c/neutral/native/torso_dorsal_coolant_return_R.brep",
+      "sha256": "4980b43aeee9b11f8bf7ec5e98b405b63e9c70f4a5255f31591b9f643e80aec3"
+    },
+    "duct_fit_yoke_key_R": {
+      "path": "parts/duct_fit/duct_fit_yoke_key_R.brep",
+      "sha256": "90d7ff4441c4eb26e13cd6940c58fe050b4f0fc5f8782268e12791b6c2323148"
+    },
+    "torso_dorsal_lower_yoke_R": {
+      "path": "revision_c/neutral/native/torso_dorsal_lower_yoke_R.brep",
+      "sha256": "c5f64c98704f40ccd93f01efcbea71c354267193925c5d0a0834b5d387dd9ff1"
+    },
+    "torso_dorsal_coolant_return_L": {
+      "path": "revision_c/neutral/native/torso_dorsal_coolant_return_L.brep",
+      "sha256": "612af0adf38cb4c06f2891abc3dfb6eaaf0a9d218caea4fd18698746df0f22d3"
+    },
+    "duct_fit_yoke_key_L": {
+      "path": "parts/duct_fit/duct_fit_yoke_key_L.brep",
+      "sha256": "b8d516619ac16392c3ba9b9f69629f7f038d29ee5c51400c0b869165a20b5e93"
+    },
+    "torso_dorsal_lower_yoke_L": {
+      "path": "revision_c/neutral/native/torso_dorsal_lower_yoke_L.brep",
+      "sha256": "ed31f52f78ded085355bf882a7d96dfd240cf9065be4f214f6012b0e6e7b0ddf"
+    },
+    "duct_fit_frame_pad_R": {
+      "path": "parts/duct_fit/duct_fit_frame_pad_R.brep",
+      "sha256": "83a683c495200f1a1a9d82b2d594ab707d2b6b55e2afcdbf48ba9cd2baab45c3"
+    },
+    "duct_fit_frame_pad_L": {
+      "path": "parts/duct_fit/duct_fit_frame_pad_L.brep",
+      "sha256": "d7ed2398a695478635954452fe65e36688c8a7d63976f52f1c96430d94e66772"
+    },
+    "torso_dorsal_side_elbow_R": {
+      "path": "revision_c/neutral/native/torso_dorsal_side_elbow_R.brep",
+      "sha256": "64e487f9dfe4bc9fdcffd0d98cd777b99bcb864996757812e130541a8bf2d388"
+    },
+    "duct_fit_elbow_land_R": {
+      "path": "parts/duct_fit/duct_fit_elbow_land_R.brep",
+      "sha256": "7e7a39d71d038dca83b72a7f6701610d355624bd3e2550ecf5a1cb05cf4f07b1"
+    },
+    "torso_dorsal_side_elbow_L": {
+      "path": "revision_c/neutral/native/torso_dorsal_side_elbow_L.brep",
+      "sha256": "e1bc8cae4c8d73141aac5b13892623636e66474350a3b3121d898d7167903310"
+    },
+    "duct_fit_elbow_land_L": {
+      "path": "parts/duct_fit/duct_fit_elbow_land_L.brep",
+      "sha256": "84bd413367c172a1609d79efddef529797c5356427dd4d9b2310093df95d9f8d"
+    },
+    "torso_dorsal_inlet_ring_R": {
+      "path": "revision_c/neutral/native/torso_dorsal_inlet_ring_R.brep",
+      "sha256": "e779e8d4e2a843ff317af2502deb6215bbfc8f6b3aa6b3e894bbbe25be25c2fd"
+    },
+    "duct_fit_inlet_bed_0_R": {
+      "path": "parts/duct_fit/duct_fit_inlet_bed_0_R.brep",
+      "sha256": "354676a8d1fc347ae07dd5ad0eb42a92776bbd01323d7234f8a6cae023cc49d8"
+    },
+    "torso_dorsal_inlet_ring_L": {
+      "path": "revision_c/neutral/native/torso_dorsal_inlet_ring_L.brep",
+      "sha256": "c23a540b5a4698999e1e76c6e7bb8064669552ffe375d3a2522ad8431fa75d00"
+    },
+    "duct_fit_inlet_bed_0_L": {
+      "path": "parts/duct_fit/duct_fit_inlet_bed_0_L.brep",
+      "sha256": "29ba4008bfbd023e998a3e76222518c357a26869aa90eacae3fdbf5c10135cd0"
+    },
+    "duct_fit_inlet_bed_1_R": {
+      "path": "parts/duct_fit/duct_fit_inlet_bed_1_R.brep",
+      "sha256": "f811968af9fb86faf2cbe81edd9955adb9634e40a27c66649a3cb13fbf150b3d"
+    },
+    "duct_fit_inlet_bed_1_L": {
+      "path": "parts/duct_fit/duct_fit_inlet_bed_1_L.brep",
+      "sha256": "d1f3c0b8d633bb9a27c445eca211c09a233eca092b1c19d385f9fb3430969a71"
+    },
+    "duct_fit_slot_bed_0": {
+      "path": "parts/duct_fit/duct_fit_slot_bed_0.brep",
+      "sha256": "9403ddcb302e4a273002caa5a66f54fb5cfb7f00f8ab4ed035a6c62c05c6f991"
+    },
+    "torso_dorsal_exhaust_trim": {
+      "path": "revision_c/neutral/native/torso_dorsal_exhaust_trim.brep",
+      "sha256": "7ea99464d5ffb36be90585cabe9889fd84736f8c1212e561b5a5056f3d45aa29"
+    },
+    "duct_fit_slot_bed_1": {
+      "path": "parts/duct_fit/duct_fit_slot_bed_1.brep",
+      "sha256": "14734e3726e624793600067f2cf524bdd7b4dda5274a5585397c387feb6c79e8"
+    },
+    "duct_fit_seal_bed_0_R": {
+      "path": "parts/duct_fit/duct_fit_seal_bed_0_R.brep",
+      "sha256": "d21099cdc01d3da35069d570e63d5764b99dfaa353b847dd0feaa1fdd3135cdd"
+    },
+    "torso_dorsal_door_seal": {
+      "path": "revision_c/neutral/native/torso_dorsal_door_seal.brep",
+      "sha256": "04484099ca4e947876f757f07e87b5b420e156aa4b21e1f0dcdd7cc79dd341eb"
+    },
+    "duct_fit_seal_bed_0_L": {
+      "path": "parts/duct_fit/duct_fit_seal_bed_0_L.brep",
+      "sha256": "800a91a5a455b4fef19cc6e87a027e1ed2e30d4a37c66250933a005acd03212b"
+    },
+    "duct_fit_seal_bed_1_R": {
+      "path": "parts/duct_fit/duct_fit_seal_bed_1_R.brep",
+      "sha256": "5f012f12c7f6325b6e5c2248a4c546ed222f6d07edae2c62c1383120d5c059b6"
+    },
+    "duct_fit_seal_bed_1_L": {
+      "path": "parts/duct_fit/duct_fit_seal_bed_1_L.brep",
+      "sha256": "714a884d2a1401e5b11583773684eda04a7e90e10d2115b5d1ef6924f8ca5221"
+    }
+  },
+  "summary": {
+    "native": {
+      "no_common": 349
+    },
+    "visual": {}
+  },
+  "results": [
+    {
+      "query": 0,
+      "pair": [
+        "torso_shoulder_truss_brace_R",
+        "torso_flank_bulkhead_frame"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 1,
+      "pair": [
+        "torso_shoulder_truss_brace_L",
+        "torso_flank_bulkhead_frame"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 2,
+      "pair": [
+        "torso_shoulder_socket_housing_R",
+        "torso_shoulder_lock_ring_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 3,
+      "pair": [
+        "torso_shoulder_lock_ring_R",
+        "torso_flank_bulkhead_frame"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 4,
+      "pair": [
+        "torso_shoulder_lock_ring_R",
+        "torso_crown_wing_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 5,
+      "pair": [
+        "torso_shoulder_socket_housing_L",
+        "torso_shoulder_lock_ring_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 6,
+      "pair": [
+        "torso_shoulder_lock_ring_L",
+        "torso_flank_bulkhead_frame"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 7,
+      "pair": [
+        "torso_shoulder_lock_ring_L",
+        "torso_crown_wing_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 8,
+      "pair": [
+        "waist_yaw_titanium_collar",
+        "waist_gimbal_yoke"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 9,
+      "pair": [
+        "waist_yaw_titanium_collar",
+        "rotary_waist_yaw_boss"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 10,
+      "pair": [
+        "waist_yaw_titanium_collar",
+        "waist_yoke_keeper_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 11,
+      "pair": [
+        "waist_yaw_titanium_collar",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 12,
+      "pair": [
+        "waist_yaw_titanium_collar",
+        "waist_yoke_keeper_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 13,
+      "pair": [
+        "waist_yaw_titanium_collar",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 14,
+      "pair": [
+        "waist_gimbal_yoke",
+        "waist_pitch_actuator_drum"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 15,
+      "pair": [
+        "waist_gimbal_yoke",
+        "rotary_waist_yaw_spindle"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 16,
+      "pair": [
+        "waist_gimbal_yoke",
+        "rotary_waist_yaw_boss"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 17,
+      "pair": [
+        "waist_gimbal_yoke",
+        "waist_yoke_keeper_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 18,
+      "pair": [
+        "waist_gimbal_yoke",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 19,
+      "pair": [
+        "waist_gimbal_yoke",
+        "waist_yoke_keeper_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 20,
+      "pair": [
+        "waist_gimbal_yoke",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 21,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "waist_pitch_trunnion_cap_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 22,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "waist_pitch_trunnion_cap_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 23,
+      "pair": [
+        "torso_shoulder_socket_housing_L",
+        "shoulder_pitch_stator_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 24,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_pitch_lock_ring_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 25,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_carrier_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 26,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 27,
+      "pair": [
+        "shoulder_pitch_spline_axle_L",
+        "shoulder_roll_carrier_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 28,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_carrier_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 29,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 30,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 31,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "arm_roll_motor_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 32,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "arm_roll_seat_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 33,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "arm_roll_bearing_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 34,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "arm_roll_reduction_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 35,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "arm_roll_sensor_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 36,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "arm_roll_retainer_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 37,
+      "pair": [
+        "shoulder_yaw_drum_L",
+        "shoulder_yaw_lock_ring_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 38,
+      "pair": [
+        "shoulder_yaw_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 39,
+      "pair": [
+        "shoulder_yaw_lock_ring_L",
+        "arm_yaw_retainer_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 40,
+      "pair": [
+        "shoulder_yaw_drive_axle_L",
+        "humerus_outer_cortical_bone_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 41,
+      "pair": [
+        "torso_shoulder_socket_housing_R",
+        "shoulder_pitch_stator_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 42,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_pitch_lock_ring_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 43,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_carrier_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 44,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 45,
+      "pair": [
+        "shoulder_pitch_spline_axle_R",
+        "shoulder_roll_carrier_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 46,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_carrier_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 47,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 48,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 49,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "arm_roll_motor_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 50,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "arm_roll_seat_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 51,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "arm_roll_bearing_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 52,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "arm_roll_reduction_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 53,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "arm_roll_sensor_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 54,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "arm_roll_retainer_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 55,
+      "pair": [
+        "shoulder_yaw_drum_R",
+        "shoulder_yaw_lock_ring_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 56,
+      "pair": [
+        "shoulder_yaw_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 57,
+      "pair": [
+        "shoulder_yaw_lock_ring_R",
+        "arm_yaw_retainer_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 58,
+      "pair": [
+        "shoulder_yaw_drive_axle_R",
+        "humerus_outer_cortical_bone_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 59,
+      "pair": [
+        "shoulder_roll_carrier_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 60,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 61,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 62,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "arm_roll_motor_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 63,
+      "pair": [
+        "shoulder_roll_carrier_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 64,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 65,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 66,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "arm_roll_motor_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 67,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 68,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 69,
+      "pair": [
+        "torso_flank_bionic_ribs_R",
+        "torso_thoracic_rib_heel_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 70,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_rib_heel_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 71,
+      "pair": [
+        "torso_flank_bionic_ribs_R",
+        "torso_thoracic_rib_apex_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 72,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "torso_thoracic_rib_apex_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 73,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_rib_apex_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 74,
+      "pair": [
+        "torso_dorsal_side_duct_R",
+        "torso_thoracic_rib_apex_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 75,
+      "pair": [
+        "torso_crown_wing_R",
+        "torso_thoracic_rib_apex_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 76,
+      "pair": [
+        "torso_intake_longeron_R",
+        "torso_thoracic_rib_apex_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 77,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_web_aft_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 78,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_web_aft_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 79,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_upper_aft_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 80,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_upper_aft_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 81,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_web_fore_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 82,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_web_fore_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 83,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_upper_fore_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 84,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_upper_fore_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 85,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_plug_seat_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 86,
+      "pair": [
+        "torso_side_manifold_cap_R",
+        "torso_thoracic_plug_seat_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 87,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_plug_seat_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 88,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_socket_flex_hose_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 89,
+      "pair": [
+        "torso_ribcage_flex_hose_R",
+        "torso_thoracic_socket_flex_hose_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 90,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_socket_flex_hose_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 91,
+      "pair": [
+        "torso_side_rib_manifold_R",
+        "torso_thoracic_socket_copper_line_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 92,
+      "pair": [
+        "torso_ribcage_copper_line_R",
+        "torso_thoracic_socket_copper_line_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 93,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_socket_copper_line_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 94,
+      "pair": [
+        "torso_flank_bionic_ribs_L",
+        "torso_thoracic_rib_heel_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 95,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_rib_heel_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 96,
+      "pair": [
+        "torso_flank_bionic_ribs_L",
+        "torso_thoracic_rib_apex_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 97,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "torso_thoracic_rib_apex_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 98,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_rib_apex_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 99,
+      "pair": [
+        "torso_dorsal_side_duct_L",
+        "torso_thoracic_rib_apex_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 100,
+      "pair": [
+        "torso_crown_wing_L",
+        "torso_thoracic_rib_apex_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 101,
+      "pair": [
+        "torso_intake_longeron_L",
+        "torso_thoracic_rib_apex_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 102,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_web_aft_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 103,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_web_aft_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 104,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_upper_aft_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 105,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_upper_aft_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 106,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_web_fore_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 107,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_web_fore_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 108,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_upper_fore_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 109,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_upper_fore_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 110,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_plug_seat_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 111,
+      "pair": [
+        "torso_side_manifold_cap_L",
+        "torso_thoracic_plug_seat_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 112,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_plug_seat_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 113,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_socket_flex_hose_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 114,
+      "pair": [
+        "torso_ribcage_flex_hose_L",
+        "torso_thoracic_socket_flex_hose_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 115,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_socket_flex_hose_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 116,
+      "pair": [
+        "torso_side_rib_manifold_L",
+        "torso_thoracic_socket_copper_line_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 117,
+      "pair": [
+        "torso_ribcage_copper_line_L",
+        "torso_thoracic_socket_copper_line_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 118,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "torso_thoracic_socket_copper_line_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 119,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_pull_saddle_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 120,
+      "pair": [
+        "torso_dorsal_service_rail_R",
+        "duct_fit_pull_saddle_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 121,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_pull_saddle_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 122,
+      "pair": [
+        "torso_dorsal_service_rail_L",
+        "duct_fit_pull_saddle_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 123,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_pull_saddle_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 124,
+      "pair": [
+        "torso_dorsal_service_rail_R",
+        "duct_fit_pull_saddle_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 125,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_pull_saddle_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 126,
+      "pair": [
+        "torso_dorsal_service_rail_L",
+        "duct_fit_pull_saddle_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 127,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_plenum_key_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 128,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_plenum_key_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 129,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_plenum_key_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 130,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_plenum_key_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 131,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_plenum_key_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 132,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_plenum_key_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 133,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_plenum_key_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 134,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_plenum_key_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 135,
+      "pair": [
+        "torso_dorsal_coolant_return_R",
+        "duct_fit_yoke_key_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 136,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_yoke_key_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 137,
+      "pair": [
+        "torso_dorsal_lower_yoke_R",
+        "duct_fit_yoke_key_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 138,
+      "pair": [
+        "torso_dorsal_coolant_return_L",
+        "duct_fit_yoke_key_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 139,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_yoke_key_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 140,
+      "pair": [
+        "torso_dorsal_lower_yoke_L",
+        "duct_fit_yoke_key_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 141,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_frame_pad_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 142,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "duct_fit_frame_pad_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 143,
+      "pair": [
+        "torso_dorsal_lower_yoke_R",
+        "duct_fit_frame_pad_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 144,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_frame_pad_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 145,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "duct_fit_frame_pad_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 146,
+      "pair": [
+        "torso_dorsal_lower_yoke_L",
+        "duct_fit_frame_pad_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 147,
+      "pair": [
+        "torso_dorsal_side_elbow_R",
+        "duct_fit_elbow_land_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 148,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "duct_fit_elbow_land_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 149,
+      "pair": [
+        "torso_dorsal_side_duct_R",
+        "duct_fit_elbow_land_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 150,
+      "pair": [
+        "torso_crown_wing_R",
+        "duct_fit_elbow_land_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 151,
+      "pair": [
+        "torso_intake_longeron_R",
+        "duct_fit_elbow_land_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 152,
+      "pair": [
+        "torso_dorsal_side_elbow_L",
+        "duct_fit_elbow_land_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 153,
+      "pair": [
+        "torso_flank_bulkhead_frame",
+        "duct_fit_elbow_land_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 154,
+      "pair": [
+        "torso_dorsal_side_duct_L",
+        "duct_fit_elbow_land_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 155,
+      "pair": [
+        "torso_crown_wing_L",
+        "duct_fit_elbow_land_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 156,
+      "pair": [
+        "torso_intake_longeron_L",
+        "duct_fit_elbow_land_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 157,
+      "pair": [
+        "torso_dorsal_inlet_ring_R",
+        "duct_fit_inlet_bed_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 158,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_inlet_bed_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 159,
+      "pair": [
+        "torso_dorsal_side_duct_R",
+        "duct_fit_inlet_bed_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 160,
+      "pair": [
+        "torso_dorsal_inlet_ring_L",
+        "duct_fit_inlet_bed_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 161,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_inlet_bed_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 162,
+      "pair": [
+        "torso_dorsal_side_duct_L",
+        "duct_fit_inlet_bed_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 163,
+      "pair": [
+        "torso_dorsal_inlet_ring_R",
+        "duct_fit_inlet_bed_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 164,
+      "pair": [
+        "torso_dorsal_intake_plenum_R",
+        "duct_fit_inlet_bed_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 165,
+      "pair": [
+        "torso_dorsal_side_duct_R",
+        "duct_fit_inlet_bed_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 166,
+      "pair": [
+        "torso_dorsal_inlet_ring_L",
+        "duct_fit_inlet_bed_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 167,
+      "pair": [
+        "torso_dorsal_intake_plenum_L",
+        "duct_fit_inlet_bed_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 168,
+      "pair": [
+        "torso_dorsal_side_duct_L",
+        "duct_fit_inlet_bed_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 169,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_slot_bed_0"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 170,
+      "pair": [
+        "torso_dorsal_exhaust_trim",
+        "duct_fit_slot_bed_0"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 171,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_slot_bed_1"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 172,
+      "pair": [
+        "torso_dorsal_exhaust_trim",
+        "duct_fit_slot_bed_1"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 173,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_seal_bed_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 174,
+      "pair": [
+        "torso_dorsal_door_seal",
+        "duct_fit_seal_bed_0_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 175,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_seal_bed_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 176,
+      "pair": [
+        "torso_dorsal_door_seal",
+        "duct_fit_seal_bed_0_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 177,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_seal_bed_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 178,
+      "pair": [
+        "torso_dorsal_door_seal",
+        "duct_fit_seal_bed_1_R"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 179,
+      "pair": [
+        "torso_dorsal_spine",
+        "duct_fit_seal_bed_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 180,
+      "pair": [
+        "torso_dorsal_door_seal",
+        "duct_fit_seal_bed_1_L"
+      ],
+      "classification": "fixed_attachment",
+      "event": "surface",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 181,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 182,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 183,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 184,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 185,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 186,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 187,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 188,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 189,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 190,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 191,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 192,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 193,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 194,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 195,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 196,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 197,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 198,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 199,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 200,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 201,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 202,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 203,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 204,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 205,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 206,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 207,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 208,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 209,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 210,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 211,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 212,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 213,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 214,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 215,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 216,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 217,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 218,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 219,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 220,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 221,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 222,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 223,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 224,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 225,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 226,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 227,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 228,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 229,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 230,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 231,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 232,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 233,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 234,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 235,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 236,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 237,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 238,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 239,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 240,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 241,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 242,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 243,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 244,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 245,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 246,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 247,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 248,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 249,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 250,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 251,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 252,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 253,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 254,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 255,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 256,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 257,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 258,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 259,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 260,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 261,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 262,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 263,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 264,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 265,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 266,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 267,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 268,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 269,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 270,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 271,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 272,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 273,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 274,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 275,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 276,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 277,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 278,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 279,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 280,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 281,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 282,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 283,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 284,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 285,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 286,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 287,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 288,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 289,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 290,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 291,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 292,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 293,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 294,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 295,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 296,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 297,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 298,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 299,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 300,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 301,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 302,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 303,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 304,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 305,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 306,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 307,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 308,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 309,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 310,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 311,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 312,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 313,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 314,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 315,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 316,
+      "pair": [
+        "waist_yaw_stator_drum",
+        "waist_yoke_keeper_1_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 317,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 318,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 319,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 320,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 321,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 322,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 323,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 324,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 325,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 326,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 327,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 328,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 329,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 330,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 331,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 332,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 333,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 334,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 335,
+      "pair": [
+        "shoulder_pitch_bronze_washer_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 336,
+      "pair": [
+        "shoulder_roll_drum_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 337,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 338,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 339,
+      "pair": [
+        "shoulder_pitch_bronze_washer_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 340,
+      "pair": [
+        "shoulder_roll_drum_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 341,
+      "pair": [
+        "shoulder_roll_arch_R",
+        "shoulder_roll_drive_hub_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 342,
+      "pair": [
+        "shoulder_roll_drive_hub_R",
+        "shoulder_roll_spindle_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 343,
+      "pair": [
+        "shoulder_roll_arch_L",
+        "shoulder_roll_drive_hub_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 344,
+      "pair": [
+        "shoulder_roll_drive_hub_L",
+        "shoulder_roll_spindle_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 345,
+      "pair": [
+        "shoulder_pitch_stator_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 346,
+      "pair": [
+        "shoulder_pitch_lock_ring_R",
+        "shoulder_roll_arch_R"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 347,
+      "pair": [
+        "shoulder_pitch_stator_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    },
+    {
+      "query": 348,
+      "pair": [
+        "shoulder_pitch_lock_ring_L",
+        "shoulder_roll_arch_L"
+      ],
+      "classification": "moving_pair",
+      "event": "nested_bounds",
+      "mode": "native",
+      "result": "no_common"
+    }
+  ]
+}

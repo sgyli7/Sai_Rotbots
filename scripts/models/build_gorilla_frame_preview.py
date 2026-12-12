@@ -46,7 +46,8 @@ def array(scene, data, index):
     return np.frombuffer(data, dtype, info["count"] * width, offset).reshape(-1, width)
 
 
-def build(src, dst):
+def build(src, dst, revision="v10_frame", keep=()):
+    label = {"v10_frame": "V10 Frame", "v10_1": "V10.1"}[revision]
     scene, blob = read_glb(src)
     if src.resolve() == dst.resolve():
         raise ValueError("Choose a separate preview path")
@@ -79,7 +80,7 @@ def build(src, dst):
         normals = array(scene, blob, attrs["NORMAL"])
         faces = array(scene, blob, prim["indices"]).reshape(-1, 3)
         before += len(faces)
-        if len(faces) > 160 and not node["name"].startswith("ink_"):
+        if len(faces) > 160 and node["name"] not in keep and not node["name"].startswith("ink_"):
             raw = trimesh.Trimesh(xyz * 1000., faces, process=True)
             raw.update_faces(raw.unique_faces() & raw.nondegenerate_faces())
             raw.remove_unreferenced_vertices()
@@ -101,7 +102,7 @@ def build(src, dst):
         attrs["POSITION"] = store(xyz)
         attrs["NORMAL"] = store(normals)
     scene.update(bufferViews=views, accessors=accessors, buffers=[{"byteLength": len(buffers)}])
-    scene["asset"]["generator"] = "Sai_Rotbots / Gorilla V10 Frame / visual preview"
+    scene["asset"]["generator"] = f"Sai_Rotbots / Gorilla {label} / visual preview"
     payload = json.dumps(scene, separators=(",", ":"), ensure_ascii=False).encode()
     payload += b" " * (-len(payload) % 4)
     dst.parent.mkdir(exist_ok=True, parents=True)
@@ -114,12 +115,14 @@ def build(src, dst):
     assert set(actual.geometry) == {m["name"] for m in scene["meshes"]}
     assert sum(len(m.faces) for m in actual.geometry.values()) == after
     summary = dict(
-        robot_id="gorilla_v0_2", revision="v10_frame", units="m",
+        robot_id="gorilla_v0_2", revision=revision, units="m",
         purpose="Visual inspection only. No mass, collision or training contract.",
         source_sha256=digest(src), preview_sha256=digest(dst), meshes=len(scene["meshes"]),
         simplified_meshes=altered, source_triangles=before, triangles=after,
         largest_component_bounds_delta_mm=worst, bounds_m=actual.bounds.tolist(),
     )
+    if keep:
+        summary["unsimplified_surfaces"] = sorted(keep)
     dst.with_suffix(".json").write_text(json.dumps(summary, indent=2)+"\n")
     print(summary, flush=True)
 
@@ -128,5 +131,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--out", type=Path, default=DEST)
+    parser.add_argument("--revision", choices=("v10_frame", "v10_1"), default="v10_frame")
     args = parser.parse_args()
-    build(args.source, args.out)
+    if args.revision != "v10_frame" and (args.source == SOURCE or args.out == DEST):
+        parser.error("Use a separate source and destination for a new revision")
+    build(args.source, args.out, args.revision)

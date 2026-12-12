@@ -1,0 +1,861 @@
+{
+  "method": "Load concurrency arithmetic only. Cases are unordered cohorts without operational sequencing, timing, switching or terminal instructions.",
+  "sources": {
+    "neutral": "03ac701bbefe028518b92610055b27c35c123bc810173152bb857a1d7a5fea8c",
+    "arms": "08aa3a6602f24f6d4bea16fdef0d0bb5fa5da6c452b8b775eff003b8b70faf86",
+    "boards": "cc51fde621c7c6ea05f8c190b8e3cc402b0028c5b673359da18e31fb467d70c2",
+    "knee": "02f426ff345377d61038e85e65fd6989fd595dd76dfe5f9dae66d365b2f21bb0",
+    "pelvis": "1613d28c7b5aa1b421c5602308c82f5b151b5ab3d1d6374df16f49d766b656e3",
+    "power": "cbf9e7218e5c8262b821217fe9db62039bfec4ecf3866f53187d78b2cfeb2461",
+    "rotary": "6bff19fe02bacb3bad96c62e99e1d8aa78ce63eb93a29cd53209608f5941ca8f",
+    "sense": "24d27f4dae81b325a6ff36e3e3edafc68754c754123da3ad295a62466ffbe1ef",
+    "upper": "51abb96d4c417d85f7ebec293bd63dec2fee5161a2202ffd554c9e9808419e9c"
+  },
+  "script_sha256": "88e4d0c44dec68e81f36e79f7467fcb870a1f89ebe7e9c07d90f28d58a3b1455",
+  "references": {
+    "active": {
+      "url": "https://www.meanwell.com/Upload/PDF/RSD-150/RSD-150-SPEC.PDF",
+      "basis": "MEAN WELL RSD-150C-12 table, 150 W and 60 percent at 70 C free convection. 0.8 kg packing-table reference. Case and installation unverified."
+    },
+    "gauge": {
+      "url": "https://www.meanwell.com/Upload/PDF/RSD-300/RSD-300-SPEC.PDF",
+      "basis": "RSD-300C-12 pp.1/4, 300 W and 60 percent at 70 C free convection. 216 x 96.5 x 40 mm, packing unit 1.19 kg."
+    },
+    "pump": {
+      "url": "https://shop.alphacool.com/en/shop/pumpen/ddc/pum-alphacool-es-laing-ddc310-pump-single-black-plastic-bottom",
+      "basis": "DDC310 size comparator 62 x 62 x 30 mm, technical mass 170 g, rated maximum 8 W. Water to 60 C, ambient to 50 C. No hot hardware qualification or unit selection."
+    },
+    "orion": {
+      "url": "https://www.orionbms.com/downloads/documents/orionjr2_specifications.pdf",
+      "basis": "Orion Jr 2 electrical data p.2, 1.1 W active per module. 0.21 kg per BMS excluding external devices."
+    },
+    "gx": {
+      "url": "https://www.sensata.com/sites/default/files/a/sensata-gigavac-gx14-series-open-contactors-datasheet.pdf",
+      "basis": "GX14 p.2 column B at 25 C, 12 V holding 0.23 A and maximum pickup 3.9 A, 75 ms catalogue window. Mass 0.5 kg typical. Rev A dimensions p.3."
+    },
+    "relay": {
+      "url": "https://components.omron.com/us-en/datasheet_pdf/J195-E1.pdf",
+      "basis": "G9EJ-1-E-UVD DC12 p.1, 1.2 W approximate coil demand at 23 C. Unit approx. 45 g."
+    },
+    "agx_mass": {
+      "url": "https://forums.developer.nvidia.com/t/jetson-orin-devkit-weight-board-vs-case/311119",
+      "basis": "Whole kit with enclosure only. User cites 872.5 g and support confirms whole-kit scope. Reference is a forum post, not a weighed production module."
+    },
+    "agx": {
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf#page=16",
+      "basis": "AGX Orin 64 GB module reference points 15, 30 and 50 W. Up to 60 W pressure case. Carrier and peripherals separate."
+    },
+    "legfan": {
+      "url": "https://www.noctua.at/en/products/nf-a6x25-pwm/specifications",
+      "basis": "NF-A6x25 PWM catalogue maximum input 0.96 W at 12 V, one on each leg."
+    },
+    "gold": {
+      "url": "https://www.elmomc.com/elmo-announcement/enhanced-gold-twitter/",
+      "basis": "Single-source operation is option-dependent. Exact order suffix unconfirmed."
+    },
+    "gold_guide": {
+      "url": "https://inelso.ru/upload/specs/MAN-G-TWIIG_160_s.pdf#page=24",
+      "basis": "Elmo Gold Twitter installation guide historical mirror. EtherCAT control input less than 4 W incl. 5 V 200 mA encoder budget."
+    },
+    "double_guide": {
+      "url": "https://www.imajteknik.com.tr/uploads/man-g-double_twitter_ig-1_compressed.pdf#page=35",
+      "basis": "Elmo Gold Double Twitter historical guide mirror. EtherCAT control input less than 4 W incl. one encoder allowance. Confirm current revision and voltage suffix before selection."
+    },
+    "odrive": {
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+      "basis": "ODrive Pro catalog DC 15 to 58 V. No idle power inferred from the current limit."
+    },
+    "encoder": {
+      "url": "https://www.renishaw.com/resourcecentre/download?data=113815&lang=en&userLanguage=en#page=2",
+      "basis": "AksIM-2: max 150 mA without load. Budget checks first sensor only. Does not imply all encoder SKUs selected."
+    },
+    "fuse": {
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=12",
+      "basis": "EVR25-250 selection row 0.125 kg. Interrupt coordination not inferred."
+    },
+    "resistor": {
+      "url": "https://www.bourns.com/docs/product-datasheets/pf2270.pdf",
+      "basis": "PF2270 family column PF2274, body mass 30 g. No dissipation credit."
+    },
+    "cell": {
+      "url": "https://www.molicel.com/wp-content/uploads/Product-Data-Sheet-of-INR-21700-P50B-80122.pdf",
+      "basis": "P50B p.1, mass 71 g maximum, energy 18 Wh typical, 12.8 milliohm DC at 50 percent SOC."
+    },
+    "cap": {
+      "url": "https://www.wima.de/wp-content/uploads/media/d_WIMA_DC_Link_MKP_4.pdf#page=3",
+      "basis": "DCP4H152507F family: 25 microfarad example, 19 x 32 x 41.5 mm. Suffix and support mass open."
+    }
+  },
+  "rechecked_mass": [
+    {
+      "members": [
+        "pack_p50b_00_L",
+        "pack_p50b_00_R",
+        "pack_p50b_01_L",
+        "pack_p50b_01_R",
+        "pack_p50b_02_L",
+        "pack_p50b_02_R",
+        "pack_p50b_03_L",
+        "pack_p50b_03_R",
+        "pack_p50b_04_L",
+        "pack_p50b_04_R",
+        "pack_p50b_05_L",
+        "pack_p50b_05_R",
+        "pack_p50b_06_L",
+        "pack_p50b_06_R",
+        "pack_p50b_07_L",
+        "pack_p50b_07_R",
+        "pack_p50b_08_L",
+        "pack_p50b_08_R",
+        "pack_p50b_09_L",
+        "pack_p50b_09_R",
+        "pack_p50b_10_L",
+        "pack_p50b_10_R",
+        "pack_p50b_11_L",
+        "pack_p50b_11_R",
+        "pack_p50b_12_L",
+        "pack_p50b_12_R",
+        "pack_p50b_13_L",
+        "pack_p50b_13_R",
+        "pack_p50b_14_L",
+        "pack_p50b_14_R",
+        "pack_p50b_15_L",
+        "pack_p50b_15_R",
+        "pack_p50b_16_L",
+        "pack_p50b_16_R",
+        "pack_p50b_17_L",
+        "pack_p50b_17_R",
+        "pack_p50b_18_L",
+        "pack_p50b_18_R",
+        "pack_p50b_19_L",
+        "pack_p50b_19_R",
+        "pack_p50b_20_L",
+        "pack_p50b_20_R",
+        "pack_p50b_21_L",
+        "pack_p50b_21_R",
+        "pack_p50b_22_L",
+        "pack_p50b_22_R",
+        "pack_p50b_23_L",
+        "pack_p50b_23_R",
+        "pack_p50b_24_L",
+        "pack_p50b_24_R",
+        "pack_p50b_25_L",
+        "pack_p50b_25_R",
+        "pack_p50b_26_L",
+        "pack_p50b_26_R",
+        "pack_p50b_27_L",
+        "pack_p50b_27_R",
+        "pack_p50b_28_L",
+        "pack_p50b_28_R",
+        "pack_p50b_29_L",
+        "pack_p50b_29_R",
+        "pack_p50b_30_L",
+        "pack_p50b_30_R",
+        "pack_p50b_31_L",
+        "pack_p50b_31_R",
+        "pack_p50b_32_L",
+        "pack_p50b_32_R",
+        "pack_p50b_33_L",
+        "pack_p50b_33_R",
+        "pack_p50b_34_L",
+        "pack_p50b_34_R",
+        "pack_p50b_35_L",
+        "pack_p50b_35_R",
+        "pack_p50b_36_L",
+        "pack_p50b_36_R",
+        "pack_p50b_37_L",
+        "pack_p50b_37_R",
+        "pack_p50b_38_L",
+        "pack_p50b_38_R",
+        "pack_p50b_39_L",
+        "pack_p50b_39_R",
+        "pack_p50b_40_L",
+        "pack_p50b_40_R",
+        "pack_p50b_41_L",
+        "pack_p50b_41_R",
+        "pack_p50b_42_L",
+        "pack_p50b_42_R",
+        "pack_p50b_43_L",
+        "pack_p50b_43_R",
+        "pack_p50b_44_L",
+        "pack_p50b_44_R",
+        "pack_p50b_45_L",
+        "pack_p50b_45_R",
+        "pack_p50b_46_L",
+        "pack_p50b_46_R",
+        "pack_p50b_47_L",
+        "pack_p50b_47_R",
+        "pack_p50b_48_L",
+        "pack_p50b_48_R",
+        "pack_p50b_49_L",
+        "pack_p50b_49_R",
+        "pack_p50b_50_L",
+        "pack_p50b_50_R",
+        "pack_p50b_51_L",
+        "pack_p50b_51_R",
+        "pack_p50b_52_L",
+        "pack_p50b_52_R",
+        "pack_p50b_53_L",
+        "pack_p50b_53_R",
+        "pack_p50b_54_L",
+        "pack_p50b_54_R",
+        "pack_p50b_55_L",
+        "pack_p50b_55_R",
+        "pack_p50b_56_L",
+        "pack_p50b_56_R",
+        "pack_p50b_57_L",
+        "pack_p50b_57_R",
+        "pack_p50b_58_L",
+        "pack_p50b_58_R",
+        "pack_p50b_59_L",
+        "pack_p50b_59_R",
+        "pack_p50b_60_L",
+        "pack_p50b_60_R",
+        "pack_p50b_61_L",
+        "pack_p50b_61_R",
+        "pack_p50b_62_L",
+        "pack_p50b_62_R",
+        "pack_p50b_63_L",
+        "pack_p50b_63_R",
+        "pack_p50b_64_L",
+        "pack_p50b_64_R",
+        "pack_p50b_65_L",
+        "pack_p50b_65_R",
+        "pack_p50b_66_L",
+        "pack_p50b_66_R",
+        "pack_p50b_67_L",
+        "pack_p50b_67_R",
+        "pack_p50b_68_L",
+        "pack_p50b_68_R",
+        "pack_p50b_69_L",
+        "pack_p50b_69_R",
+        "pack_p50b_70_L",
+        "pack_p50b_70_R",
+        "pack_p50b_71_L",
+        "pack_p50b_71_R",
+        "pack_p50b_72_L",
+        "pack_p50b_72_R",
+        "pack_p50b_73_L",
+        "pack_p50b_73_R",
+        "pack_p50b_74_L",
+        "pack_p50b_74_R",
+        "pack_p50b_75_L",
+        "pack_p50b_75_R",
+        "pack_p50b_76_L",
+        "pack_p50b_76_R",
+        "pack_p50b_77_L",
+        "pack_p50b_77_R"
+      ],
+      "units": 156,
+      "unit_kg": 0.071,
+      "subtotal_kg": 11.075999999999999,
+      "source_key": "cell",
+      "basis": "maximum",
+      "measured": false
+    },
+    {
+      "members": [
+        "power_main_link"
+      ],
+      "units": 1,
+      "unit_kg": 0.125,
+      "subtotal_kg": 0.125,
+      "source_key": "fuse",
+      "basis": "catalogue",
+      "measured": false
+    },
+    {
+      "members": [
+        "power_contactor_0",
+        "power_contactor_1"
+      ],
+      "units": 2,
+      "unit_kg": 0.5,
+      "subtotal_kg": 1.0,
+      "source_key": "gx",
+      "basis": "typical",
+      "measured": false
+    },
+    {
+      "members": [
+        "power_absorber_0",
+        "power_absorber_1",
+        "power_absorber_2",
+        "power_absorber_3"
+      ],
+      "units": 4,
+      "unit_kg": 0.03,
+      "subtotal_kg": 0.12,
+      "source_key": "resistor",
+      "basis": "catalogue",
+      "measured": false
+    },
+    {
+      "members": [
+        "power_precharge_load"
+      ],
+      "units": 1,
+      "unit_kg": 0.03,
+      "subtotal_kg": 0.03,
+      "source_key": "resistor",
+      "basis": "catalogue",
+      "measured": false
+    },
+    {
+      "members": [
+        "power_precharge_relay"
+      ],
+      "units": 1,
+      "unit_kg": 0.045,
+      "subtotal_kg": 0.045,
+      "source_key": "relay",
+      "basis": "approximate",
+      "measured": false
+    },
+    {
+      "members": [
+        "rack_monitor_0",
+        "rack_monitor_1"
+      ],
+      "units": 2,
+      "unit_kg": 0.21,
+      "subtotal_kg": 0.42,
+      "source_key": "orion",
+      "basis": "bare device",
+      "measured": false
+    },
+    {
+      "members": [
+        "rack_dc_converter"
+      ],
+      "units": 1,
+      "unit_kg": 0.8,
+      "subtotal_kg": 0.8,
+      "source_key": "active",
+      "basis": "packing-table proxy",
+      "measured": false
+    },
+    {
+      "members": [
+        "rack_agx_devkit"
+      ],
+      "units": 1,
+      "unit_kg": 0.8725,
+      "subtotal_kg": 0.8725,
+      "source_key": "agx_mass",
+      "basis": "forum quantity, dev kit with case",
+      "measured": false
+    }
+  ],
+  "allocations": [
+    {
+      "id": "pack_monitors",
+      "group": "base",
+      "query": "orion",
+      "w_per_unit": 1.1,
+      "units": 2,
+      "w_total": 2.2,
+      "members": [
+        "rack_monitor_0",
+        "rack_monitor_1"
+      ],
+      "basis": "active"
+    },
+    {
+      "id": "supervisor",
+      "group": "base",
+      "query": null,
+      "w_per_unit": 3,
+      "units": 1,
+      "w_total": 3,
+      "members": [
+        "power_supervisor"
+      ],
+      "basis": "engineering budget including PMIC, independent I/O and local conversion"
+    },
+    {
+      "id": "timing",
+      "group": "base",
+      "query": null,
+      "w_per_unit": 4,
+      "units": 1,
+      "w_total": 4,
+      "members": [
+        "power_rt_mcu"
+      ],
+      "basis": "engineering budget including local CAN, PHY and conversion"
+    },
+    {
+      "id": "protection_logic",
+      "group": "base",
+      "query": null,
+      "w_per_unit": 3,
+      "units": 1,
+      "w_total": 3,
+      "members": [
+        "power_protection_pcb"
+      ],
+      "basis": "engineering budget including current transducer and gate logic"
+    },
+    {
+      "id": "inertial",
+      "group": "base",
+      "query": null,
+      "w_per_unit": 1,
+      "units": 1,
+      "w_total": 1,
+      "members": [
+        "imu_wt901c_ttl_dimensional_model"
+      ],
+      "basis": "engineering budget including local conversion"
+    },
+    {
+      "id": "relay_demand",
+      "group": "transient",
+      "query": "relay",
+      "w_per_unit": 1.2,
+      "units": 1,
+      "w_total": 1.2,
+      "members": [
+        "power_precharge_relay"
+      ],
+      "basis": "transient uncertainty included in every concurrency probe"
+    },
+    {
+      "id": "contactor_hold",
+      "group": "hold",
+      "query": "gx",
+      "w_per_unit": 2.7600000000000002,
+      "units": 2,
+      "w_total": 5.5200000000000005,
+      "members": [
+        "power_contactor_0",
+        "power_contactor_1"
+      ],
+      "basis": "two 12 V coil equivalents at 25 C"
+    },
+    {
+      "id": "auxiliary_optics",
+      "group": "peripherals",
+      "query": null,
+      "w_per_unit": 6.5,
+      "units": 1,
+      "w_total": 6.5,
+      "members": [
+        "optics_upper_rgb_L",
+        "optics_upper_rgb_R",
+        "optics_lower_thermal_core",
+        "optics_lower_tof_core"
+      ],
+      "basis": "aggregate estimate for two RGB, thermal and ToF modules and local conversion"
+    },
+    {
+      "id": "can_adapters",
+      "group": "peripherals",
+      "query": null,
+      "w_per_unit": 1.2,
+      "units": 2,
+      "w_total": 2.4,
+      "members": [
+        "rack_can_0",
+        "rack_can_1"
+      ],
+      "basis": "USB budget including conversion, not measured"
+    },
+    {
+      "id": "thigh_cooling",
+      "group": "peripherals",
+      "query": "legfan",
+      "w_per_unit": 0.96,
+      "units": 2,
+      "w_total": 1.92,
+      "members": [
+        "legbus_fan_frame_L",
+        "legbus_fan_frame_R"
+      ],
+      "basis": "catalogue max each"
+    },
+    {
+      "id": "body_cooling",
+      "group": "peripherals",
+      "query": null,
+      "w_per_unit": 5.0,
+      "units": 2,
+      "w_total": 10.0,
+      "members": [
+        "torso_dorsal_exhaust_impeller_L",
+        "torso_dorsal_exhaust_impeller_R"
+      ],
+      "basis": "fan power allowance each, fan SKU unverified"
+    },
+    {
+      "id": "coolant_circulation",
+      "group": "peripherals",
+      "query": "pump",
+      "w_per_unit": 12.0,
+      "units": 1,
+      "w_total": 12.0,
+      "members": [],
+      "basis": "8 W comparator plus 4 W allocation. No dedicated pump body in the current CAD. Do not book as measured."
+    },
+    {
+      "id": "carrier_storage",
+      "group": "peripherals",
+      "query": null,
+      "w_per_unit": 10.0,
+      "units": 1,
+      "w_total": 10.0,
+      "members": [
+        "rack_agx_devkit"
+      ],
+      "basis": "allowance outside AGX module for carrier, storage and conversion"
+    },
+    {
+      "id": "secondary_position",
+      "group": "peripherals",
+      "query": null,
+      "w_per_unit": 0.25,
+      "units": 30,
+      "w_total": 7.5,
+      "members": [],
+      "basis": "per-axis secondary position sensing allowance, no second full AksIM-2 assumed"
+    },
+    {
+      "id": "D160",
+      "group": "new_drives",
+      "query": "double_guide",
+      "w_per_unit": 4.0,
+      "units": 8,
+      "w_total": 32.0,
+      "members": [
+        "board_elbow_pitch_L",
+        "board_elbow_pitch_R",
+        "board_hip_roll_L",
+        "board_hip_roll_R",
+        "board_shoulder_pitch_L",
+        "board_shoulder_pitch_R",
+        "board_shoulder_yaw_L",
+        "board_shoulder_yaw_R"
+      ],
+      "basis": "family reference ceiling, includes first feedback channel"
+    },
+    {
+      "id": "R80",
+      "group": "new_drives",
+      "query": "gold_guide",
+      "w_per_unit": 4.0,
+      "units": 8,
+      "w_total": 32.0,
+      "members": [
+        "board_hip_yaw_L",
+        "board_hip_yaw_R",
+        "board_shoulder_roll_L",
+        "board_shoulder_roll_R",
+        "board_waist_L",
+        "board_waist_R",
+        "board_wrist_pitch_L",
+        "board_wrist_pitch_R"
+      ],
+      "basis": "family reference ceiling, includes first feedback channel"
+    },
+    {
+      "id": "R50",
+      "group": "new_drives",
+      "query": "gold_guide",
+      "w_per_unit": 4.0,
+      "units": 6,
+      "w_total": 24.0,
+      "members": [
+        "board_forearm_roll_L",
+        "board_forearm_roll_R",
+        "board_grip_L",
+        "board_grip_R",
+        "board_wrist_yaw_L",
+        "board_wrist_yaw_R"
+      ],
+      "basis": "family reference ceiling, includes first feedback channel"
+    },
+    {
+      "id": "leg_8",
+      "group": "retained_drives",
+      "query": null,
+      "w_per_unit": 4.0,
+      "units": 8,
+      "w_total": 32.0,
+      "members": [
+        "legbus_card_0_R",
+        "legbus_card_1_R",
+        "legbus_card_2_R",
+        "legbus_card_3_R",
+        "legbus_card_0_L",
+        "legbus_card_1_L",
+        "legbus_card_2_L",
+        "legbus_card_3_L"
+      ],
+      "basis": "DC-side budget including first encoder. ODrive idle consumption unmeasured, not an upper bound."
+    }
+  ],
+  "groups_w": {
+    "base": 13.2,
+    "hold": 5.5200000000000005,
+    "new_drives": 88.0,
+    "peripherals": 50.32,
+    "retained_drives": 32.0,
+    "transient": 1.2
+  },
+  "hypothetical_efficiency": 0.8,
+  "reference_converter_output_w": {
+    "retained_150_normal": 150.0,
+    "retained_150_at_70C_free_air": 90.0,
+    "candidate_300_normal": 300.0,
+    "candidate_300_at_70C_free_air": 180.0
+  },
+  "profiles": {
+    "local_drive_logic": {
+      "limited": {
+        "agx_module_w": 15.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 69.03999999999999,
+          "full_running": 84.03999999999999,
+          "full_plus_one_coil_event": 129.28,
+          "full_plus_two_coil_events": 173.32
+        },
+        "separated_peak_aux_out_w": 84.03999999999999,
+        "separated_margins_w": {
+          "retained_150_normal": 65.96000000000001,
+          "retained_150_at_70C_free_air": 5.960000000000008,
+          "candidate_300_normal": 215.96,
+          "candidate_300_at_70C_free_air": 95.96000000000001
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -23.319999999999993,
+          "retained_150_at_70C_free_air": -83.32,
+          "candidate_300_normal": 126.68,
+          "candidate_300_at_70C_free_air": 6.680000000000007
+        },
+        "steady_aux_in_w": 105.04999999999998,
+        "drive_logic_local_in_w": 120.0,
+        "steady_fixed_bus_w": 225.04999999999998,
+        "fixed_bus_ceil10_w": 230,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      },
+      "nominal": {
+        "agx_module_w": 30.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 69.03999999999999,
+          "full_running": 99.03999999999999,
+          "full_plus_one_coil_event": 144.28,
+          "full_plus_two_coil_events": 188.32
+        },
+        "separated_peak_aux_out_w": 99.03999999999999,
+        "separated_margins_w": {
+          "retained_150_normal": 50.96000000000001,
+          "retained_150_at_70C_free_air": -9.039999999999992,
+          "candidate_300_normal": 200.96,
+          "candidate_300_at_70C_free_air": 80.96000000000001
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -38.31999999999999,
+          "retained_150_at_70C_free_air": -98.32,
+          "candidate_300_normal": 111.68,
+          "candidate_300_at_70C_free_air": -8.319999999999993
+        },
+        "steady_aux_in_w": 123.79999999999998,
+        "drive_logic_local_in_w": 120.0,
+        "steady_fixed_bus_w": 243.79999999999998,
+        "fixed_bus_ceil10_w": 250,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      },
+      "elevated": {
+        "agx_module_w": 50.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 69.03999999999999,
+          "full_running": 119.03999999999999,
+          "full_plus_one_coil_event": 164.28,
+          "full_plus_two_coil_events": 208.32
+        },
+        "separated_peak_aux_out_w": 119.03999999999999,
+        "separated_margins_w": {
+          "retained_150_normal": 30.960000000000008,
+          "retained_150_at_70C_free_air": -29.039999999999992,
+          "candidate_300_normal": 180.96,
+          "candidate_300_at_70C_free_air": 60.96000000000001
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -58.31999999999999,
+          "retained_150_at_70C_free_air": -118.32,
+          "candidate_300_normal": 91.68,
+          "candidate_300_at_70C_free_air": -28.319999999999993
+        },
+        "steady_aux_in_w": 148.79999999999998,
+        "drive_logic_local_in_w": 120.0,
+        "steady_fixed_bus_w": 268.79999999999995,
+        "fixed_bus_ceil10_w": 270,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      },
+      "stress": {
+        "agx_module_w": 60.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 69.03999999999999,
+          "full_running": 129.04,
+          "full_plus_one_coil_event": 174.27999999999997,
+          "full_plus_two_coil_events": 218.32
+        },
+        "separated_peak_aux_out_w": 129.04,
+        "separated_margins_w": {
+          "retained_150_normal": 20.960000000000008,
+          "retained_150_at_70C_free_air": -39.03999999999999,
+          "candidate_300_normal": 170.96,
+          "candidate_300_at_70C_free_air": 50.96000000000001
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -68.32,
+          "retained_150_at_70C_free_air": -128.32,
+          "candidate_300_normal": 81.68,
+          "candidate_300_at_70C_free_air": -38.31999999999999
+        },
+        "steady_aux_in_w": 161.29999999999998,
+        "drive_logic_local_in_w": 120.0,
+        "steady_fixed_bus_w": 281.29999999999995,
+        "fixed_bus_ceil10_w": 290,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      }
+    },
+    "shared_aux_equivalent": {
+      "limited": {
+        "agx_module_w": 15.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 157.04,
+          "full_running": 172.04,
+          "full_plus_one_coil_event": 217.27999999999997,
+          "full_plus_two_coil_events": 261.32
+        },
+        "separated_peak_aux_out_w": 172.04,
+        "separated_margins_w": {
+          "retained_150_normal": -22.039999999999992,
+          "retained_150_at_70C_free_air": -82.03999999999999,
+          "candidate_300_normal": 127.96000000000001,
+          "candidate_300_at_70C_free_air": 7.960000000000008
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -111.32,
+          "retained_150_at_70C_free_air": -171.32,
+          "candidate_300_normal": 38.68000000000001,
+          "candidate_300_at_70C_free_air": -81.32
+        },
+        "steady_aux_in_w": 215.04999999999998,
+        "drive_logic_local_in_w": 32.0,
+        "steady_fixed_bus_w": 247.04999999999998,
+        "fixed_bus_ceil10_w": 250,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      },
+      "nominal": {
+        "agx_module_w": 30.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 157.04,
+          "full_running": 187.04,
+          "full_plus_one_coil_event": 232.27999999999997,
+          "full_plus_two_coil_events": 276.32
+        },
+        "separated_peak_aux_out_w": 187.04,
+        "separated_margins_w": {
+          "retained_150_normal": -37.03999999999999,
+          "retained_150_at_70C_free_air": -97.03999999999999,
+          "candidate_300_normal": 112.96000000000001,
+          "candidate_300_at_70C_free_air": -7.039999999999992
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -126.32,
+          "retained_150_at_70C_free_air": -186.32,
+          "candidate_300_normal": 23.680000000000007,
+          "candidate_300_at_70C_free_air": -96.32
+        },
+        "steady_aux_in_w": 233.79999999999998,
+        "drive_logic_local_in_w": 32.0,
+        "steady_fixed_bus_w": 265.79999999999995,
+        "fixed_bus_ceil10_w": 270,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      },
+      "elevated": {
+        "agx_module_w": 50.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 157.04,
+          "full_running": 207.04,
+          "full_plus_one_coil_event": 252.27999999999997,
+          "full_plus_two_coil_events": 296.32
+        },
+        "separated_peak_aux_out_w": 207.04,
+        "separated_margins_w": {
+          "retained_150_normal": -57.03999999999999,
+          "retained_150_at_70C_free_air": -117.03999999999999,
+          "candidate_300_normal": 92.96000000000001,
+          "candidate_300_at_70C_free_air": -27.039999999999992
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -146.32,
+          "retained_150_at_70C_free_air": -206.32,
+          "candidate_300_normal": 3.680000000000007,
+          "candidate_300_at_70C_free_air": -116.32
+        },
+        "steady_aux_in_w": 258.79999999999995,
+        "drive_logic_local_in_w": 32.0,
+        "steady_fixed_bus_w": 290.79999999999995,
+        "fixed_bus_ceil10_w": 300,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      },
+      "stress": {
+        "agx_module_w": 60.0,
+        "cohort_aux_out_w": {
+          "essential_only": 14.399999999999999,
+          "essential_plus_coil_event": 63.959999999999994,
+          "including_peripherals": 157.04,
+          "full_running": 217.04,
+          "full_plus_one_coil_event": 262.28,
+          "full_plus_two_coil_events": 306.32
+        },
+        "separated_peak_aux_out_w": 217.04,
+        "separated_margins_w": {
+          "retained_150_normal": -67.03999999999999,
+          "retained_150_at_70C_free_air": -127.03999999999999,
+          "candidate_300_normal": 82.96000000000001,
+          "candidate_300_at_70C_free_air": -37.03999999999999
+        },
+        "worst_overlap_margins_w": {
+          "retained_150_normal": -156.32,
+          "retained_150_at_70C_free_air": -216.32,
+          "candidate_300_normal": -6.319999999999993,
+          "candidate_300_at_70C_free_air": -126.32
+        },
+        "steady_aux_in_w": 271.29999999999995,
+        "drive_logic_local_in_w": 32.0,
+        "steady_fixed_bus_w": 303.29999999999995,
+        "fixed_bus_ceil10_w": 310,
+        "additional_if_secondary_sensors_0p75w_each": 18.75
+      }
+    }
+  },
+  "scope": [
+    "CPU simulation sensitivity only. Existing 150/165 W scalar cases unchanged.",
+    "local_drive_logic assumes the 22 Elmo logic channels draw accounted power via local main-bus supplies. Verify order suffix, voltage window and loss.",
+    "shared_aux_equivalent charges the full 22-channel reference to the auxiliary budget using equivalent watts. It does not assert 12 V compatibility.",
+    "Do not add idle budgets again if telemetry or the drive model already reports total input including quiescent draw.",
+    "Free-air derating is an independent heat stress diagnostic. It does not assert the modeled hot battery case is 70 C.",
+    "No uncontrolled inrush, timing overlap, dwell, hold-up, thermal contact, cooling flow or independent low-voltage source proven.",
+    "No terminal mapping or hardware approval. Rounded ceilings cover the listed planning assumptions only."
+  ],
+  "release": false
+}

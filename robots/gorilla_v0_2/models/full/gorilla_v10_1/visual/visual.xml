@@ -1,0 +1,932 @@
+<mujoco model="gorilla_v10_1">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true" />
+  <option timestep="0.001" gravity="0 0 -9.80665" integrator="implicitfast" cone="elliptic" iterations="64" tolerance="1e-10" jacobian="dense" impratio="5" />
+  <worldbody>
+    <geom name="ground" type="plane" size="0 0 .05" group="0" rgba=".32 .34 .37 1" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+    <body name="pelvis" pos="0 0.0153324794288682 1.20249234556575">
+      <inertial mass="50.09818176855783" pos="7.82700934672023e-06 -0.0121880144642269 0.010160397217953" fullinertia="0.951978100583698 0.999332267884593 1.022227872415 -0.000584512923448359 0.000166183244739961 -0.0267585123923313" />
+      <freejoint name="base" />
+      <body name="waist_yaw" pos="0 -0.00744034590863663 0.162618084027453">
+        <inertial mass="3.6075666864021496" pos="-0.00070387846404681 0.00982730132526901 0.0393443475269235" fullinertia="0.0178502763218559 0.0113551515059466 0.0199184446147421 -1.98331069381674e-06 6.35408114674823e-05 0.00166936157672724" />
+        <joint name="waist_yaw" type="hinge" axis="0 0.139173100960065 0.99026806874157" ref="0.0" damping="1.5" stiffness="0.0" armature="0.41728" springref="0.0" range="-0.418879020478639 0.418879020478639" solreflimit=".005 1" />
+        <body name="torso" pos="0 0.00904625156240425 0.0643674244682022">
+          <inertial mass="104.03874058738067" pos="-0.000117259504986613 -0.00510564425101506 0.345448863404969" fullinertia="7.07770982096883 8.72380997309895 8.45616022811507 0.000426362926401062 -0.000603129516185074 0.156944427969746" />
+          <joint name="waist_pitch" type="hinge" axis="-1 -0 -0" ref="0.0" damping="1.5" stiffness="0.0" armature="0.78892" springref="0.0" range="-0.226892802759263 0.383972435438752" solreflimit=".005 1" />
+          <body name="shoulder_pitch_L" pos="-0.395 -0.01512153724759 0.431301911787172">
+            <inertial mass="4.39253458249399" pos="-0.0720633587168196 0.000917722238764806 0.00891212137530943" fullinertia="0.00834464962299074 0.0142710786272708 0.0106862418756817 -2.66003234987645e-05 0.0016008563080249 -0.000373311576279871" />
+            <joint name="shoulder_pitch_L" type="hinge" axis="1 0 0" ref="-0.03490658503988659" damping="1.5" stiffness="0.0" armature="0.3544064" springref="0.0" range="-1.06465084371654 1.62315620435473" solreflimit=".005 1" />
+            <body name="shoulder_roll_L" pos="-0.08 5.6843418860808e-17 0">
+              <inertial mass="9.876286750753632" pos="-0.0532846904655983 0.0189245853773248 0.00997175787438732" fullinertia="0.256183343482869 0.144217092023971 0.229116307904049 -0.0074529700164445 -0.00324154134460284 0.0136416139491635" />
+              <joint name="shoulder_roll_L" type="hinge" axis="-0 -0.984807753012208 0.17364817766693" ref="0.0" damping="1.5" stiffness="0.0" armature="0.3765952" springref="0.0" range="-0.20943951023932 0.020943951023932" solreflimit=".005 1" />
+              <body name="upper_arm_L" pos="-0.07 -0.0370609728269372 -0.0950078117478822">
+                <inertial mass="19.67554517900571" pos="-0.0786393749380047 -0.0307980914755507 -0.142251761849242" fullinertia="0.229334119108271 0.239927126417366 0.236776319870998 -0.0148479646259458 -0.0521755335562198 -0.0393693495064622" />
+                <joint name="shoulder_yaw_L" type="hinge" axis="0 0.17364817766693 0.984807753012208" ref="0.0" damping="1.5" stiffness="0.0" armature="0.19935360000000002" springref="0.0" range="-0.0349065850398866 0.628318530717959" solreflimit=".005 1" />
+                <body name="elbow_L" pos="-0.095 -0.119294514234264 -0.273438875936855">
+                  <inertial mass="2.1096480824251294" pos="-0.0136434975820297 0.00209025458256761 -0.00326903531676021" fullinertia="0.0023134219727455 0.00584014813917856 0.00556327998739284 0.000249332979413973 -0.000341000986874895 4.91670044816425e-05" />
+                  <joint name="elbow_pitch_L" type="hinge" axis="1 0 0" ref="0.0" damping="1.5" stiffness="0.0" armature="0.09964719999999999" springref="0.0" range="-0.261799387799149 0.261799387799149" solreflimit=".005 1" />
+                  <body name="forearm_L" pos="-0.0175 0.055639544014382 -0.202741809062343">
+                    <inertial mass="15.161169797843394" pos="-0.0258098952596447 0.0139881104237402 0.00975445769870566" fullinertia="0.211379338650413 0.192391875051874 0.127337681603445 0.0129036844550941 -0.0153750980053511 0.0326758880972931" />
+                    <joint name="forearm_roll_L" type="hinge" axis="0.0829521309639255 -0.263738213820235 0.961020862697296" ref="0.0" damping="0.3" stiffness="0.0" armature="0.02123136" springref="0.0" range="-0.383972435438752 0.383972435438752" solreflimit=".005 1" />
+                    <body name="wrist_pitch_L" pos="-0.0175 0.055639544014382 -0.202741809062343">
+                      <inertial mass="0.7188261652832517" pos="-0.00734996236720815 0.00146181884521622 -0.000750722858324252" fullinertia="0.000286176319967773 0.000923302937238946 0.000906762225069829 3.96905461465165e-05 5.54179868910318e-05 -1.55265685598625e-05" />
+                      <joint name="wrist_pitch_L" type="hinge" axis="1 0 0" ref="0.0" damping="0.2" stiffness="0.0" armature="0.028898240000000002" springref="0.0" range="-0.261799387799149 0.349065850398866" solreflimit=".005 1" />
+                      <body name="hand_L" pos="0 0.000886735698289755 -0.00309093833671568">
+                        <inertial mass="4.280273919944887" pos="-0.0308465835305003 0.0323249152060281 -0.113512076762685" fullinertia="0.0199385878295545 0.0189577645485323 0.0184690086183149 -0.000987411937985759 -0.00164895764830128 0.00153797624840738" />
+                        <joint name="wrist_yaw_L" type="hinge" axis="0 0.964344444080887 0.264650322445155" ref="0.0" damping="0.25" stiffness="0.0" armature="0.08053759999999999" springref="0.0" range="-0.226892802759263 0.226892802759263" solreflimit=".005 1" />
+                        <body name="grip_L" pos="0 0.0471493161280522 -0.171939540794597">
+                          <inertial mass="0.49232" pos="0.0194600796230094 0.017703060111211 -0.0464808160255982" fullinertia="0.00117960871522237 0.000607526891017531 0.00093100937137821 -2.08017843636845e-05 0.000232271544327976 -1.99637563123388e-06" />
+                          <joint name="grip_L" type="hinge" axis="-0 -0.964344444080887 -0.264650322445155" ref="0.0" damping="0.06" stiffness="0.0" armature="0.004617" springref="0.0" range="-0.0523598775598299 0.523598775598299" solreflimit=".005 1" />
+                          <geom name="four_fingers_L" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="-0.006 -0.0347765006289503 -0.0578189809078416 -0.006 0.0412234993710497 -0.0578189809078416" size="0.052000000000000005" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                          <geom name="tip_L" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="0.061 -0.0227765006289503 -0.0858189809078416 0.058 0.0622234993710497 -0.0858189809078416" size="0.024" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                          <geom mesh="skin_grip_L_068" name="skin_grip_L_068" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                          <geom mesh="skin_grip_L_069" name="skin_grip_L_069" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                          <geom mesh="skin_grip_L_070" name="skin_grip_L_070" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        </body>
+                        <geom name="palm_L" type="box" group="3" rgba=".40 .43 .46 1" pos="-0.02 0.028372815499102 -0.0997585217024389" size="0.088 0.094 0.075" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                        <geom name="thumb_L" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="0.012 0.111372815499102 -0.0837585217024389 0.079 0.160372815499102 -0.159758521702439" size="0.018000000000000002" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                        <geom mesh="skin_hand_L_074" name="skin_hand_L_074" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_075" name="skin_hand_L_075" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_076" name="skin_hand_L_076" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_077" name="skin_hand_L_077" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_078" name="skin_hand_L_078" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_079" name="skin_hand_L_079" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_080" name="skin_hand_L_080" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_081" name="skin_hand_L_081" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_L_082" name="skin_hand_L_082" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      </body>
+                      <geom mesh="skin_wrist_pitch_L_296" name="skin_wrist_pitch_L_296" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      <geom mesh="skin_wrist_pitch_L_297" name="skin_wrist_pitch_L_297" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    </body>
+                    <body name="wrist_crank_L" pos="-0.0431274598926766 0.00140688144385084 0.0869728919599804">
+                      <inertial mass="0.387878229782766" pos="-0.00725889766294472 0.00368629327175437 -0.00232608808391797" fullinertia="0.000109342077111387 0.000468273023904751 0.000497496457381165 6.22260914396306e-05 -3.92647795743286e-05 3.06345952935094e-05" />
+                      <joint name="wrist_crank_L" type="hinge" axis="1 0 0" ref="0.0" damping="0.1" stiffness="0.0" armature="0.0005" springref="0.0" />
+                      <body name="wrist_rod_L" pos="-0.0536225401073234 0.0402058739344536 -0.025367059371551">
+                        <inertial mass="0.17962933362047886" pos="-0.00876197202827166 0.0334629944720452 -0.134524036428266" fullinertia="0.000990693434224265 0.000966439614459089 4.30581389320803e-05 -2.43342520125331e-06 3.2987635988113e-05 0.000157454907110199" />
+                        <joint name="wrist_rod_L" type="hinge" axis="1 0 0" ref="0.0" damping="0.02" stiffness="0.0" armature="0.0001" springref="0.0" />
+                        <geom mesh="skin_wrist_rod_L_300" name="skin_wrist_rod_L_300" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      </body>
+                      <geom mesh="skin_wrist_crank_L_292" name="skin_wrist_crank_L_292" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      <geom mesh="skin_wrist_crank_L_293" name="skin_wrist_crank_L_293" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    </body>
+                    <geom name="lower_arm_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.0275 -0.0191009047882263 0.0544087308985022 -0.0375 0.0428990952117737 -0.104591269101498" size="0.112" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom mesh="skin_forearm_L_028" name="skin_forearm_L_028" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_029" name="skin_forearm_L_029" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_030" name="skin_forearm_L_030" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_031" name="skin_forearm_L_031" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_032" name="skin_forearm_L_032" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_033" name="skin_forearm_L_033" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_034" name="skin_forearm_L_034" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_035" name="skin_forearm_L_035" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_036" name="skin_forearm_L_036" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_L_037" name="skin_forearm_L_037" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <geom name="elbow_L" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="0.005 -0.000461360773844319 -0.000333078163841037 -0.08 -0.000461360773844319 -0.000333078163841037" size="0.067" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                  <geom mesh="skin_elbow_L_006" name="skin_elbow_L_006" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_elbow_L_007" name="skin_elbow_L_007" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <body name="elbow_crank_L" pos="-0.10191 -0.00466950885977508 -0.12967926776092">
+                  <inertial mass="0.7808999999999999" pos="-0.0114353755922654 0.00499668655793115 -0.00391886053949406" fullinertia="0.00039013179230832 0.00184744977011088 0.00191046747976194 0.000229603874460396 -0.000180073996804133 0.000128373427425115" />
+                  <joint name="elbow_crank_L" type="hinge" axis="1 0 0" ref="0.0" damping="0.1" stiffness="0.0" armature="0.0005" springref="0.0" />
+                  <body name="elbow_rod_L" pos="-0.07409 0.0503667531784113 -0.039496129864393">
+                    <inertial mass="0.25308" pos="-0.0114410834518728 -0.0515633612377733 -0.055005794016522" fullinertia="0.000580468097338451 0.000252630131426367 0.000367697092166871 3.63354554857274e-05 2.21682848318923e-05 -0.000267084182320828" />
+                    <joint name="elbow_rod_L" type="hinge" axis="1 0 0" ref="0.0" damping="0.02" stiffness="0.0" armature="0.0001" springref="0.0" />
+                    <geom mesh="skin_elbow_rod_L_014" name="skin_elbow_rod_L_014" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_elbow_rod_L_015" name="skin_elbow_rod_L_015" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <geom mesh="skin_elbow_crank_L_010" name="skin_elbow_crank_L_010" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_elbow_crank_L_011" name="skin_elbow_crank_L_011" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <geom name="bicep_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.045 -0.00475587500810872 -0.0757719541006961 -0.104 -0.0787558750081087 -0.168771954100696" size="0.11" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                <geom name="upper_guard_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.135 0.0362441249918913 -0.0967719541006961 -0.14 -0.0747558750081087 -0.177771954100696" size="0.09" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                <geom mesh="skin_upper_arm_L_268" name="skin_upper_arm_L_268" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_269" name="skin_upper_arm_L_269" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_270" name="skin_upper_arm_L_270" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_271" name="skin_upper_arm_L_271" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_272" name="skin_upper_arm_L_272" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_273" name="skin_upper_arm_L_273" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_274" name="skin_upper_arm_L_274" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_275" name="skin_upper_arm_L_275" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_L_276" name="skin_upper_arm_L_276" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+              </body>
+              <geom name="shoulder_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.063 -0.0678168478350459 0.0812202341514217 -0.065 0.133183152164954 0.0202202341514217" size="0.14200000000000002" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom name="shoulder_edge_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.152 -0.0708168478350459 -0.0307797658485783 -0.138 0.101183152164954 -0.0287797658485783" size="0.094" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom mesh="skin_shoulder_roll_L_190" name="skin_shoulder_roll_L_190" type="mesh" rgba="0.0627450980392157 0.0666666666666667 0.0627450980392157 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_191" name="skin_shoulder_roll_L_191" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_192" name="skin_shoulder_roll_L_192" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_193" name="skin_shoulder_roll_L_193" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_194" name="skin_shoulder_roll_L_194" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_195" name="skin_shoulder_roll_L_195" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_196" name="skin_shoulder_roll_L_196" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_197" name="skin_shoulder_roll_L_197" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_198" name="skin_shoulder_roll_L_198" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_L_199" name="skin_shoulder_roll_L_199" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+            </body>
+            <geom mesh="skin_shoulder_pitch_L_176" name="skin_shoulder_pitch_L_176" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_L_177" name="skin_shoulder_pitch_L_177" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_L_178" name="skin_shoulder_pitch_L_178" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_L_179" name="skin_shoulder_pitch_L_179" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_L_180" name="skin_shoulder_pitch_L_180" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_L_181" name="skin_shoulder_pitch_L_181" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_L_182" name="skin_shoulder_pitch_L_182" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+          </body>
+          <body name="shoulder_pitch_R" pos="0.395 -0.01512153724759 0.431301911787172">
+            <inertial mass="4.39253458249399" pos="0.0720633587168195 0.000917722238764761 0.00891212137530852" fullinertia="0.00834464964850771 0.0142710786287632 0.0106862418518356 2.66003522533121e-05 -0.00160085614269915 -0.000373311580697799" />
+            <joint name="shoulder_pitch_R" type="hinge" axis="1 0 0" ref="-0.03490658503988659" damping="1.5" stiffness="0.0" armature="0.3544064" springref="0.0" range="-1.06465084371654 1.62315620435473" solreflimit=".005 1" />
+            <body name="shoulder_roll_R" pos="0.08 5.6843418860808e-17 0">
+              <inertial mass="9.876286750753636" pos="0.0532846904655983 0.0189245853773249 0.00997175787438732" fullinertia="0.256183343491413 0.144217092023976 0.229116307896255 0.00745297001562946 0.00324154134551441 0.0136416139475477" />
+              <joint name="shoulder_roll_R" type="hinge" axis="0 0.984807753012208 -0.17364817766693" ref="0.0" damping="1.5" stiffness="0.0" armature="0.3765952" springref="0.0" range="-0.20943951023932 0.020943951023932" solreflimit=".005 1" />
+              <body name="upper_arm_R" pos="0.07 -0.0370609728269372 -0.0950078117478822">
+                <inertial mass="19.675545179005702" pos="0.0786393749380054 -0.0307980914755507 -0.142251761849242" fullinertia="0.229334107879347 0.239927310481316 0.236776370615156 0.0148479313095262 0.0521756774215178 -0.0393693036840912" />
+                <joint name="shoulder_yaw_R" type="hinge" axis="0 0.17364817766693 0.984807753012208" ref="0.0" damping="1.5" stiffness="0.0" armature="0.19935360000000002" springref="0.0" range="-0.628318530717959 0.0349065850398866" solreflimit=".005 1" />
+                <body name="elbow_R" pos="0.095 -0.119294514234264 -0.273438875936855">
+                  <inertial mass="2.1096480824251294" pos="0.0136434975820297 0.00209025458256761 -0.00326903531676021" fullinertia="0.00231342197274576 0.00584014813917817 0.00556327998739288 -0.000249332979414044 0.000341000986874648 4.91670044819265e-05" />
+                  <joint name="elbow_pitch_R" type="hinge" axis="1 0 0" ref="0.0" damping="1.5" stiffness="0.0" armature="0.09964719999999999" springref="0.0" range="-0.261799387799149 0.261799387799149" solreflimit=".005 1" />
+                  <body name="forearm_R" pos="0.0175 0.055639544014382 -0.202741809062343">
+                    <inertial mass="15.161159797843396" pos="0.0258099615144015 0.0139881085887458 0.00975444166367743" fullinertia="0.211379196490132 0.192391699875341 0.127337537248346 -0.0129036749718201 0.015375058034562 0.0326758643153296" />
+                    <joint name="forearm_roll_R" type="hinge" axis="-0.0829521309639255 -0.263738213820235 0.961020862697296" ref="0.0" damping="0.3" stiffness="0.0" armature="0.02123136" springref="0.0" range="-0.383972435438752 0.383972435438752" solreflimit=".005 1" />
+                    <body name="wrist_pitch_R" pos="0.0175 0.055639544014382 -0.202741809062343">
+                      <inertial mass="0.7188261652832517" pos="0.00734996236720815 0.00146181884521622 -0.000750722858324252" fullinertia="0.000286176319959786 0.000923302936633317 0.000906762225686715 -3.9690546201095e-05 -5.54179869169811e-05 -1.5526565764213e-05" />
+                      <joint name="wrist_pitch_R" type="hinge" axis="1 0 0" ref="0.0" damping="0.2" stiffness="0.0" armature="0.028898240000000002" springref="0.0" range="-0.261799387799149 0.349065850398866" solreflimit=".005 1" />
+                      <body name="hand_R" pos="0 0.000886735698289755 -0.00309093833671568">
+                        <inertial mass="4.280249038839516" pos="0.0308470302349596 0.0323249448145013 -0.113512113739598" fullinertia="0.0199385244069667 0.0189576023026287 0.0184688136288188 0.000987421675064757 0.00164894549338994 0.00153798526722116" />
+                        <joint name="wrist_yaw_R" type="hinge" axis="0 0.964344444080887 0.264650322445155" ref="0.0" damping="0.25" stiffness="0.0" armature="0.08053759999999999" springref="0.0" range="-0.226892802759263 0.226892802759263" solreflimit=".005 1" />
+                        <body name="grip_R" pos="0 0.0471493161280522 -0.171939540794597">
+                          <inertial mass="0.49232" pos="-0.0194600796230094 0.017703060111211 -0.0464808160255982" fullinertia="0.0011796087152967 0.000607526891021018 0.000931009371317031 2.08017843734001e-05 -0.000232271544366172 -1.99637561293297e-06" />
+                          <joint name="grip_R" type="hinge" axis="0 0.964344444080887 0.264650322445155" ref="0.0" damping="0.06" stiffness="0.0" armature="0.004617" springref="0.0" range="-0.0523598775598299 0.523598775598299" solreflimit=".005 1" />
+                          <geom name="four_fingers_R" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="0.006 -0.0347765006289503 -0.0578189809078416 0.006 0.0412234993710497 -0.0578189809078416" size="0.052000000000000005" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                          <geom name="tip_R" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="-0.061 -0.0227765006289503 -0.0858189809078416 -0.058 0.0622234993710497 -0.0858189809078416" size="0.024" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                          <geom mesh="skin_grip_R_071" name="skin_grip_R_071" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                          <geom mesh="skin_grip_R_072" name="skin_grip_R_072" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                          <geom mesh="skin_grip_R_073" name="skin_grip_R_073" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        </body>
+                        <geom name="palm_R" type="box" group="3" rgba=".40 .43 .46 1" pos="0.02 0.028372815499102 -0.0997585217024389" size="0.088 0.094 0.075" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                        <geom name="thumb_R" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="-0.012 0.111372815499102 -0.0837585217024389 -0.079 0.160372815499102 -0.159758521702439" size="0.018000000000000002" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                        <geom mesh="skin_hand_R_083" name="skin_hand_R_083" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_084" name="skin_hand_R_084" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_085" name="skin_hand_R_085" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_086" name="skin_hand_R_086" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_087" name="skin_hand_R_087" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_088" name="skin_hand_R_088" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_089" name="skin_hand_R_089" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_090" name="skin_hand_R_090" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+                        <geom mesh="skin_hand_R_091" name="skin_hand_R_091" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      </body>
+                      <geom mesh="skin_wrist_pitch_R_298" name="skin_wrist_pitch_R_298" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      <geom mesh="skin_wrist_pitch_R_299" name="skin_wrist_pitch_R_299" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    </body>
+                    <body name="wrist_crank_R" pos="0.0431274598926766 0.00140688144385084 0.0869728919599804">
+                      <inertial mass="0.387878229782766" pos="0.00725889766294495 0.00368629327175437 -0.00232608808391797" fullinertia="0.000109342077111557 0.000468273023904725 0.000497496457381095 -6.22260914396411e-05 3.92647795742718e-05 3.06345952934951e-05" />
+                      <joint name="wrist_crank_R" type="hinge" axis="1 0 0" ref="0.0" damping="0.1" stiffness="0.0" armature="0.0005" springref="0.0" />
+                      <body name="wrist_rod_R" pos="0.0536225401073235 0.0402058739344536 -0.025367059371551">
+                        <inertial mass="0.17962933362047886" pos="0.00876197202827132 0.0334629944720452 -0.134524036428266" fullinertia="0.000990693434176654 0.000966439614331977 4.30581390114756e-05 2.43342520287155e-06 -3.29876359874773e-05 0.000157454907062331" />
+                        <joint name="wrist_rod_R" type="hinge" axis="1 0 0" ref="0.0" damping="0.02" stiffness="0.0" armature="0.0001" springref="0.0" />
+                        <geom mesh="skin_wrist_rod_R_301" name="skin_wrist_rod_R_301" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      </body>
+                      <geom mesh="skin_wrist_crank_R_294" name="skin_wrist_crank_R_294" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                      <geom mesh="skin_wrist_crank_R_295" name="skin_wrist_crank_R_295" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    </body>
+                    <geom name="lower_arm_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0.0275 -0.0191009047882263 0.0544087308985022 0.0375 0.0428990952117737 -0.104591269101498" size="0.112" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom mesh="skin_forearm_R_038" name="skin_forearm_R_038" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_039" name="skin_forearm_R_039" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_040" name="skin_forearm_R_040" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_041" name="skin_forearm_R_041" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_042" name="skin_forearm_R_042" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_043" name="skin_forearm_R_043" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_044" name="skin_forearm_R_044" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_045" name="skin_forearm_R_045" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_046" name="skin_forearm_R_046" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forearm_R_047" name="skin_forearm_R_047" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <geom name="elbow_R" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="-0.005 -0.000461360773844319 -0.000333078163841037 0.08 -0.000461360773844319 -0.000333078163841037" size="0.067" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                  <geom mesh="skin_elbow_R_008" name="skin_elbow_R_008" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_elbow_R_009" name="skin_elbow_R_009" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <body name="elbow_crank_R" pos="0.10191 -0.00466950885977508 -0.12967926776092">
+                  <inertial mass="0.7808999999999999" pos="0.0114353755922654 0.00499668655793115 -0.00391886053949406" fullinertia="0.000390131792307536 0.0018474497701098 0.00191046747976137 -0.000229603874460498 0.000180073996803731 0.000128373427424819" />
+                  <joint name="elbow_crank_R" type="hinge" axis="1 0 0" ref="0.0" damping="0.1" stiffness="0.0" armature="0.0005" springref="0.0" />
+                  <body name="elbow_rod_R" pos="0.07409 0.0503667531784113 -0.039496129864393">
+                    <inertial mass="0.25308" pos="0.0114410834518728 -0.0515633612377733 -0.055005794016522" fullinertia="0.000580468097370115 0.000252630131307905 0.000367697092316897 -3.63354554872012e-05 -2.21682848319947e-05 -0.000267084182192859" />
+                    <joint name="elbow_rod_R" type="hinge" axis="1 0 0" ref="0.0" damping="0.02" stiffness="0.0" armature="0.0001" springref="0.0" />
+                    <geom mesh="skin_elbow_rod_R_016" name="skin_elbow_rod_R_016" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_elbow_rod_R_017" name="skin_elbow_rod_R_017" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <geom mesh="skin_elbow_crank_R_012" name="skin_elbow_crank_R_012" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_elbow_crank_R_013" name="skin_elbow_crank_R_013" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <geom name="bicep_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0.045 -0.00475587500810872 -0.0757719541006961 0.104 -0.0787558750081087 -0.168771954100696" size="0.11" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                <geom name="upper_guard_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0.135 0.0362441249918913 -0.0967719541006961 0.14 -0.0747558750081087 -0.177771954100696" size="0.09" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                <geom mesh="skin_upper_arm_R_277" name="skin_upper_arm_R_277" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_278" name="skin_upper_arm_R_278" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_279" name="skin_upper_arm_R_279" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_280" name="skin_upper_arm_R_280" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_281" name="skin_upper_arm_R_281" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_282" name="skin_upper_arm_R_282" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_283" name="skin_upper_arm_R_283" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_284" name="skin_upper_arm_R_284" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_upper_arm_R_285" name="skin_upper_arm_R_285" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+              </body>
+              <geom name="shoulder_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0.063 -0.0678168478350459 0.0812202341514217 0.065 0.133183152164954 0.0202202341514217" size="0.14200000000000002" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom name="shoulder_edge_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0.152 -0.0708168478350459 -0.0307797658485783 0.138 0.101183152164954 -0.0287797658485783" size="0.094" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom mesh="skin_shoulder_roll_R_200" name="skin_shoulder_roll_R_200" type="mesh" rgba="0.0627450980392157 0.0666666666666667 0.0627450980392157 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_201" name="skin_shoulder_roll_R_201" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_202" name="skin_shoulder_roll_R_202" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_203" name="skin_shoulder_roll_R_203" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_204" name="skin_shoulder_roll_R_204" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_205" name="skin_shoulder_roll_R_205" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_206" name="skin_shoulder_roll_R_206" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_207" name="skin_shoulder_roll_R_207" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_208" name="skin_shoulder_roll_R_208" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_209" name="skin_shoulder_roll_R_209" type="mesh" rgba="0.788235294117647 0.952941176470588 0.16078431372549 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shoulder_roll_R_210" name="skin_shoulder_roll_R_210" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+            </body>
+            <geom mesh="skin_shoulder_pitch_R_183" name="skin_shoulder_pitch_R_183" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_R_184" name="skin_shoulder_pitch_R_184" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_R_185" name="skin_shoulder_pitch_R_185" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_R_186" name="skin_shoulder_pitch_R_186" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_R_187" name="skin_shoulder_pitch_R_187" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_R_188" name="skin_shoulder_pitch_R_188" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_shoulder_pitch_R_189" name="skin_shoulder_pitch_R_189" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+          </body>
+          <site name="imu_site" size=".008" pos="-1.04591890703887e-14 0.0217426035240262 0.599253819528809" quat="0.997564050259824 -0.0697564737441253 0 0" group="4" rgba="0 0 0 0" />
+          <geom name="torso_base" type="box" group="3" rgba=".40 .43 .46 1" pos="0 -0.00193838508263585 0.150522145938594" size="0.247 0.26 0.133" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+          <geom name="torso_primary" type="box" group="3" rgba=".90 .88 .85 1" pos="0 -0.0119383850826358 0.400522145938594" size="0.355 0.292 0.184" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+          <geom name="torso_crown" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.24 -0.0419383850826359 0.590522145938594 0.24 -0.0419383850826359 0.590522145938594" size="0.125" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+          <geom name="torso_rear" type="box" group="3" rgba=".90 .88 .85 1" pos="0 -0.173938385082636 0.610522145938594" size="0.308 0.095 0.085" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+          <geom name="torso_brow" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.223 0.161061614917364 0.552522145938594 0.223 0.161061614917364 0.552522145938594" size="0.115" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+          <geom name="torso_prow" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="0 0.293061614917364 0.445522145938594 0 0.289061614917364 0.176522145938594" size="0.13" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+          <geom mesh="skin_torso_247" name="skin_torso_247" type="mesh" rgba="0.0627450980392157 0.0666666666666667 0.0627450980392157 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_248" name="skin_torso_248" type="mesh" rgba="0.0627450980392157 0.0745098039215686 0.0745098039215686 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_249" name="skin_torso_249" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_250" name="skin_torso_250" type="mesh" rgba="0.145098039215686 0.16078431372549 0.16078431372549 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_251" name="skin_torso_251" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_252" name="skin_torso_252" type="mesh" rgba="0.207843137254902 0.227450980392157 0.223529411764706 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_253" name="skin_torso_253" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_254" name="skin_torso_254" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_255" name="skin_torso_255" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_256" name="skin_torso_256" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_257" name="skin_torso_257" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_258" name="skin_torso_258" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_259" name="skin_torso_259" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_260" name="skin_torso_260" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_261" name="skin_torso_261" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_262" name="skin_torso_262" type="mesh" rgba="0.745098039215686 0.756862745098039 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_263" name="skin_torso_263" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_264" name="skin_torso_264" type="mesh" rgba="0.788235294117647 0.952941176470588 0.16078431372549 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_265" name="skin_torso_265" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_266" name="skin_torso_266" type="mesh" rgba="1 0.674509803921569 0.0705882352941176 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_torso_267" name="skin_torso_267" type="mesh" rgba="1 0.67843137254902 0.0784313725490196 1" group="2" contype="0" conaffinity="0" mass="0" />
+        </body>
+        <geom mesh="skin_waist_yaw_286" name="skin_waist_yaw_286" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_waist_yaw_287" name="skin_waist_yaw_287" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_waist_yaw_288" name="skin_waist_yaw_288" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_waist_yaw_289" name="skin_waist_yaw_289" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_waist_yaw_290" name="skin_waist_yaw_290" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_waist_yaw_291" name="skin_waist_yaw_291" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="hip_yaw_L" pos="-0.215 -0.0221338033195491 0.0939951847203436">
+        <inertial mass="4.673868702966128" pos="-0.0362040349209248 -0.0952307895485927 -0.0434418551987171" fullinertia="0.0202004738442312 0.0111434353957473 0.0195104538487075 -0.00298954627304827 -0.00104440820449814 -0.0025624960891104" />
+        <joint name="hip_yaw_L" type="hinge" axis="0 0.139173100960065 0.99026806874157" ref="0.0" damping="1.5" stiffness="0.0" armature="0.41728" springref="0.0" range="-0.488692190558412 0.244346095279206" solreflimit=".005 1" />
+        <body name="hip_roll_L" pos="-0.043 -0.00904625156240425 -0.064367424468202">
+          <inertial mass="2.1869674323284505" pos="-0.0270264336101008 -0.00202107837876949 -0.0110654213260357" fullinertia="0.00568366391593468 0.00443420520960394 0.00693711111518376 0.00184193340409758 -0.00109659119805631 0.00111421289892462" />
+          <joint name="hip_roll_L" type="hinge" axis="0 0.99026806874157 -0.139173100960065" ref="0.0" damping="1.5" stiffness="0.0" armature="1.4176256" springref="0.0" range="-0.383972435438752 0.383972435438752" solreflimit=".005 1" />
+          <body name="thigh_L" pos="-0.06 0.0311800548819533 -0.0296277602521416">
+            <inertial mass="42.10108863374188" pos="-0.0703344427473866 0.160801625934066 -0.265454842455498" fullinertia="2.52016577139448 2.28570714177649 0.866387203110649 0.0253367285993311 -0.047039010747486 0.827570567779623" />
+            <joint name="hip_pitch_L" type="hinge" axis="1 0 0" ref="0.5270894341022875" damping="1.5" stiffness="0.0" armature="0.31149" springref="0.0" range="-0.541052068118242 1.50098315671512" solreflimit=".005 1" />
+            <body name="shin_L" pos="-0.082 0.244847256142557 -0.494115190172758">
+              <inertial mass="26.25290681476618" pos="-0.00357094703576973 -0.0647241554905829 -0.196552194895724" fullinertia="0.948014959620014 0.84977178997694 0.271419577093963 -0.00247961751820479 -0.00857597251947528 -0.283724953890976" />
+              <joint name="knee_pitch_L" type="hinge" axis="1 0 0" ref="-0.767944870877505" damping="3.0" stiffness="310" armature="1.2914917465392877" springref="0.0" range="-1.5707963267949 0.0174532925199433" solreflimit=".005 1" />
+              <body name="ankle_carrier_L" pos="0 -0.205179735571425 -0.553377155392992">
+                <inertial mass="3.0907642648216496" pos="-0.0245502915396919 -0.00463199551391145 -0.00954434961028926" fullinertia="0.00520293937752953 0.0170550059657018 0.0171626427330812 -0.0011841737517807 0.00215859866078248 0.000599203677666379" />
+                <joint name="ankle_output_L" type="hinge" axis="1 0 0" ref="0.38048177693476387" damping="0.8" stiffness="0.0" armature="0.001" springref="0.0" range="-0.191986217719376 1.1693705988362" solreflimit=".005 1" />
+                <body name="foot_L" pos="0 0 -0.05">
+                  <inertial mass="3.2677744071281545" pos="9.82819941305024e-06 0.0126798626173853 -0.0108577629560157" fullinertia="0.0330251444885595 0.026077812770644 0.0548466955376686 5.83032466861403e-07 1.45471334189505e-06 -0.00129050804232789" />
+                  <joint name="ankle_roll_L" type="hinge" axis="0 1 0" ref="0.0" damping="9.0" stiffness="280.0" armature="0.001" springref="0.0" range="-0.0872664625997165 0.0872664625997165" solreflimit=".005 1" />
+                  <body name="forefoot_L" pos="0.000439999999999998 0.082 -0.059">
+                    <inertial mass="3.30173" pos="-0.000439999999999998 0.114629448743537 -0.0134352718726243" fullinertia="0.015362114136149 0.0233130485969928 0.0332213532517158 1.76325004323345e-12 3.96006055470554e-13 -0.00136384857741052" />
+                    <joint name="forefoot_L" type="hinge" axis="1 0 0" ref="0.0" damping="9.123800000000001" stiffness="4802.000000000001" armature="0.0005" springref="-0.02165764264889629" range="-0.0174532925199433 0.0174532925199433" solreflimit=".005 1" />
+                    <geom name="forefoot_pad_in_L" type="box" group="3" rgba=".16 .17 .19 1" pos="0.07506 0.098 -0.04" size="0.0685 0.118 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="forefoot_pad_out_L" type="box" group="3" rgba=".16 .17 .19 1" pos="-0.07594 0.098 -0.04" size="0.0685 0.118 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="forefoot_shell_L" type="box" group="3" rgba=".90 .88 .85 1" pos="-0.000439999999999998 0.125 -0.008" size="0.123 0.072 0.023" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom mesh="skin_forefoot_L_048" name="skin_forefoot_L_048" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_L_049" name="skin_forefoot_L_049" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_L_050" name="skin_forefoot_L_050" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_L_051" name="skin_forefoot_L_051" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_L_052" name="skin_forefoot_L_052" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <body name="forefoot_wishbone_L" pos="0.09862 0.094 -0.029">
+                    <inertial mass="0.1497" pos="-0.0986199999999999 0.04798 -0.01919" fullinertia="0.000238785457656395 0.00159531875773101 0.00176101757118199 -6.34098236169755e-11 5.40218585526357e-11 7.89045929383925e-05" />
+                    <joint name="forefoot_wishbone_L" type="hinge" axis="1 0 0" ref="0.0" damping="0.03" stiffness="0.0" armature="0.0001" springref="0.0" />
+                    <geom mesh="skin_forefoot_wishbone_L_058" name="skin_forefoot_wishbone_L_058" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <body name="heel_L" pos="0.000439999999999998 -0.086 -0.059">
+                    <inertial mass="2.50877" pos="-0.000439999999999941 -0.0950589311096673 -0.0124698350984745" fullinertia="0.0062034645786214 0.0168983415252551 0.0189943890063573 5.85340693528346e-11 -1.13285233717717e-10 0.00055366854389688" />
+                    <joint name="heel_L" type="hinge" axis="-1 -0 -0" ref="0.0" damping="6.703200000000001" stiffness="3528.0000000000005" armature="0.0005" springref="-0.02664399092970521" range="-0.0174532925199433 0.0174532925199433" solreflimit=".005 1" />
+                    <geom name="heel_pad_in_L" type="box" group="3" rgba=".16 .17 .19 1" pos="0.07106 -0.084 -0.04" size="0.0645 0.078 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="heel_pad_out_L" type="box" group="3" rgba=".16 .17 .19 1" pos="-0.07194 -0.084 -0.04" size="0.0645 0.078 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="heel_shell_L" type="box" group="3" rgba=".90 .88 .85 1" pos="-0.000439999999999998 -0.094 -0.008" size="0.123 0.062 0.023" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom mesh="skin_heel_L_092" name="skin_heel_L_092" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_L_093" name="skin_heel_L_093" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_L_094" name="skin_heel_L_094" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_L_095" name="skin_heel_L_095" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_L_096" name="skin_heel_L_096" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <body name="heel_wishbone_L" pos="0.09462 -0.09 -0.031">
+                    <inertial mass="0.13758" pos="-0.09462 -0.04219 -0.01822" fullinertia="0.000181071652158816 0.00135417657890851 0.00147198331337095 8.10299644169226e-11 3.1232602164317e-12 -6.25306652329312e-05" />
+                    <joint name="heel_wishbone_L" type="hinge" axis="-1 -0 -0" ref="0.0" damping="0.03" stiffness="0.0" armature="0.0001" springref="0.0" />
+                    <geom mesh="skin_heel_wishbone_L_102" name="skin_heel_wishbone_L_102" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <geom name="foot_bridge_L" type="box" group="3" rgba=".40 .43 .46 1" pos="0 0.01 -0.021" size="0.11 0.126 0.043" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                  <geom mesh="skin_foot_L_018" name="skin_foot_L_018" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_L_019" name="skin_foot_L_019" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_L_020" name="skin_foot_L_020" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_L_021" name="skin_foot_L_021" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_L_022" name="skin_foot_L_022" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <geom name="ankle_L" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="0.074 -0.012 0.006 -0.088 -0.012 0.006" size="0.056" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                <geom mesh="skin_ankle_carrier_L_000" name="skin_ankle_carrier_L_000" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_ankle_carrier_L_001" name="skin_ankle_carrier_L_001" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_ankle_carrier_L_002" name="skin_ankle_carrier_L_002" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+              </body>
+              <body name="forward_drive_L" pos="0 -0.0959975919196558 -0.280402322290004">
+                <inertial mass="0.7991908185661764" pos="-0.047311453365198 -0.00487481740627368 0.00227379320684048" fullinertia="0.0004654129984794 0.00118755587465641 0.00137393437656107 -0.000166365354829051 7.75988814292375e-05 0.000110348723217425" />
+                <joint name="ankle_pitch_L" type="hinge" axis="1 0 0" ref="0.38048177693476387" damping="1.5" stiffness="0.0" armature="0.31149" springref="0.0" range="-0.174532925199433 0.942477796076938" solreflimit=".005 1" />
+                <body name="forward_tendon_L" pos="-0.0992499999999999 -0.0815677008332985 0.0380356435566629">
+                  <inertial mass="0.6101441052238612" pos="-0.0086551748156831 -0.0579842181610249 -0.144921699663736" fullinertia="0.00701095402186104 0.00606787147464937 0.0010309417844899 -5.0770486342131e-05 -0.000127284587487482 -0.00239816174325402" />
+                  <joint name="rod_L" type="hinge" axis="1 0 0" ref="-0.38048177693476387" damping="0.5" stiffness="0.0" armature="0.001" springref="0.0" />
+                  <geom mesh="skin_forward_tendon_L_064" name="skin_forward_tendon_L_064" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_forward_tendon_L_065" name="skin_forward_tendon_L_065" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <geom mesh="skin_forward_drive_L_060" name="skin_forward_drive_L_060" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_forward_drive_L_061" name="skin_forward_drive_L_061" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+              </body>
+              <geom name="lower_leg_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0 -0.00517973557142483 -0.0853771553929925 0 -0.168179735571425 -0.442377155392992" size="0.101" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom name="ankle_link_L" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="-0.119 -0.279179735571425 -0.510377155392992 -0.119 -0.159179735571425 -0.242377155392992" size="0.023" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom mesh="skin_shin_L_152" name="skin_shin_L_152" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_153" name="skin_shin_L_153" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_154" name="skin_shin_L_154" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_155" name="skin_shin_L_155" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_156" name="skin_shin_L_156" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_157" name="skin_shin_L_157" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_158" name="skin_shin_L_158" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_159" name="skin_shin_L_159" type="mesh" rgba="0.670588235294118 0.501960784313725 0.32156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_160" name="skin_shin_L_160" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_161" name="skin_shin_L_161" type="mesh" rgba="0.745098039215686 0.756862745098039 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_162" name="skin_shin_L_162" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_L_163" name="skin_shin_L_163" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+            </body>
+            <geom name="hip_L" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="-0.012 0.00666752057113177 -0.0104923455657508 -0.122 0.0186675205711318 -0.0304923455657508" size="0.08700000000000001" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+            <geom name="upper_leg_L" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.075 0.0626675205711318 -0.0654923455657508 -0.081 0.213667520571132 -0.391492345565751" size="0.137" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+            <geom name="knee_L" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="0.032 0.244667520571132 -0.494492345565751 -0.196 0.244667520571132 -0.494492345565751" size="0.097" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+            <geom mesh="skin_thigh_L_211" name="skin_thigh_L_211" type="mesh" rgba="0.156862745098039 0.176470588235294 0.168627450980392 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_212" name="skin_thigh_L_212" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_213" name="skin_thigh_L_213" type="mesh" rgba="0.207843137254902 0.227450980392157 0.223529411764706 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_214" name="skin_thigh_L_214" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_215" name="skin_thigh_L_215" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_216" name="skin_thigh_L_216" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_217" name="skin_thigh_L_217" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_218" name="skin_thigh_L_218" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_219" name="skin_thigh_L_219" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_220" name="skin_thigh_L_220" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_221" name="skin_thigh_L_221" type="mesh" rgba="0.670588235294118 0.501960784313725 0.32156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_222" name="skin_thigh_L_222" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_223" name="skin_thigh_L_223" type="mesh" rgba="0.745098039215686 0.756862745098039 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_224" name="skin_thigh_L_224" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_225" name="skin_thigh_L_225" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_226" name="skin_thigh_L_226" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_227" name="skin_thigh_L_227" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_L_228" name="skin_thigh_L_228" type="mesh" rgba="1 0.67843137254902 0.0784313725490196 1" group="2" contype="0" conaffinity="0" mass="0" />
+          </body>
+          <geom mesh="skin_hip_roll_L_104" name="skin_hip_roll_L_104" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_L_105" name="skin_hip_roll_L_105" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_L_106" name="skin_hip_roll_L_106" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_L_107" name="skin_hip_roll_L_107" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_L_108" name="skin_hip_roll_L_108" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+        </body>
+        <geom mesh="skin_hip_yaw_L_114" name="skin_hip_yaw_L_114" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_115" name="skin_hip_yaw_L_115" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_116" name="skin_hip_yaw_L_116" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_117" name="skin_hip_yaw_L_117" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_118" name="skin_hip_yaw_L_118" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_119" name="skin_hip_yaw_L_119" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_120" name="skin_hip_yaw_L_120" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_121" name="skin_hip_yaw_L_121" type="mesh" rgba="0.670588235294118 0.501960784313725 0.32156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_122" name="skin_hip_yaw_L_122" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_L_123" name="skin_hip_yaw_L_123" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="hip_yaw_R" pos="0.215 -0.0221338033195491 0.0939951847203436">
+        <inertial mass="4.673868702966124" pos="0.0362040349209248 -0.0952307895485928 -0.0434418551987169" fullinertia="0.0202004738442105 0.0111434353958234 0.0195104538487648 0.00298954627278745 0.00104440820454206 -0.0025624960891567" />
+        <joint name="hip_yaw_R" type="hinge" axis="0 0.139173100960065 0.99026806874157" ref="0.0" damping="1.5" stiffness="0.0" armature="0.41728" springref="0.0" range="-0.244346095279206 0.488692190558412" solreflimit=".005 1" />
+        <body name="hip_roll_R" pos="0.043 -0.00904625156240425 -0.064367424468202">
+          <inertial mass="2.1869674323284554" pos="0.0270264336101007 -0.00202107837876956 -0.0110654213260357" fullinertia="0.00568366391535148 0.0044342052098057 0.00693711111575809 -0.00184193340440562 0.00109659119760706 0.00111421289792492" />
+          <joint name="hip_roll_R" type="hinge" axis="0 0.99026806874157 -0.139173100960065" ref="0.0" damping="1.5" stiffness="0.0" armature="1.4176256" springref="0.0" range="-0.383972435438752 0.383972435438752" solreflimit=".005 1" />
+          <body name="thigh_R" pos="0.06 0.0311800548819533 -0.0296277602521416">
+            <inertial mass="42.10108879806366" pos="0.0703344233202586 0.160801625776185 -0.265454842209193" fullinertia="2.5201657656375 2.28570712238752 0.86638719136289 -0.025332939443465 0.0470296998465957 0.827570567654239" />
+            <joint name="hip_pitch_R" type="hinge" axis="1 0 0" ref="0.5270894341022875" damping="1.5" stiffness="0.0" armature="0.31149" springref="0.0" range="-0.541052068118242 1.50098315671512" solreflimit=".005 1" />
+            <body name="shin_R" pos="0.082 0.244847256142557 -0.494115190172758">
+              <inertial mass="26.252906814766167" pos="0.00357094703576962 -0.0647241554905863 -0.196552194895733" fullinertia="0.948014959174356 0.849771789733433 0.271419576885361 0.00247961752117535 0.0085759725303079 -0.283724953819617" />
+              <joint name="knee_pitch_R" type="hinge" axis="1 0 0" ref="-0.767944870877505" damping="3.0" stiffness="310" armature="1.2914917465392877" springref="0.0" range="-1.5707963267949 0.0174532925199433" solreflimit=".005 1" />
+              <body name="ankle_carrier_R" pos="0 -0.205179735571425 -0.553377155392992">
+                <inertial mass="3.0907642648216496" pos="0.0245502915396919 -0.00463199551391145 -0.00954434961028929" fullinertia="0.00520293936434156 0.017055005953449 0.0171626427322311 0.00118417375182881 -0.00215859866088732 0.000599203680998021" />
+                <joint name="ankle_output_R" type="hinge" axis="1 0 0" ref="0.38048177693476387" damping="0.8" stiffness="0.0" armature="0.001" springref="0.0" range="-0.191986217719376 1.1693705988362" solreflimit=".005 1" />
+                <body name="foot_R" pos="0 0 -0.05">
+                  <inertial mass="3.2667644071281545" pos="2.26239337396237e-05 0.0126831696392262 -0.0108515216857943" fullinertia="0.0330246128063861 0.0260662663259573 0.0548354438068834 5.51297481594655e-07 6.85805404732816e-07 -0.00129029021070567" />
+                  <joint name="ankle_roll_R" type="hinge" axis="0 1 0" ref="0.0" damping="9.0" stiffness="280.0" armature="0.001" springref="0.0" range="-0.0872664625997165 0.0872664625997165" solreflimit=".005 1" />
+                  <body name="forefoot_R" pos="-0.000439999999999998 0.082 -0.059">
+                    <inertial mass="3.30173" pos="0.000439999999999998 0.114629448743537 -0.0134352718726243" fullinertia="0.0153621141360834 0.0233130485960357 0.0332213532508698 -1.98749197139961e-12 -4.5826731168461e-13 -0.00136384857745159" />
+                    <joint name="forefoot_R" type="hinge" axis="1 0 0" ref="0.0" damping="9.123800000000001" stiffness="4802.000000000001" armature="0.0005" springref="-0.02165764264889629" range="-0.0174532925199433 0.0174532925199433" solreflimit=".005 1" />
+                    <geom name="forefoot_pad_in_R" type="box" group="3" rgba=".16 .17 .19 1" pos="-0.07506 0.098 -0.04" size="0.0685 0.118 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="forefoot_pad_out_R" type="box" group="3" rgba=".16 .17 .19 1" pos="0.07594 0.098 -0.04" size="0.0685 0.118 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="forefoot_shell_R" type="box" group="3" rgba=".90 .88 .85 1" pos="0.000439999999999998 0.125 -0.008" size="0.123 0.072 0.023" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom mesh="skin_forefoot_R_053" name="skin_forefoot_R_053" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_R_054" name="skin_forefoot_R_054" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_R_055" name="skin_forefoot_R_055" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_R_056" name="skin_forefoot_R_056" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_forefoot_R_057" name="skin_forefoot_R_057" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <body name="forefoot_wishbone_R" pos="-0.09862 0.094 -0.029">
+                    <inertial mass="0.1497" pos="0.0986199999999999 0.04798 -0.01919" fullinertia="0.000238788115114822 0.00159531890249394 0.00176102004509519 -6.34101528102111e-11 5.40207764044725e-11 7.89052653308517e-05" />
+                    <joint name="forefoot_wishbone_R" type="hinge" axis="1 0 0" ref="0.0" damping="0.03" stiffness="0.0" armature="0.0001" springref="0.0" />
+                    <geom mesh="skin_forefoot_wishbone_R_059" name="skin_forefoot_wishbone_R_059" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <body name="heel_R" pos="-0.000439999999999998 -0.086 -0.059">
+                    <inertial mass="2.50877" pos="0.000439999999999941 -0.0950589311096673 -0.0124698350984745" fullinertia="0.00620346457786058 0.0168983415257471 0.0189943890085323 -5.86727785824017e-11 1.13257189711449e-10 0.000553668543825314" />
+                    <joint name="heel_R" type="hinge" axis="-1 -0 -0" ref="0.0" damping="6.703200000000001" stiffness="3528.0000000000005" armature="0.0005" springref="-0.02664399092970521" range="-0.0174532925199433 0.0174532925199433" solreflimit=".005 1" />
+                    <geom name="heel_pad_in_R" type="box" group="3" rgba=".16 .17 .19 1" pos="-0.07106 -0.084 -0.04" size="0.0645 0.078 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="heel_pad_out_R" type="box" group="3" rgba=".16 .17 .19 1" pos="0.07194 -0.084 -0.04" size="0.0645 0.078 0.006" friction=".80 .003 .0001" solref=".004 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom name="heel_shell_R" type="box" group="3" rgba=".90 .88 .85 1" pos="0.000439999999999998 -0.094 -0.008" size="0.123 0.062 0.023" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                    <geom mesh="skin_heel_R_097" name="skin_heel_R_097" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_R_098" name="skin_heel_R_098" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_R_099" name="skin_heel_R_099" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_R_100" name="skin_heel_R_100" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom mesh="skin_heel_R_101" name="skin_heel_R_101" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <body name="heel_wishbone_R" pos="-0.09462 -0.09 -0.031">
+                    <inertial mass="0.13758" pos="0.09462 -0.04219 -0.01822" fullinertia="0.000181074134554493 0.00135417719099974 0.00147198514230352 8.10292575106637e-11 3.12456053153614e-12 -6.25317647291593e-05" />
+                    <joint name="heel_wishbone_R" type="hinge" axis="-1 -0 -0" ref="0.0" damping="0.03" stiffness="0.0" armature="0.0001" springref="0.0" />
+                    <geom mesh="skin_heel_wishbone_R_103" name="skin_heel_wishbone_R_103" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  </body>
+                  <geom name="foot_bridge_R" type="box" group="3" rgba=".40 .43 .46 1" pos="0 0.01 -0.021" size="0.11 0.126 0.043" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                  <geom mesh="skin_foot_R_023" name="skin_foot_R_023" type="mesh" rgba="0.0980392156862745 0.105882352941176 0.109803921568627 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_R_024" name="skin_foot_R_024" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_R_025" name="skin_foot_R_025" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_R_026" name="skin_foot_R_026" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_foot_R_027" name="skin_foot_R_027" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <geom name="ankle_R" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="-0.074 -0.012 0.006 0.088 -0.012 0.006" size="0.056" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+                <geom mesh="skin_ankle_carrier_R_003" name="skin_ankle_carrier_R_003" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_ankle_carrier_R_004" name="skin_ankle_carrier_R_004" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_ankle_carrier_R_005" name="skin_ankle_carrier_R_005" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+              </body>
+              <body name="forward_drive_R" pos="0 -0.0959975919196558 -0.280402322290004">
+                <inertial mass="0.7991908185661766" pos="0.0473114533651981 -0.00487481740627362 0.00227379320684059" fullinertia="0.000465412998479282 0.00118755587465635 0.00137393437656105 0.000166365354837968 -7.75988814292335e-05 0.000110348723211521" />
+                <joint name="ankle_pitch_R" type="hinge" axis="1 0 0" ref="0.38048177693476387" damping="1.5" stiffness="0.0" armature="0.31149" springref="0.0" range="-0.174532925199433 0.942477796076938" solreflimit=".005 1" />
+                <body name="forward_tendon_R" pos="0.0992499999999999 -0.0815677008332985 0.0380356435566629">
+                  <inertial mass="0.6101441052238612" pos="0.0086551748156831 -0.0579842181610249 -0.144921699663736" fullinertia="0.00701095402185994 0.00606787147638839 0.00103094178274958 5.07704863422085e-05 0.000127284587487669 -0.00239816174142636" />
+                  <joint name="rod_R" type="hinge" axis="1 0 0" ref="-0.38048177693476387" damping="0.5" stiffness="0.0" armature="0.001" springref="0.0" />
+                  <geom mesh="skin_forward_tendon_R_066" name="skin_forward_tendon_R_066" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom mesh="skin_forward_tendon_R_067" name="skin_forward_tendon_R_067" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+                </body>
+                <geom mesh="skin_forward_drive_R_062" name="skin_forward_drive_R_062" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom mesh="skin_forward_drive_R_063" name="skin_forward_drive_R_063" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+              </body>
+              <geom name="lower_leg_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0 -0.00517973557142483 -0.0853771553929925 0 -0.168179735571425 -0.442377155392992" size="0.101" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom name="ankle_link_R" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="0.119 -0.279179735571425 -0.510377155392992 0.119 -0.159179735571425 -0.242377155392992" size="0.023" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+              <geom mesh="skin_shin_R_164" name="skin_shin_R_164" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_165" name="skin_shin_R_165" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_166" name="skin_shin_R_166" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_167" name="skin_shin_R_167" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_168" name="skin_shin_R_168" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_169" name="skin_shin_R_169" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_170" name="skin_shin_R_170" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_171" name="skin_shin_R_171" type="mesh" rgba="0.670588235294118 0.501960784313725 0.32156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_172" name="skin_shin_R_172" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_173" name="skin_shin_R_173" type="mesh" rgba="0.745098039215686 0.756862745098039 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_174" name="skin_shin_R_174" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom mesh="skin_shin_R_175" name="skin_shin_R_175" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+            </body>
+            <geom name="hip_R" type="capsule" group="3" rgba=".16 .17 .19 1" fromto="0.012 0.00666752057113177 -0.0104923455657508 0.122 0.0186675205711318 -0.0304923455657508" size="0.08700000000000001" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+            <geom name="upper_leg_R" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="0.075 0.0626675205711318 -0.0654923455657508 0.081 0.213667520571132 -0.391492345565751" size="0.137" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+            <geom name="knee_R" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="-0.032 0.244667520571132 -0.494492345565751 0.196 0.244667520571132 -0.494492345565751" size="0.097" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+            <geom mesh="skin_thigh_R_229" name="skin_thigh_R_229" type="mesh" rgba="0.156862745098039 0.176470588235294 0.168627450980392 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_230" name="skin_thigh_R_230" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_231" name="skin_thigh_R_231" type="mesh" rgba="0.207843137254902 0.227450980392157 0.223529411764706 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_232" name="skin_thigh_R_232" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_233" name="skin_thigh_R_233" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_234" name="skin_thigh_R_234" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_235" name="skin_thigh_R_235" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_236" name="skin_thigh_R_236" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_237" name="skin_thigh_R_237" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_238" name="skin_thigh_R_238" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_239" name="skin_thigh_R_239" type="mesh" rgba="0.670588235294118 0.501960784313725 0.32156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_240" name="skin_thigh_R_240" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_241" name="skin_thigh_R_241" type="mesh" rgba="0.745098039215686 0.756862745098039 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_242" name="skin_thigh_R_242" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_243" name="skin_thigh_R_243" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_244" name="skin_thigh_R_244" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_245" name="skin_thigh_R_245" type="mesh" rgba="0.894117647058824 0.886274509803922 0.850980392156863 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom mesh="skin_thigh_R_246" name="skin_thigh_R_246" type="mesh" rgba="1 0.67843137254902 0.0784313725490196 1" group="2" contype="0" conaffinity="0" mass="0" />
+          </body>
+          <geom mesh="skin_hip_roll_R_109" name="skin_hip_roll_R_109" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_R_110" name="skin_hip_roll_R_110" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_R_111" name="skin_hip_roll_R_111" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_R_112" name="skin_hip_roll_R_112" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom mesh="skin_hip_roll_R_113" name="skin_hip_roll_R_113" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+        </body>
+        <geom mesh="skin_hip_yaw_R_124" name="skin_hip_yaw_R_124" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_125" name="skin_hip_yaw_R_125" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_126" name="skin_hip_yaw_R_126" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_127" name="skin_hip_yaw_R_127" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_128" name="skin_hip_yaw_R_128" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_129" name="skin_hip_yaw_R_129" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_130" name="skin_hip_yaw_R_130" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_131" name="skin_hip_yaw_R_131" type="mesh" rgba="0.670588235294118 0.501960784313725 0.32156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_132" name="skin_hip_yaw_R_132" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom mesh="skin_hip_yaw_R_133" name="skin_hip_yaw_R_133" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <geom name="pelvis_tray" type="box" group="3" rgba=".16 .17 .19 1" pos="0 -0.0273324794288682 -0.0124923455657508" size="0.145 0.196 0.085" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+      <geom name="pelvis_keel" type="capsule" group="3" rgba=".40 .43 .46 1" fromto="0 0.140667520571132 0.0475076544342492 0 0.191667520571132 0.0475076544342492" size="0.08" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+      <geom name="pelvis_lower" type="box" group="3" rgba=".16 .17 .19 1" pos="0 -0.0153324794288682 -0.142492345565751" size="0.117 0.132 0.067" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+      <geom name="pelvis_bridge" type="capsule" group="3" rgba=".90 .88 .85 1" fromto="-0.204 -0.0123324794288682 0.0995076544342492 0.204 -0.0123324794288682 0.0995076544342492" size="0.065" friction=".80 .003 .0001" solref=".003 1" solimp=".995 .999 .0005" condim="3" />
+      <geom mesh="skin_pelvis_134" name="skin_pelvis_134" type="mesh" rgba="0.145098039215686 0.16078431372549 0.16078431372549 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_135" name="skin_pelvis_135" type="mesh" rgba="0.156862745098039 0.176470588235294 0.168627450980392 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_136" name="skin_pelvis_136" type="mesh" rgba="0.176470588235294 0.184313725490196 0.192156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_137" name="skin_pelvis_137" type="mesh" rgba="0.207843137254902 0.227450980392157 0.223529411764706 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_138" name="skin_pelvis_138" type="mesh" rgba="0.258823529411765 0.298039215686275 0.262745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_139" name="skin_pelvis_139" type="mesh" rgba="0.266666666666667 0.294117647058824 0.286274509803922 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_140" name="skin_pelvis_140" type="mesh" rgba="0.27843137254902 0.286274509803922 0.290196078431373 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_141" name="skin_pelvis_141" type="mesh" rgba="0.341176470588235 0.372549019607843 0.364705882352941 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_142" name="skin_pelvis_142" type="mesh" rgba="0.443137254901961 0.470588235294118 0.415686274509804 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_143" name="skin_pelvis_143" type="mesh" rgba="0.450980392156863 0.47843137254902 0.474509803921569 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_144" name="skin_pelvis_144" type="mesh" rgba="0.458823529411765 0.466666666666667 0.454901960784314 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_145" name="skin_pelvis_145" type="mesh" rgba="0.549019607843137 0.568627450980392 0.556862745098039 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_146" name="skin_pelvis_146" type="mesh" rgba="0.654901960784314 0.666666666666667 0.643137254901961 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_147" name="skin_pelvis_147" type="mesh" rgba="0.682352941176471 0.686274509803922 0.662745098039216 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_148" name="skin_pelvis_148" type="mesh" rgba="0.717647058823529 0.682352941176471 0.607843137254902 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_149" name="skin_pelvis_149" type="mesh" rgba="0.764705882352941 0.768627450980392 0.725490196078431 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_150" name="skin_pelvis_150" type="mesh" rgba="0.823529411764706 0.819607843137255 0.784313725490196 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom mesh="skin_pelvis_151" name="skin_pelvis_151" type="mesh" rgba="0.835294117647059 0.835294117647059 0.792156862745098 1" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <light pos="3 2 4.8" dir="-.6 -.5 -.75" diffuse=".40 .39 .38" specular=".15 .15 .15" castshadow="true" cutoff="36" />
+    <light pos="-2 -2.5 4" dir=".5 .65 -.8" diffuse=".30 .30 .36" specular=".12 .12 .15" castshadow="false" cutoff="42" />
+  </worldbody>
+  <equality>
+    <joint name="forefoot_follower_L" joint1="forefoot_wishbone_L" joint2="forefoot_L" polycoef="0 1.12121212121212 0 0 0" solref=".003 1" solimp=".999 .9999 .0002" />
+    <joint name="heel_follower_L" joint1="heel_wishbone_L" joint2="heel_L" polycoef="0 1.04597701149425 0 0 0" solref=".003 1" solimp=".999 .9999 .0002" />
+    <connect name="ankle_loop_L" body1="forward_tendon_L" body2="ankle_carrier_L" anchor="-0.0134252069981949 -0.109182143651769 -0.272974833102988" solref=".003 1" solimp=".999 .9999 .0002" />
+    <connect name="elbow_loop_L" body1="elbow_rod_L" body2="elbow_L" anchor="0 -0.0994188252468034 -0.0894246637485742" solref=".003 1" solimp=".999 .9999 .0002" />
+    <connect name="wrist_loop_L" body1="wrist_rod_L" body2="wrist_pitch_L" anchor="0.000650000000000091 0.0443042175041305 -0.230846301362062" solref=".003 1" solimp=".999 .9999 .0002" />
+    <joint name="forefoot_follower_R" joint1="forefoot_wishbone_R" joint2="forefoot_R" polycoef="0 1.12121212121212 0 0 0" solref=".003 1" solimp=".999 .9999 .0002" />
+    <joint name="heel_follower_R" joint1="heel_wishbone_R" joint2="heel_R" polycoef="0 1.04597701149425 0 0 0" solref=".003 1" solimp=".999 .9999 .0002" />
+    <connect name="ankle_loop_R" body1="forward_tendon_R" body2="ankle_carrier_R" anchor="0.0134252069981949 -0.109182143651769 -0.272974833102988" solref=".003 1" solimp=".999 .9999 .0002" />
+    <connect name="elbow_loop_R" body1="elbow_rod_R" body2="elbow_R" anchor="0 -0.0994188252468034 -0.0894246637485742" solref=".003 1" solimp=".999 .9999 .0002" />
+    <connect name="wrist_loop_R" body1="wrist_rod_R" body2="wrist_pitch_R" anchor="-0.000650000000000318 0.0443042175041305 -0.230846301362062" solref=".003 1" solimp=".999 .9999 .0002" />
+  </equality>
+  <actuator>
+    <motor name="waist_yaw" joint="waist_yaw" gear="1" ctrlrange="-320 320" />
+    <motor name="waist_pitch" joint="waist_pitch" gear="1" ctrlrange="-440 440" />
+    <motor name="hip_yaw_L" joint="hip_yaw_L" gear="1" ctrlrange="-320 320" />
+    <motor name="hip_roll_L" joint="hip_roll_L" gear="1" ctrlrange="-819.2 819.2" />
+    <motor name="hip_pitch_L" joint="hip_pitch_L" gear="1" ctrlrange="-384 384" />
+    <motor name="k_medial_L" joint="knee_pitch_L" gear="1" ctrlrange="-409.6 409.6" />
+    <motor name="k_lateral_L" joint="knee_pitch_L" gear="1" ctrlrange="-409.6 409.6" />
+    <motor name="ankle_pitch_L" joint="ankle_pitch_L" gear="1" ctrlrange="-384 384" />
+    <motor name="shoulder_pitch_L" joint="shoulder_pitch_L" gear="1" ctrlrange="-409.6 409.6" />
+    <motor name="shoulder_roll_L" joint="shoulder_roll_L" gear="1" ctrlrange="-304 304" />
+    <motor name="shoulder_yaw_L" joint="shoulder_yaw_L" gear="1" ctrlrange="-307.2 307.2" />
+    <motor name="elbow_pitch_L" joint="elbow_pitch_L" gear="1" ctrlrange="-269.28 269.28" />
+    <motor name="forearm_roll_L" joint="forearm_roll_L" gear="1" ctrlrange="-102.912 102.912" />
+    <motor name="wrist_pitch_L" joint="wrist_pitch_L" gear="1" ctrlrange="-120.064 120.064" />
+    <motor name="wrist_yaw_L" joint="wrist_yaw_L" gear="1" ctrlrange="-133.76 133.76" />
+    <motor name="grip_L" joint="grip_L" gear="1" ctrlrange="-60.12 60.12" />
+    <motor name="hip_yaw_R" joint="hip_yaw_R" gear="1" ctrlrange="-320 320" />
+    <motor name="hip_roll_R" joint="hip_roll_R" gear="1" ctrlrange="-819.2 819.2" />
+    <motor name="hip_pitch_R" joint="hip_pitch_R" gear="1" ctrlrange="-384 384" />
+    <motor name="k_medial_R" joint="knee_pitch_R" gear="1" ctrlrange="-409.6 409.6" />
+    <motor name="k_lateral_R" joint="knee_pitch_R" gear="1" ctrlrange="-409.6 409.6" />
+    <motor name="ankle_pitch_R" joint="ankle_pitch_R" gear="1" ctrlrange="-384 384" />
+    <motor name="shoulder_pitch_R" joint="shoulder_pitch_R" gear="1" ctrlrange="-409.6 409.6" />
+    <motor name="shoulder_roll_R" joint="shoulder_roll_R" gear="1" ctrlrange="-304 304" />
+    <motor name="shoulder_yaw_R" joint="shoulder_yaw_R" gear="1" ctrlrange="-307.2 307.2" />
+    <motor name="elbow_pitch_R" joint="elbow_pitch_R" gear="1" ctrlrange="-269.28 269.28" />
+    <motor name="forearm_roll_R" joint="forearm_roll_R" gear="1" ctrlrange="-102.912 102.912" />
+    <motor name="wrist_pitch_R" joint="wrist_pitch_R" gear="1" ctrlrange="-120.064 120.064" />
+    <motor name="wrist_yaw_R" joint="wrist_yaw_R" gear="1" ctrlrange="-133.76 133.76" />
+    <motor name="grip_R" joint="grip_R" gear="1" ctrlrange="-60.12 60.12" />
+  </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="imu_site" />
+    <accelerometer name="imu_accelerometer" site="imu_site" />
+  </sensor>
+  <asset>
+    <texture type="skybox" builtin="gradient" width="512" height="512" rgb1=".49 .52 .57" rgb2=".22 .24 .27" />
+    <mesh name="skin_ankle_carrier_L_000" file="meshes/skin_ankle_carrier_L_000.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_ankle_carrier_L_001" file="meshes/skin_ankle_carrier_L_001.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_ankle_carrier_L_002" file="meshes/skin_ankle_carrier_L_002.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_ankle_carrier_R_003" file="meshes/skin_ankle_carrier_R_003.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_ankle_carrier_R_004" file="meshes/skin_ankle_carrier_R_004.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_ankle_carrier_R_005" file="meshes/skin_ankle_carrier_R_005.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_L_006" file="meshes/skin_elbow_L_006.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_L_007" file="meshes/skin_elbow_L_007.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_R_008" file="meshes/skin_elbow_R_008.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_R_009" file="meshes/skin_elbow_R_009.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_crank_L_010" file="meshes/skin_elbow_crank_L_010.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_crank_L_011" file="meshes/skin_elbow_crank_L_011.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_crank_R_012" file="meshes/skin_elbow_crank_R_012.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_crank_R_013" file="meshes/skin_elbow_crank_R_013.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_rod_L_014" file="meshes/skin_elbow_rod_L_014.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_rod_L_015" file="meshes/skin_elbow_rod_L_015.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_rod_R_016" file="meshes/skin_elbow_rod_R_016.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_elbow_rod_R_017" file="meshes/skin_elbow_rod_R_017.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_L_018" file="meshes/skin_foot_L_018.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_L_019" file="meshes/skin_foot_L_019.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_L_020" file="meshes/skin_foot_L_020.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_L_021" file="meshes/skin_foot_L_021.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_L_022" file="meshes/skin_foot_L_022.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_R_023" file="meshes/skin_foot_R_023.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_R_024" file="meshes/skin_foot_R_024.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_R_025" file="meshes/skin_foot_R_025.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_R_026" file="meshes/skin_foot_R_026.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_foot_R_027" file="meshes/skin_foot_R_027.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_028" file="meshes/skin_forearm_L_028.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_029" file="meshes/skin_forearm_L_029.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_030" file="meshes/skin_forearm_L_030.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_031" file="meshes/skin_forearm_L_031.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_032" file="meshes/skin_forearm_L_032.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_033" file="meshes/skin_forearm_L_033.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_034" file="meshes/skin_forearm_L_034.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_035" file="meshes/skin_forearm_L_035.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_036" file="meshes/skin_forearm_L_036.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_L_037" file="meshes/skin_forearm_L_037.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_038" file="meshes/skin_forearm_R_038.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_039" file="meshes/skin_forearm_R_039.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_040" file="meshes/skin_forearm_R_040.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_041" file="meshes/skin_forearm_R_041.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_042" file="meshes/skin_forearm_R_042.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_043" file="meshes/skin_forearm_R_043.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_044" file="meshes/skin_forearm_R_044.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_045" file="meshes/skin_forearm_R_045.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_046" file="meshes/skin_forearm_R_046.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forearm_R_047" file="meshes/skin_forearm_R_047.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_L_048" file="meshes/skin_forefoot_L_048.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_L_049" file="meshes/skin_forefoot_L_049.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_L_050" file="meshes/skin_forefoot_L_050.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_L_051" file="meshes/skin_forefoot_L_051.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_L_052" file="meshes/skin_forefoot_L_052.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_R_053" file="meshes/skin_forefoot_R_053.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_R_054" file="meshes/skin_forefoot_R_054.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_R_055" file="meshes/skin_forefoot_R_055.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_R_056" file="meshes/skin_forefoot_R_056.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_R_057" file="meshes/skin_forefoot_R_057.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_wishbone_L_058" file="meshes/skin_forefoot_wishbone_L_058.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forefoot_wishbone_R_059" file="meshes/skin_forefoot_wishbone_R_059.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_drive_L_060" file="meshes/skin_forward_drive_L_060.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_drive_L_061" file="meshes/skin_forward_drive_L_061.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_drive_R_062" file="meshes/skin_forward_drive_R_062.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_drive_R_063" file="meshes/skin_forward_drive_R_063.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_tendon_L_064" file="meshes/skin_forward_tendon_L_064.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_tendon_L_065" file="meshes/skin_forward_tendon_L_065.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_tendon_R_066" file="meshes/skin_forward_tendon_R_066.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_forward_tendon_R_067" file="meshes/skin_forward_tendon_R_067.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_grip_L_068" file="meshes/skin_grip_L_068.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_grip_L_069" file="meshes/skin_grip_L_069.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_grip_L_070" file="meshes/skin_grip_L_070.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_grip_R_071" file="meshes/skin_grip_R_071.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_grip_R_072" file="meshes/skin_grip_R_072.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_grip_R_073" file="meshes/skin_grip_R_073.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_074" file="meshes/skin_hand_L_074.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_075" file="meshes/skin_hand_L_075.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_076" file="meshes/skin_hand_L_076.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_077" file="meshes/skin_hand_L_077.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_078" file="meshes/skin_hand_L_078.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_079" file="meshes/skin_hand_L_079.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_080" file="meshes/skin_hand_L_080.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_081" file="meshes/skin_hand_L_081.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_L_082" file="meshes/skin_hand_L_082.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_083" file="meshes/skin_hand_R_083.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_084" file="meshes/skin_hand_R_084.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_085" file="meshes/skin_hand_R_085.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_086" file="meshes/skin_hand_R_086.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_087" file="meshes/skin_hand_R_087.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_088" file="meshes/skin_hand_R_088.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_089" file="meshes/skin_hand_R_089.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_090" file="meshes/skin_hand_R_090.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hand_R_091" file="meshes/skin_hand_R_091.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_L_092" file="meshes/skin_heel_L_092.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_L_093" file="meshes/skin_heel_L_093.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_L_094" file="meshes/skin_heel_L_094.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_L_095" file="meshes/skin_heel_L_095.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_L_096" file="meshes/skin_heel_L_096.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_R_097" file="meshes/skin_heel_R_097.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_R_098" file="meshes/skin_heel_R_098.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_R_099" file="meshes/skin_heel_R_099.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_R_100" file="meshes/skin_heel_R_100.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_R_101" file="meshes/skin_heel_R_101.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_wishbone_L_102" file="meshes/skin_heel_wishbone_L_102.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_heel_wishbone_R_103" file="meshes/skin_heel_wishbone_R_103.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_L_104" file="meshes/skin_hip_roll_L_104.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_L_105" file="meshes/skin_hip_roll_L_105.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_L_106" file="meshes/skin_hip_roll_L_106.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_L_107" file="meshes/skin_hip_roll_L_107.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_L_108" file="meshes/skin_hip_roll_L_108.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_R_109" file="meshes/skin_hip_roll_R_109.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_R_110" file="meshes/skin_hip_roll_R_110.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_R_111" file="meshes/skin_hip_roll_R_111.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_R_112" file="meshes/skin_hip_roll_R_112.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_roll_R_113" file="meshes/skin_hip_roll_R_113.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_114" file="meshes/skin_hip_yaw_L_114.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_115" file="meshes/skin_hip_yaw_L_115.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_116" file="meshes/skin_hip_yaw_L_116.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_117" file="meshes/skin_hip_yaw_L_117.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_118" file="meshes/skin_hip_yaw_L_118.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_119" file="meshes/skin_hip_yaw_L_119.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_120" file="meshes/skin_hip_yaw_L_120.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_121" file="meshes/skin_hip_yaw_L_121.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_122" file="meshes/skin_hip_yaw_L_122.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_L_123" file="meshes/skin_hip_yaw_L_123.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_124" file="meshes/skin_hip_yaw_R_124.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_125" file="meshes/skin_hip_yaw_R_125.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_126" file="meshes/skin_hip_yaw_R_126.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_127" file="meshes/skin_hip_yaw_R_127.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_128" file="meshes/skin_hip_yaw_R_128.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_129" file="meshes/skin_hip_yaw_R_129.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_130" file="meshes/skin_hip_yaw_R_130.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_131" file="meshes/skin_hip_yaw_R_131.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_132" file="meshes/skin_hip_yaw_R_132.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_hip_yaw_R_133" file="meshes/skin_hip_yaw_R_133.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_134" file="meshes/skin_pelvis_134.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_135" file="meshes/skin_pelvis_135.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_136" file="meshes/skin_pelvis_136.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_137" file="meshes/skin_pelvis_137.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_138" file="meshes/skin_pelvis_138.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_139" file="meshes/skin_pelvis_139.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_140" file="meshes/skin_pelvis_140.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_141" file="meshes/skin_pelvis_141.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_142" file="meshes/skin_pelvis_142.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_143" file="meshes/skin_pelvis_143.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_144" file="meshes/skin_pelvis_144.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_145" file="meshes/skin_pelvis_145.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_146" file="meshes/skin_pelvis_146.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_147" file="meshes/skin_pelvis_147.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_148" file="meshes/skin_pelvis_148.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_149" file="meshes/skin_pelvis_149.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_150" file="meshes/skin_pelvis_150.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_pelvis_151" file="meshes/skin_pelvis_151.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_152" file="meshes/skin_shin_L_152.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_153" file="meshes/skin_shin_L_153.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_154" file="meshes/skin_shin_L_154.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_155" file="meshes/skin_shin_L_155.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_156" file="meshes/skin_shin_L_156.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_157" file="meshes/skin_shin_L_157.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_158" file="meshes/skin_shin_L_158.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_159" file="meshes/skin_shin_L_159.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_160" file="meshes/skin_shin_L_160.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_161" file="meshes/skin_shin_L_161.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_162" file="meshes/skin_shin_L_162.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_L_163" file="meshes/skin_shin_L_163.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_164" file="meshes/skin_shin_R_164.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_165" file="meshes/skin_shin_R_165.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_166" file="meshes/skin_shin_R_166.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_167" file="meshes/skin_shin_R_167.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_168" file="meshes/skin_shin_R_168.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_169" file="meshes/skin_shin_R_169.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_170" file="meshes/skin_shin_R_170.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_171" file="meshes/skin_shin_R_171.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_172" file="meshes/skin_shin_R_172.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_173" file="meshes/skin_shin_R_173.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_174" file="meshes/skin_shin_R_174.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shin_R_175" file="meshes/skin_shin_R_175.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_176" file="meshes/skin_shoulder_pitch_L_176.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_177" file="meshes/skin_shoulder_pitch_L_177.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_178" file="meshes/skin_shoulder_pitch_L_178.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_179" file="meshes/skin_shoulder_pitch_L_179.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_180" file="meshes/skin_shoulder_pitch_L_180.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_181" file="meshes/skin_shoulder_pitch_L_181.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_L_182" file="meshes/skin_shoulder_pitch_L_182.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_183" file="meshes/skin_shoulder_pitch_R_183.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_184" file="meshes/skin_shoulder_pitch_R_184.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_185" file="meshes/skin_shoulder_pitch_R_185.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_186" file="meshes/skin_shoulder_pitch_R_186.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_187" file="meshes/skin_shoulder_pitch_R_187.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_188" file="meshes/skin_shoulder_pitch_R_188.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_pitch_R_189" file="meshes/skin_shoulder_pitch_R_189.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_190" file="meshes/skin_shoulder_roll_L_190.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_191" file="meshes/skin_shoulder_roll_L_191.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_192" file="meshes/skin_shoulder_roll_L_192.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_193" file="meshes/skin_shoulder_roll_L_193.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_194" file="meshes/skin_shoulder_roll_L_194.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_195" file="meshes/skin_shoulder_roll_L_195.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_196" file="meshes/skin_shoulder_roll_L_196.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_197" file="meshes/skin_shoulder_roll_L_197.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_198" file="meshes/skin_shoulder_roll_L_198.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_L_199" file="meshes/skin_shoulder_roll_L_199.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_200" file="meshes/skin_shoulder_roll_R_200.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_201" file="meshes/skin_shoulder_roll_R_201.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_202" file="meshes/skin_shoulder_roll_R_202.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_203" file="meshes/skin_shoulder_roll_R_203.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_204" file="meshes/skin_shoulder_roll_R_204.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_205" file="meshes/skin_shoulder_roll_R_205.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_206" file="meshes/skin_shoulder_roll_R_206.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_207" file="meshes/skin_shoulder_roll_R_207.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_208" file="meshes/skin_shoulder_roll_R_208.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_209" file="meshes/skin_shoulder_roll_R_209.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_shoulder_roll_R_210" file="meshes/skin_shoulder_roll_R_210.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_211" file="meshes/skin_thigh_L_211.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_212" file="meshes/skin_thigh_L_212.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_213" file="meshes/skin_thigh_L_213.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_214" file="meshes/skin_thigh_L_214.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_215" file="meshes/skin_thigh_L_215.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_216" file="meshes/skin_thigh_L_216.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_217" file="meshes/skin_thigh_L_217.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_218" file="meshes/skin_thigh_L_218.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_219" file="meshes/skin_thigh_L_219.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_220" file="meshes/skin_thigh_L_220.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_221" file="meshes/skin_thigh_L_221.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_222" file="meshes/skin_thigh_L_222.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_223" file="meshes/skin_thigh_L_223.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_224" file="meshes/skin_thigh_L_224.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_225" file="meshes/skin_thigh_L_225.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_226" file="meshes/skin_thigh_L_226.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_227" file="meshes/skin_thigh_L_227.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_L_228" file="meshes/skin_thigh_L_228.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_229" file="meshes/skin_thigh_R_229.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_230" file="meshes/skin_thigh_R_230.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_231" file="meshes/skin_thigh_R_231.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_232" file="meshes/skin_thigh_R_232.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_233" file="meshes/skin_thigh_R_233.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_234" file="meshes/skin_thigh_R_234.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_235" file="meshes/skin_thigh_R_235.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_236" file="meshes/skin_thigh_R_236.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_237" file="meshes/skin_thigh_R_237.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_238" file="meshes/skin_thigh_R_238.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_239" file="meshes/skin_thigh_R_239.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_240" file="meshes/skin_thigh_R_240.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_241" file="meshes/skin_thigh_R_241.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_242" file="meshes/skin_thigh_R_242.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_243" file="meshes/skin_thigh_R_243.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_244" file="meshes/skin_thigh_R_244.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_245" file="meshes/skin_thigh_R_245.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_thigh_R_246" file="meshes/skin_thigh_R_246.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_247" file="meshes/skin_torso_247.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_248" file="meshes/skin_torso_248.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_249" file="meshes/skin_torso_249.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_250" file="meshes/skin_torso_250.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_251" file="meshes/skin_torso_251.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_252" file="meshes/skin_torso_252.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_253" file="meshes/skin_torso_253.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_254" file="meshes/skin_torso_254.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_255" file="meshes/skin_torso_255.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_256" file="meshes/skin_torso_256.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_257" file="meshes/skin_torso_257.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_258" file="meshes/skin_torso_258.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_259" file="meshes/skin_torso_259.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_260" file="meshes/skin_torso_260.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_261" file="meshes/skin_torso_261.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_262" file="meshes/skin_torso_262.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_263" file="meshes/skin_torso_263.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_264" file="meshes/skin_torso_264.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_265" file="meshes/skin_torso_265.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_266" file="meshes/skin_torso_266.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_torso_267" file="meshes/skin_torso_267.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_268" file="meshes/skin_upper_arm_L_268.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_269" file="meshes/skin_upper_arm_L_269.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_270" file="meshes/skin_upper_arm_L_270.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_271" file="meshes/skin_upper_arm_L_271.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_272" file="meshes/skin_upper_arm_L_272.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_273" file="meshes/skin_upper_arm_L_273.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_274" file="meshes/skin_upper_arm_L_274.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_275" file="meshes/skin_upper_arm_L_275.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_L_276" file="meshes/skin_upper_arm_L_276.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_277" file="meshes/skin_upper_arm_R_277.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_278" file="meshes/skin_upper_arm_R_278.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_279" file="meshes/skin_upper_arm_R_279.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_280" file="meshes/skin_upper_arm_R_280.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_281" file="meshes/skin_upper_arm_R_281.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_282" file="meshes/skin_upper_arm_R_282.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_283" file="meshes/skin_upper_arm_R_283.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_284" file="meshes/skin_upper_arm_R_284.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_upper_arm_R_285" file="meshes/skin_upper_arm_R_285.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_waist_yaw_286" file="meshes/skin_waist_yaw_286.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_waist_yaw_287" file="meshes/skin_waist_yaw_287.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_waist_yaw_288" file="meshes/skin_waist_yaw_288.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_waist_yaw_289" file="meshes/skin_waist_yaw_289.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_waist_yaw_290" file="meshes/skin_waist_yaw_290.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_waist_yaw_291" file="meshes/skin_waist_yaw_291.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_crank_L_292" file="meshes/skin_wrist_crank_L_292.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_crank_L_293" file="meshes/skin_wrist_crank_L_293.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_crank_R_294" file="meshes/skin_wrist_crank_R_294.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_crank_R_295" file="meshes/skin_wrist_crank_R_295.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_pitch_L_296" file="meshes/skin_wrist_pitch_L_296.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_pitch_L_297" file="meshes/skin_wrist_pitch_L_297.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_pitch_R_298" file="meshes/skin_wrist_pitch_R_298.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_pitch_R_299" file="meshes/skin_wrist_pitch_R_299.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_rod_L_300" file="meshes/skin_wrist_rod_L_300.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+    <mesh name="skin_wrist_rod_R_301" file="meshes/skin_wrist_rod_R_301.stl" inertia="shell" scale=".001 .001 .001" maxhullvert="64" />
+  </asset>
+  <visual>
+    <global offwidth="1440" offheight="1520" />
+    <headlight ambient=".38 .38 .39" diffuse=".46 .46 .45" specular=".08 .08 .08" />
+    <quality shadowsize="4096" offsamples="4" />
+    <map znear=".01" zfar="12" shadowscale="1.25" haze=".55" />
+    <rgba haze=".26 .28 .31 1" fog=".27 .29 .32 1" />
+  </visual>
+</mujoco>

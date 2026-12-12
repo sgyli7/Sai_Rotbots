@@ -1,0 +1,97 @@
+{
+  "mci_sha256": "ec547a6c1016557bb18bf67a97d14c49f084a6ddbb7ca78e168c7407f89628b2",
+  "status": "v101_native_component_model_screening_only",
+  "inventory": {
+    "original": 1030,
+    "cad": 1555,
+    "allowances": 417,
+    "allocations": 1826
+  },
+  "checker_sha256": "956eea5c6c9c633c5b677377899b4cfa3d6b5e98aa863d851c35b9e28653aa55",
+  "counterexamples": [
+    {
+      "case": "repeated_member",
+      "rejected_by": "one_motor: empty or repeated assembly members"
+    },
+    {
+      "case": "shared_rotor",
+      "rejected_by": "shaft: included in two purchased or budgeted assemblies"
+    },
+    {
+      "case": "repeated_group",
+      "rejected_by": "one_motor: repeated purchase group"
+    },
+    {
+      "case": "dead_member",
+      "rejected_by": "one_motor: missing member {'deleted'}"
+    },
+    {
+      "case": "excess_purchase",
+      "rejected_by": "one_motor: explicit mass split must sum to 1"
+    },
+    {
+      "case": "reversed_limits",
+      "rejected_by": "one_motor: positive ordered light / nominal / heavy required"
+    },
+    {
+      "case": "deleted_body",
+      "rejected_by": "one_motor: unassigned body unknown"
+    },
+    {
+      "case": "negative_reserve",
+      "rejected_by": "one_motor: positive ordered light / nominal / heavy required"
+    },
+    {
+      "case": "mirror_rotation",
+      "rejected_by": "one_motor: expected proper orientation matrix"
+    },
+    {
+      "case": "duplicate_cad_mass",
+      "rejected_by": "shaft: duplicate or empty allowance"
+    },
+    {
+      "case": "inertia_triangle",
+      "rejected_by": "thin rod: invalid principal moments (np.float64(0.01), np.float64(0.01), np.float64(0.03))"
+    },
+    {
+      "case": "nonsymmetric_tensor",
+      "rejected_by": "products: malformed inertia"
+    },
+    {
+      "case": "orphaned_parent",
+      "rejected_by": "All deleted names need exactly one disposition. Missing {'legbus_sink_L'}, invalid set()"
+    },
+    {
+      "case": "wrong_mixed_inertia",
+      "rejected_by": "Not equal to tolerance rtol=1e-11, atol=1e-11"
+    },
+    {
+      "case": "wrong_centroid_units",
+      "rejected_by": "Not equal to tolerance rtol=1e-12, atol=1e-10"
+    },
+    {
+      "case": "missing_motor",
+      "rejected_by": "Missing or extra actuator channels"
+    },
+    {
+      "case": "obsolete_gear",
+      "rejected_by": "k_medial_R: motor J*N² plus output-side gear term mismatch: 0.3544064 vs 0.6457458732696438"
+    },
+    {
+      "case": "doubled_motor_kg",
+      "rejected_by": "k_medial_L supplier motor kg mismatch: 1.1080000000000003 vs 2.216"
+    },
+    {
+      "case": "duplicate_board",
+      "rejected_by": "Repeated electronic module"
+    },
+    {
+      "case": "motor_wrong_host",
+      "rejected_by": "shoulder_pitch_R: wrong rotor or stator assignment"
+    }
+  ],
+  "rejected": 20,
+  "tested_energies": 1092,
+  "max_energy_residual_J": 5.542233338928781e-13,
+  "scope": "Accounting and kinetic identities only. No powered, mechanical or policy qualification."
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gorilla / 10 · 后舱检修</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e6e8e2;background:#111515;font:15px/1.5 "Noto Sans CJK SC",system-ui,sans-serif;--g:#c4f23d;--line:#3d4442}main,nav{width:min(1170px,93%);margin:auto}nav{height:74px;display:flex;align-items:center;gap:26px;border-bottom:1px solid var(--line);font-size:13px}a{color:inherit;text-decoration:none}a:hover{color:var(--g)}nav b{margin-right:auto;letter-spacing:1px;font:900 19px Arial}i{color:var(--g);font-style:normal} .tag,.sub,small{font:12px/1.4 monospace;letter-spacing:1.6px;color:#aab5ac}.tag{color:var(--g)}header{display:flex;align-items:flex-end;justify-content:space-between;margin:33px 0 23px;gap:20px}h1{font-size:clamp(28px,4vw,48px);font-weight:770;margin:6px 0 0;letter-spacing:-.04em}header p{max-width:510px;margin:0;color:#b9c0bd}section{display:grid;grid-template-columns:1.2fr 1fr;gap:2px;background:#282e2e}aside{background:#1b201f;min-width:0}figure{position:relative;margin:0;background:#999fa4;min-height:388px;overflow:hidden}figure img{height:100%;width:100%;position:absolute;object-fit:cover}figcaption{position:absolute;left:16px;bottom:15px;color:#e7e9e2;background:#141818f2;padding:8px 12px;font-size:12px;max-width:90%}.console{display:flex;align-items:center;gap:24px;padding:24px;min-height:100%}.device{width:min(346px,77%);margin:auto}canvas{display:block;width:100%;height:auto}.bezel{padding:10px;background:#060806;box-shadow:0 0 0 1px #525957,0 5px 16px #0e100e;border-radius:11px;margin:12px 0}.bezel canvas{cursor:pointer;touch-action:manipulation}.unit{display:flex;justify-content:space-between;align-items:center}.unit em{font-size:12px;font-style:normal;color:#aab1ae}.actions{display:flex;flex-direction:column;gap:7px;flex-shrink:0}button,select{background:#252b29;border:1px solid #49504e;border-radius:3px;color:inherit;padding:10px 12px;font:inherit;cursor:pointer}button:hover,button:focus-visible{border-color:var(--g)}button:active{transform:translateY(1px)}.on,.primary{background:var(--g);border-color:var(--g);color:#111814;font-weight:650}button[disabled]{opacity:.45;cursor:default}#readout{padding:23px 26px;background:#1a1f1e;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;border-top:1px solid #3c4240}#readout>div+div{border-left:1px solid var(--line);padding-left:22px}#readout strong{font:700 clamp(20px,3vw,34px)/1.6 monospace;display:block;font-variant-numeric:tabular-nums}h2{font-size:21px;margin:32px 0 13px}.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.ctl select{flex-grow:1}.ctl button{min-width:74px}input{width:100%;accent-color:var(--g);cursor:pointer}#chart{background:#1a1f1e;margin-top:12px}#caption,#notes{font-size:14px;color:#adb7b3}#caption b{color:#ffb54c}.serv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.air{display:grid;grid-template-columns:1fr 1fr;gap:16px}.air article{border-top:2px solid #858e89;padding-top:16px}.air h3{margin:3px 0}.air p{margin:8px 0;color:#c1cac5}.air strong{font:700 26px monospace;color:var(--g)}.air .rail{height:7px;background:#454b48;margin:14px 0}.rail div{height:100%;background:#c4f23d}.ok{color:var(--g)}footer{margin-top:42px;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.sub{letter-spacing:.5px}label{cursor:pointer}.hint{font-size:13px;color:#b5bfb9}#clock{font-family:monospace;width:74px;text-align:right}details{font-size:14px;color:#bfccc6;margin:22px 0}summary{cursor:pointer}details a{text-decoration:underline}details p{overflow-wrap:anywhere}#dt{width:148px}
+@media(max-width:890px){section, .air{grid-template-columns:1fr}figure{min-height:0;aspect-ratio:1.6}header{display:block}header p{margin-top:10px}.device{width:min(400px,73%)}.actions{margin-right:auto}.console{padding:16px 6%;gap:16px}nav{gap:12px}nav b{font-size:16px}#readout{padding:15px;gap:9px}#readout>div+div{padding-left:12px}#readout span{font-size:12px}}@media(max-width:560px){body{font-size:14px}.console{display:block}.device{width:100%}.actions{flex-direction:row;margin:13px 0 0;gap:5px}.actions button{flex:1;padding:9px 5px}#readout{grid-template-columns:1fr 1fr}#readout>div:last-child{border:0;padding:0;grid-column:span 2}nav .sub{display:none}.ctl select{width:100%}#chart{height:112px}.unit em{font-size:11px}}
+</style>
+<nav><b><i>///</i> GORILLA</b><span class="sub">10.1 &nbsp; / &nbsp; SERVICE</span><a href="index.html">C 版评审</a><a href="hands.html">整机与检修</a></nav>
+<main><header><div><div class="tag">REAR BAY &nbsp; / &nbsp; 01</div><h1>后舱检修台</h1></div><p>点按绿色屏幕进入检修。风道数据来自新版装配的工程估算，功率与接触来自五指版和 C 版仿真回放。当前离线，不连接实机。</p></header>
+<section><figure><img id="photo" src="../../images/v10_1_hands/36_service.png" alt="Gorilla 后部双风口与检修触屏"><figcaption id="photocap">01　双回路后舱　/　检修入口</figcaption></figure>
+<aside class="console"><div class="device"><div class="unit"><span class="tag">HMI　320 × 240</span><em>2.8″　触摸模拟</em></div><div class="bezel"><canvas tabindex="0" role="application" aria-label="检修屏，回车打开菜单，左右键切换，Esc 返回" id="lcd" width="320" height="240"></canvas></div><div class="hint" id="hint">点按屏幕上的检修键，或用右侧导航。</div></div>
+<div class="actions"><button data-p="0">首页</button><button data-p="2">风道</button><button data-p="3">液路</button><button data-p="4">供电</button><button data-p="5">限幅</button></div></aside></section>
+<div id="readout"><div><span>前芯至上格栅　估算</span><strong id="au"></strong></div><div><span>液冷芯至黄圈　估算</span><strong id="ar"></strong></div><div><span>当前工况　驱动限幅</span><strong id="alarm"></strong></div></div>
+<h2>负载回放　<i>／</i>　双版本</h2>
+<div class="ctl"><select aria-label="回放工况" id="trial"><optgroup label="C 版 · 30 驱动"><option>名义质量 · 常温 −44° · 关节激励</option><option>重档 · 热态 −44° · 限幅反例</option><option>重档 · 热态 −39° · 同激励对照</option><option>重档 · 触地冲击 · 第 2 组</option></optgroup><optgroup label="五指版 · 26 驱动"><option selected>五指版 · 名义湿态 · 常温摆臂</option><option>五指版 · 重档热态 · 浅屈微摆</option></optgroup></select><button id="play" class="primary">播放</button><button id="first">首个限幅</button><span id="clock"></span></div>
+<canvas id="chart" width="1150" height="150" aria-label="功率轨迹。琥珀色条为触限时段"></canvas><input id="pos" type="range" min="0" value="0" aria-label="时间轴">
+<p id="caption"></p>
+<div class="serv"><h2>气路估算　<i>／</i>　空气侧</h2><label>出口温升　<input id="dt" aria-label="出口温升" type="range" min="2" max="18" value="10"> <b id="rise"></b></label></div>
+<div class="air" id="air"></div>
+<p id="notes">空气带走热量的上限按空气质量流量、比热和所选温升计算。两路独立，只有后风道穿过液冷换热芯。没有实测水温、流量或芯体热阻，不能由此推出冷板散热额定值。</p>
+<details><summary>数据来源、接口与限制</summary><p id="provenance"></p><p>这里可以选择工况、跳转首个限幅、浏览风路与液路、修改计算温升和导出诊断快照。导出的触屏指令是离线协议样本，需配置字库及通信端后在硬件上验证。没有电机、继电器、风扇或泵的写入通道。</p><a href="../../evidence/v10_1/contact/receipt.json">C 版回放凭据</a> · <a href="../../evidence/v10_1_service/service/sailab.json">五指版回放凭据</a> · <a href="../../evidence/v10_1_hands/debug.json">查看风路计算</a> · <a href="../../evidence/v10_1_hands/wet_audit.json">查看液路复核</a></details>
+<footer><span class="sub">GORILLA &nbsp; / &nbsp; 10.1 &nbsp; · &nbsp; OFFLINE</span><div class="ctl"><button id="packet">导出屏幕指令</button><button id="report">导出诊断快照</button></div></footer></main>
+<script>
+const DATA=/*DATA*/null, $=s=>document.getElementById(s), lcd=$('lcd'),c=lcd.getContext('2d'),green='#c0f13e',black='#121714';
+let page=0,timer=null,commands=[],buttons=[],rec,offset=0;
+function rgb(s){let i=parseInt(s.slice(1),16);return ((i>>19)<<11)+(((i>>10)&63)<<5)+((i>>3)&31)}
+function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(x,y,w,h);commands.push(['fill '+x,y,w,h,rgb(k)].join(','))}
+function text(x,y,s,h,k=black,english=s){c.font='bold '+h+'px Arial,"Noto Sans CJK SC",sans-serif';c.fillStyle=k;c.textBaseline='top';c.fillText(s,x,y,318-x);commands.push('xstr '+[x,y,320-x,Math.min(h+6,240-y),h>=27?1:0,rgb(k),0,0,0,3,'"'+String(english).replace(/[^ -~]/g,'')+'"'].join(','))}
+function key(x,y,w,h,label,fn,en){r(x,y,w,h,black);text(x+12,y+(h-18)/2,label,18,green,en);buttons.push({x,y,w,h,fn})}
+function act(x,y){const b=buttons.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);if(b)b.fn()}
+function set(n){page=n;draw()}
+function draw(){
+ const [power,L,R,sat]=rec.data[offset],u=DATA.air.upper,a=DATA.air.rear;
+ commands=['sendxy=1'];buttons=[];r(0,0,320,240,green);
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===page));
+ let ix=page===3?1:page===2?2:0;
+ const photos=['36_service.png','41_loop_cutaway.png','air_sections.png'];
+ if(!$('photo').src.endsWith(photos[ix]))$('photo').src='../../images/v10_1_hands/'+photos[ix];
+ $('photocap').textContent=['01　双回路后舱　/　检修入口','02　液路剖视　/　隐藏遮挡件','03　风道截面　/　几何检查'][ix];
+ $('hint').textContent=['点按下方检修键进入菜单。两条横条表示上、后风道估算。','选择一个回路，或返回首页。','上、后两路相互独立。下方滑块可试算温升。','水温与压差均未接入，图中为安装空间。','足力与母线功率来自所选仿真记录。','点按跳转到当前记录的首个限幅时刻。'][page];
+ if(page===0){
+   text(17,15,'10',105,black,'G / 10');text(177,14,'GORILLA',20);
+   for(const [j,obj] of [u,a].entries()){let y=49+42*j;r(174,y,125,24,black);r(177,y+3,119,18,green);r(180,y+6,Math.round(113*obj.flow_m3_s/obj.uncertainty.flow_m3_s[1]),12,black)}
+   text(21,129,'OFFLINE   /   AIR EST.',13);key(20,160,280,62,'→   检修     SERVICE',()=>set(1),'  SERVICE');
+ }else if(page===1){
+   text(15,9,'10   /   检修',23,black,'10 / SERVICE');key(12,48,144,61,'风道  01',()=>set(2),'AIR');key(164,48,144,61,'液路  02',()=>set(3),'LOOP');
+   key(12,116,144,61,'供电  03',()=>set(4),'POWER');key(164,116,144,61,'限幅  04',()=>set(5),'LIMITS');key(12,186,296,44,'‹   首页',()=>set(0),'HOME');
+ }else{
+   text(13,10,['','','风道 / 估算','液路 / 设计','供电 / 回放','限幅 / 回放'][page],20,black,['','','AIR EST.','LOOP','POWER SIM','LIMIT SIM'][page]);text(230,13,'G / 10',16);r(12,42,296,2,black);
+   if(page===2){text(14,56,'UP      '+u.flow_m3_h.toFixed(1)+' m³/h',23,black,'UP '+u.flow_m3_h.toFixed(1)+' m3/h');text(14,93,'REAR  '+a.flow_m3_h.toFixed(1)+' m³/h',23,black,'REAR '+a.flow_m3_h.toFixed(1)+' m3/h');text(14,134,'后芯  '+Math.round(a.capacity_rate_w_k*+$('dt').value)+' W  /  '+$('dt').value+' K',21,black,'REAR '+Math.round(a.capacity_rate_w_k*+$('dt').value)+' W')}
+   if(page===3){text(14,56,'0.577 kg',34);text(14,105,'工质估算   ·   双支路',18,black,'2 BRANCHES / EST');text(14,139,'实测流量    —',19,black,'FLOW N/A')}
+   if(page===4){text(14,56,Math.round(power)+' W',35);text(14,111,'L   '+Math.round(L)+' N',22);text(14,142,'R   '+Math.round(R)+' N',22)}
+   if(page===5){text(14,56,sat+' / '+(rec.axes||30),35);text(14,109,'本帧限幅通道',17,black,'CLIPPED MOTORS');text(14,138,'全段   '+rec.peaks+' / '+rec.data.length+' 帧',19,black,'CLIPS '+rec.peaks+' / '+rec.data.length)}
+   key(12,182,137,47,'‹   菜单',()=>set(1),'MENU');key(157,182,151,47,page===5?'首个限幅':'下一页  ›',()=>page===5?jump():set(page+1),page===5?'FIRST':'NEXT');
+ }
+}
+function chart(){
+ const s=$('chart'),ctx=s.getContext('2d'),data=rec.data,top=Math.max(1,...data.map(r=>r[0])),x=i=>14+1122*i/(data.length-1),y=w=>125-95*w/top;
+ ctx.fillStyle='#1a1f1e';ctx.fillRect(0,0,1150,150);
+ for(let i=0;i<data.length;i++){if(data[i][3]){ctx.fillStyle='#674620';ctx.fillRect(x(i),19,1122/(data.length-1)+1,108)}}
+ ctx.strokeStyle='#c0f13e';ctx.lineWidth=2;ctx.beginPath();data.forEach((v,i)=>ctx.lineTo(x(i),y(v[0])));ctx.stroke();ctx.fillStyle='white';ctx.fillRect(x(offset),12,2,120);
+ ctx.font='bold 14px monospace';ctx.fillText('BUS    '+Math.round(data[offset][0])+' W',24,18);ctx.fillText('MAX '+Math.round(top)+' W',1010,18)
+}
+function update(){offset=+$('pos').value;$('clock').textContent=(((rec.axes?0:1)+offset)*rec.period_ms/1000).toFixed(3)+' s';$('alarm').textContent=rec.peaks+' / '+rec.data.length+' 帧';$('alarm').style.color=rec.peaks?'#ffb54c':green;chart();draw()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function jump(){stop();let i=rec.data.findIndex(r=>r[3]);if(i>=0){$('pos').value=i;page=5;update()}else $('hint').textContent='这组回放没有限幅记录。'}
+function load(){stop();rec=Object.values(DATA.records)[$('trial').selectedIndex];$('provenance').textContent=DATA.panel+'　／　当前回放包 '+(rec.model||DATA.model).slice(0,12)+'　／　后舱估算 '+DATA.source.air.slice(0,12)+'。1 ms 触地记录以 20 倍慢速显示。传感器未接入。';$('pos').max=rec.data.length-1;$('pos').value=0;$('first').disabled=!rec.peaks;
+ $('caption').innerHTML='仿真质量 '+rec.kg.toFixed(2)+ ' kg　／　'+(rec.axes?'五指版 26 路 · 估算不含保持损耗':'C 版 30 路 · 含保持损耗预留')+'　／　每帧 '+rec.period_ms+' ms　／　绿色为母线功率，琥珀色为出现限幅的帧。'+(rec.peaks?'<br><b>限幅最多的通道</b>　'+Object.entries(rec.counts).slice(0,3).map(([k,v])=>k+' × '+v).join('　'):'');update()}
+function air(){
+ $('rise').textContent=$('dt').value+' K';
+ $('air').innerHTML=['upper','rear'].map((key,i)=>{const a=DATA.air[key],heat=a.capacity_rate_w_k*+$('dt').value;$(i?'ar':'au').textContent=a.flow_m3_h.toFixed(1)+' m³/h';
+ return '<article><small>0'+(i+1)+'　/　'+a.sku+' × '+a.count+'</small><h3>'+(i?'中央与底部补风 → 换热芯 → 后黄圈':'前方换热芯 → 上升风道 → 上格栅')+'</h3><div class="rail"><div style="width:'+Math.min(100,heat/330*100)+'%"></div></div><strong>'+heat.toFixed(1)+' W</strong><p>估算压差 '+a.dp_pa.toFixed(1)+' Pa　／　风机额定输入 '+a.fan_w.toFixed(2)+' W</p><p>按风阻敏感性区间，显热上限约 '+a.uncertainty.heat_w_at_10k.map(x=>Math.round(x*+$('dt').value/10)).join('–')+' W。</p></article>'}).join('')
+}
+function download(file,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('report').onclick=()=>download('gorilla-replay.json',new Blob([JSON.stringify({scope:'C simulation and estimated air flow only',source:DATA.source,model:rec.model||DATA.model,trial:$('trial').value,frame:offset+1,units:['bus W','left N','right N','limited axes'],frame_values:rec.data[offset],rise_K:+$('dt').value,air:DATA.air},null,2)],{type:'application/json'}))
+$('packet').onclick=()=>download('nextion-page.bin',new Blob(commands.flatMap(v=>[v,new Uint8Array([255,255,255])])))
+$('trial').onchange=load;$('pos').oninput=update;$('first').onclick=jump;
+$('dt').oninput=()=>{air();set(2)}
+$('play').onclick=()=>{if(timer){stop();return}if(offset>=rec.data.length-1)$('pos').value=0;set(4);update();timer=setInterval(()=>{if(offset>=rec.data.length-1){stop();return}$('pos').value=offset+1;update()},Math.max(20,rec.period_ms))}
+lcd.onclick=e=>{const b=lcd.getBoundingClientRect();act((e.clientX-b.left)*320/b.width,(e.clientY-b.top)*240/b.height)}
+lcd.onkeydown=e=>{if(e.key==='Escape')set(0);if(e.key==='Enter')set(1);if(e.key==='ArrowRight')set((page+1)%6);if(e.key==='ArrowLeft')set((page+5)%6)}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>set(+b.dataset.p))
+
+air();load()
+</script></html>

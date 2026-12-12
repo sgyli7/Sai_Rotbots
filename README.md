@@ -1,4 +1,4 @@
-[![Sai Robots · Gorilla V10 Frame and Goose V0.3R3 in Harbor blue](docs/releases/20261212/sai_robots.jpg)](docs/releases/20261212/sai_robots.jpg)
+[![Sai Robots · Gorilla V10.1 Amber 与 Harbor 蓝 Goose V0.3R3](docs/releases/20261212/sai_robots_amber.jpg)](docs/releases/20261212/sai_robots_amber.jpg)
 
 <p align="center">
   <a href="#gorilla-v02"><b>Gorilla</b></a> · <a href="#goose-v03r3"><b>Goose</b></a> · <a href="#quick-start">快速开始</a> · <a href="#archive">历史设计</a>
@@ -9,13 +9,15 @@
 <a id="gorilla-v02"></a>
 
 <p><a href="robots/gorilla_v0_2/README.md"><picture>
-  <source media="(max-width: 600px)" srcset="docs/releases/20261212/gorilla_frame_mobile.jpg">
-  <img src="docs/releases/20261212/gorilla_frame.jpg" alt="Gorilla V0.2 · V10 Frame 正面、侧面与背面。高 2,145 mm，宽 1,636 mm，深 756 mm。">
+  <source media="(max-width: 600px)" srcset="docs/releases/20261212/gorilla_amber_mobile.jpg">
+  <img src="docs/releases/20261212/gorilla_amber.jpg" alt="Gorilla V10.1 Amber，前侧、侧面和后侧。黑色五指掌，前后格栅配橙色边框。">
 </picture></a></p>
 
-**Gorilla V10 Frame**　从肩到腕，连续的外骨骼围绕关节展开。打开后背可以看到计算托架，膝驱动板沿大腿布置，两组电池舱收在骨盆内。当前基线包含 **1,030 个 CAD 实体**，已完成站姿静态干涉检查。
+**Gorilla V10.1 Amber**　黑色五指掌装在重做的腕座上。腰部更新四处抱座，肩部调整了配合位。前后通风格栅边框同为 **#FFAD14**。整机包含 **1,676 个装配件**，湿态名义质量为 **453.666 kg**。
 
-[**Gorilla →**](robots/gorilla_v0_2/README.md) · [GLB · 37 MiB](robots/gorilla_v0_2/models/full/v10_frame/preview.glb) · [Blender](robots/gorilla_v0_2/cad/source/v10_frame/gorilla_frame.blend) · [STEP](robots/gorilla_v0_2/cad/exports/v10_frame/gorilla_frame.step) · [内部布局](robots/gorilla_v0_2/README.md#inside)
+[**Gorilla →**](robots/gorilla_v0_2/README.md) · [GLB · 83 MiB](robots/gorilla_v0_2/cad/exports/v10_1_service/gorilla_service_light.glb) · [Blender](robots/gorilla_v0_2/cad/source/v10_1_service/gorilla_service.blend) · [机械 STEP](robots/gorilla_v0_2/cad/exports/v10_1_service/gorilla_native.step) · [仿真复验与限制](robots/gorilla_v0_2/design/v10_1/review_zh.md)
+
+固定手指与腕偏航的模型通过了无载双支撑 CPU 与 GPU 复验。走跑、负载抓取和实机通电仍待验证。
 
 <a id="goose-v03r3"></a>
 
@@ -32,13 +34,13 @@
 
 ## 快速开始
 
-在 [Gorilla 轻量模型](robots/gorilla_v0_2/models/full/v10_frame/preview.glb) 页面下载原文件，用 Blender 导入 GLB 即可旋转查看。要复核零件和内部装配，请用 Git LFS 拉取完整文件。
+在 [Gorilla Amber 轻量模型](robots/gorilla_v0_2/cad/exports/v10_1_service/gorilla_service_light.glb) 页面下载原文件，用 Blender 导入 GLB 即可旋转查看。也可通过 Git LFS 只拉取本版 CAD。
 
 ~~~sh
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/sgyli7/Sai_Rotbots.git
 cd Sai_Rotbots
 git lfs install --local
-git lfs pull --include="robots/gorilla_v0_2/cad/**"
+git lfs pull --include="robots/gorilla_v0_2/cad/*/v10_1_service/**"
 ~~~
 
 <details>
@@ -80,7 +82,7 @@ uv run --extra train python scripts/training/train.py --robot Sai_Agent_002 --wo
 
 项目沿用仓库名 `Sai_Rotbots`、包名 `sai-agent-001` 和导入名 `sai_agent`。Goose 的互动设计受到 [MicroDuck](https://github.com/pollen-robotics/microduck) 启发。图像来自项目模型渲染，机型尺寸与质量来自各自的数字版本。装配、承载、行走与热性能仍需实机验证。
 
-[工程规范](sai_robots_engineering_rules.md) · [目录迁移](docs/guides/directory_migration.md) · [引擎接入](docs/guides/integrations.md) · [Git LFS](docs/guides/large_asset_checkout.md) · [封面来源](docs/releases/20261212/visual_review.json) · [Apache 2.0](LICENSE) · [第三方材料](THIRD_PARTY_NOTICES.md)
+[工程规范](sai_robots_engineering_rules.md) · [目录迁移](docs/guides/directory_migration.md) · [引擎接入](docs/guides/integrations.md) · [Git LFS](docs/guides/large_asset_checkout.md) · [封面来源](docs/releases/20261212/gorilla_v10_1_review.json) · [Apache 2.0](LICENSE) · [第三方材料](THIRD_PARTY_NOTICES.md)
 
 </details>
 
@@ -90,14 +92,15 @@ uv run --extra train python scripts/training/train.py --robot Sai_Agent_002 --wo
 
 <a id="goose-v02"></a><a id="gorilla-v01"></a><a id="goose-v01"></a><a id="sai-agent-001-002"></a>
 <p align="center">
-  <a href="robots/goose_v0_2/README.md#assembly-finish-005"><img width="19%" src="docs/releases/20261212/goose_005.jpg" alt="Goose V0.2 005 剖视"></a>
-  <a href="robots/gorilla_v0_1/README.md"><img width="19%" src="docs/releases/20261212/gorilla_01.jpg" alt="Gorilla V0.1 AA3"></a>
-  <a href="robots/Goose_V0.1/README.md"><img width="19%" src="docs/releases/20261212/goose_01.jpg" alt="Goose V0.1 手动翼门"></a>
-  <a href="robots/Sai_Agent_002/README.md"><img width="19%" src="docs/releases/20261212/cargo_002.jpg" alt="Sai_Agent_002 平底载货平台"></a>
-  <a href="robots/Sai_Agent_001/README.md"><img width="19%" src="docs/releases/20261212/cargo_001.jpg" alt="Sai_Agent_001 夹持载货平台"></a>
+  <a href="robots/gorilla_v0_2/README.md#v10-frame"><img width="16%" src="docs/releases/20261212/gorilla_frame_archive.jpg" alt="Gorilla V10 Frame"></a>
+  <a href="robots/goose_v0_2/README.md#assembly-finish-005"><img width="16%" src="docs/releases/20261212/goose_005.jpg" alt="Goose V0.2 005 剖视"></a>
+  <a href="robots/gorilla_v0_1/README.md"><img width="16%" src="docs/releases/20261212/gorilla_01.jpg" alt="Gorilla V0.1 AA3"></a>
+  <a href="robots/Goose_V0.1/README.md"><img width="16%" src="docs/releases/20261212/goose_01.jpg" alt="Goose V0.1 手动翼门"></a>
+  <a href="robots/Sai_Agent_002/README.md"><img width="16%" src="docs/releases/20261212/cargo_002.jpg" alt="Sai_Agent_002 平底载货平台"></a>
+  <a href="robots/Sai_Agent_001/README.md"><img width="16%" src="docs/releases/20261212/cargo_001.jpg" alt="Sai_Agent_001 夹持载货平台"></a>
 </p>
 
-[Goose 005](robots/goose_v0_2/README.md#assembly-finish-005) · [Gorilla V0.1](robots/gorilla_v0_1/README.md) · [Goose V0.1](robots/Goose_V0.1/README.md) · [002](robots/Sai_Agent_002/README.md) · [001](robots/Sai_Agent_001/README.md)
+[Gorilla V10 Frame](robots/gorilla_v0_2/README.md#v10-frame) · [Gorilla V10.1 C 版](robots/gorilla_v0_2/README.md#v10-1-c) · [Goose 005](robots/goose_v0_2/README.md#assembly-finish-005) · [Gorilla V0.1](robots/gorilla_v0_1/README.md) · [Goose V0.1](robots/Goose_V0.1/README.md) · [002](robots/Sai_Agent_002/README.md) · [001](robots/Sai_Agent_001/README.md)
 
 <details>
 <summary>历史图纸、仿真与原始记录</summary>

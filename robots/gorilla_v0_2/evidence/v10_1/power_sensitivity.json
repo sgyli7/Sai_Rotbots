@@ -1,0 +1,142 @@
+{
+  "drives_sha256": "850aadfe22e5a07973c64bab5db8f167ea6f9c4867ba05d6cbc48d253eb167f8",
+  "screen_sha256": "26dd5778e94608a0fb993aab71c571dd18d1677367960dc514fd5dc484d3a776",
+  "board_sha256": "cc51fde621c7c6ea05f8c190b8e3cc402b0028c5b673359da18e31fb467d70c2",
+  "neutral_sha256": "03ac701bbefe028518b92610055b27c35c123bc810173152bb857a1d7a5fea8c",
+  "script_sha256": "176e516b998d24913da803d7b93941359a4a3ace3454d7b41b73984f0a7c56c5",
+  "references": {
+    "gx14": "https://www.sensata.com/sites/default/files/a/sensata-gigavac-gx14-series-open-contactors-datasheet.pdf",
+    "aux": "https://www.meanwell.com/Upload/PDF/RSD-150/RSD-150-SPEC.PDF",
+    "cell": "https://www.molicel.com/wp-content/uploads/Product-Data-Sheet-of-INR-21700-P50B-80122.pdf",
+    "drive": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+    "capacitor": "https://www.wima.de/wp-content/uploads/media/d_WIMA_DC_Link_MKP_4.pdf#page=3"
+  },
+  "catalog": {
+    "nominal_cell_sum_wh": 2808.0,
+    "booked_cell_mass_kg": 11.075999999999999,
+    "cell_mass_basis": "71 g maximum per cell. Nominal energy calculated independently at 18 Wh each, not usable energy.",
+    "gx14_b_25C": {
+      "coil_v": 12.0,
+      "hold_a_per_unit": 0.23,
+      "pickup_max_a_per_unit": 3.9,
+      "pickup_catalog_ms": 75
+    },
+    "rsd_150c_12": {
+      "rated_w": 150.0,
+      "rated_a": 12.5
+    },
+    "DCP4H152507F_dimensional_candidate": {
+      "nominal_F": 2.5e-05,
+      "casing_mm": [
+        41.5,
+        19.0,
+        32.0
+      ]
+    },
+    "leg_driver_catalog_max_v": 58.0
+  },
+  "max_concurrency_stress": {
+    "shaft_w_at_all_individual_48v_reference_points": {
+      "all_30": 18371.991950291063,
+      "legacy_leg_8": 6588.966992128993,
+      "added_22": 11783.02495816207
+    },
+    "interpretation": "Output torque x output speed divided by individual gearbox efficiency. Motor shaft sum only. Simultaneous 48 V points may be unreachable even without heat or inverter loss. Not a gait or peak-power prediction."
+  },
+  "assumptions": [
+    "Tool compares existing simulation constants. It cannot authorize electrical use.",
+    "Equivalent two-drawer load. Additional path resistance and heat factor are hypotheses. No actual current sharing or temperature measurement.",
+    "Auxiliary load includes two holding coils. Simultaneous pickup at the two catalogue maxima is a sensitivity, not a measured transient or an assertion of simultaneous energization.",
+    "Capacitor energy uses one nominal 25 microfarad body only, excludes all other bus capacitance and tolerance. No shunt absorption or battery headroom is certified."
+  ],
+  "cases": {
+    "nominal": {
+      "drive_key": "bus",
+      "at_net_discharge_limit": {
+        "net_w": 8000.0,
+        "terminal_v": 42.70354026251834,
+        "battery_current_a": 187.33809775068562,
+        "ohmic_loss_w": 767.4229747320869
+      },
+      "at_net_regen_limit": {
+        "net_w": -1500.0,
+        "terminal_v": 47.49066209135813,
+        "battery_current_a": -31.58515661698797,
+        "ohmic_loss_w": 21.814670324963206
+      },
+      "available_motion_bus_w": 7850.0,
+      "individual_rated_shaft_sum_over_motion_bus": 2.3403811401644665,
+      "leg_only_rated_shaft_sum_over_motion_bus": 0.8393588525005087,
+      "concurrent_coil_pickup": {
+        "1": {
+          "total_aux_out_w": 164.04,
+          "w_above_nameplate": 14.039999999999992
+        },
+        "2": {
+          "total_aux_out_w": 208.07999999999998,
+          "w_above_nameplate": 58.079999999999984
+        }
+      },
+      "ideal_energy_from_open_to_leg_drive_limit_j": 0.014672000000000003
+    },
+    "hot_low": {
+      "drive_key": "bus_hot_low",
+      "at_net_discharge_limit": {
+        "net_w": 6000.0,
+        "terminal_v": 38.4,
+        "battery_current_a": 156.25,
+        "ohmic_loss_w": 703.125
+      },
+      "at_net_regen_limit": {
+        "net_w": -600.0,
+        "terminal_v": 43.29908464901905,
+        "battery_current_a": -13.857105868717092,
+        "ohmic_loss_w": 5.5301582320368095
+      },
+      "available_motion_bus_w": 5835.0,
+      "individual_rated_shaft_sum_over_motion_bus": 3.1485847386959835,
+      "leg_only_rated_shaft_sum_over_motion_bus": 1.1292145659175652,
+      "concurrent_coil_pickup": {
+        "1": {
+          "total_aux_out_w": 176.04,
+          "w_above_nameplate": 26.039999999999992
+        },
+        "2": {
+          "total_aux_out_w": 220.07999999999998,
+          "w_above_nameplate": 70.07999999999998
+        }
+      },
+      "ideal_energy_from_open_to_leg_drive_limit_j": 0.019044875000000003
+    },
+    "regen_rejected": {
+      "drive_key": "bus_full",
+      "at_net_discharge_limit": {
+        "net_w": 6000.0,
+        "terminal_v": 51.2267632579085,
+        "battery_current_a": 117.12627576706609,
+        "ohmic_loss_w": 395.094656881809
+      },
+      "at_net_regen_limit": {
+        "net_w": -0.0,
+        "terminal_v": 54.6,
+        "battery_current_a": -0.0,
+        "ohmic_loss_w": 0.0
+      },
+      "available_motion_bus_w": 5835.0,
+      "individual_rated_shaft_sum_over_motion_bus": 3.1485847386959835,
+      "leg_only_rated_shaft_sum_over_motion_bus": 1.1292145659175652,
+      "concurrent_coil_pickup": {
+        "1": {
+          "total_aux_out_w": 176.04,
+          "w_above_nameplate": 26.039999999999992
+        },
+        "2": {
+          "total_aux_out_w": 220.07999999999998,
+          "w_above_nameplate": 70.07999999999998
+        }
+      },
+      "ideal_energy_from_open_to_leg_drive_limit_j": 0.004785499999999996
+    }
+  },
+  "production_release": false
+}

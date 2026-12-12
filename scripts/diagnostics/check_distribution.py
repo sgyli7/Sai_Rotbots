@@ -50,6 +50,67 @@ def check_gorilla_frame_preview(root):
     return scene
 
 
+def check_gorilla_v101(root):
+    """Cold compile the three physical models independently of the visual baseline."""
+    entry = robot_catalog(root)['gorilla_v0_2']['simulation_candidates']['gorilla_v10_1']
+    assert not entry['training_recommended'] and not entry['policy_included']
+    folder = root / entry['root']
+    assert folder == model_root('gorilla_v0_2', root) / 'full' / 'gorilla_v10_1'
+    drives = json.loads((folder / 'drives.json').read_bytes())
+    masses = []
+    binding = set()
+    for key in ('light', 'nominal', 'heavy'):
+        file = folder / key / 'robot.xml'
+        c = json.loads((file.parent / 'contract.json').read_bytes())
+        assert c['model_sha256'] == _sha256(file)
+        assert c['mci_sha256'] == _sha256(file.parent / 'mci.json')
+        assert c['drives_sha256'] == _sha256(folder / 'drives.json')
+        assert c['motors'] == drives['motors']
+        binding.add((c['cad_manifest_sha256'], c['ledger_sha256'], tuple(c['actuator_order'])))
+        model = mujoco.MjModel.from_xml_path(str(file))
+        assert model.nbody == 52 and model.neq == 10 and model.nu == 30
+        assert model.jnt_type[0] == mujoco.mjtJoint.mjJNT_FREE
+        assert [model.actuator(i).name for i in range(model.nu)] == c['actuator_order']
+        assert len(c['policy_joints']) == 26 and len(c['joint_order']) == 28
+        assert np.isclose(model.opt.timestep * c['substeps'], .02)
+        data = mujoco.MjData(model)
+        data.qpos[:] = c['start']
+        mujoco.mj_forward(model, data)
+        assert np.isfinite(data.qacc).all()
+        assert abs(sum(model.body_mass) - c['mass_kg']) < 1e-6
+        masses.append(c['mass_kg'])
+    assert len(binding) == 1 and 0 < masses[0] < masses[1] < masses[2]
+    return masses
+
+
+def check_gorilla_v101_service(root):
+    """Load each fixed-hand case with its matching initial states."""
+    entry = robot_catalog(root)['gorilla_v0_2']['simulation_candidates']['gorilla_v10_1_service']
+    assert not entry['training_recommended'] and not entry['policy_included']
+    folder = root / entry['root']
+    assert folder == model_root('gorilla_v0_2', root) / 'full' / 'gorilla_v10_1_service'
+    assert set(entry['scenarios']) == {'light', 'nominal', 'heavy', 'dry'}
+    for scenario in entry['scenarios']:
+        case = folder if scenario == 'nominal' else folder / scenario
+        xml = case / 'fixed_pose.xml'
+        starts = case / 'initial_conditions.json'
+        result = json.loads((case / 'result.json').read_bytes())
+        assert _sha256(xml) == result['plant_sha256']
+        assert _sha256(starts) == result['initial_conditions_sha256']
+        assert not result['training_release'] and not result['hardware_release']
+        model = mujoco.MjModel.from_xml_path(str(xml))
+        assert (model.nbody, model.nu, model.neq) == (50, 26, 10)
+        assert not model.nmocap and not model.body_gravcomp.any()
+        assert [model.actuator(i).name for i in range(model.nu)] == result['actuators']
+        assert abs(sum(model.body_mass) - result['mass_kg']) < 1e-6
+        data = mujoco.MjData(model)
+        for start in json.loads(starts.read_bytes()).values():
+            mujoco.mj_resetData(model, data)
+            data.qpos[:] = start['start']
+            mujoco.mj_forward(model, data)
+            assert np.isfinite(data.qacc).all()
+
+
 def _check_gorilla_model(contract, model):
     """Check the compiled candidate against its own SI contract, not Goose's ABI."""
     order = contract['joint_order']
@@ -282,7 +343,9 @@ def main():
     CrawlTransport()
     catalog = robot_catalog(root)
     check_gorilla_frame_preview(root)
-    print('gorilla_v0_2: installed V10 Frame visual GLB and metadata passed')
+    check_gorilla_v101(root)
+    check_gorilla_v101_service(root)
+    print('gorilla_v0_2: installed V10 Frame preview, V10.1 C and V10.1 Amber model checks passed')
     gorilla = catalog['gorilla_v0_1']
     assert gorilla['godot_supported'] is False and gorilla['bevy_acceptance'] is False
     assert gorilla['policy_included'] is False

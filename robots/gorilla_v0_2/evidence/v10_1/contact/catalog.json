@@ -1,0 +1,1049 @@
+{
+  "nominal": {
+    "sha256": {
+      "contract.json": "5a77e6370603f642e850436d76dba8a004ce305a47fbac24d989bc366bf5602c",
+      "mci.json": "c5c380a78bbcd339ea528198b7522eff0cf2b8ab8134cbe27f734e9edba2cfd2",
+      "robot.xml": "6a8306e6f239b255ea0070a62324e4cb951170fc53c4ee4a68eac03de947b613"
+    },
+    "model_shape": [
+      57,
+      56,
+      30,
+      52
+    ],
+    "source_stage": "v101_native_component_model_screening_only",
+    "mass_kg": 452.5205987669485,
+    "cad_manifest_sha256": "83d3bd1a24bad69f2cc0a87e081d9ed53a99022a6d4b53fd7a5180c50dd35cb5",
+    "residuals": {
+      "max_mass_kg": 5.684341886080802e-14,
+      "max_com_mm": 1.3642420526593924e-12,
+      "max_inertia_kgm2": 5.684341886080802e-14,
+      "worst_axis": 5.551115123125783e-16,
+      "worst_anchor_mm": 1.413390777901936e-12
+    },
+    "abi": {
+      "version": "gorilla_v101_proprio_v1",
+      "frame": "X right, Y forward, Z up. SI. Base identity is CAD forward-leaning pose.",
+      "dtype": "float32",
+      "input_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "knee_pitch_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "knee_pitch_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R"
+      ],
+      "hold_order": [
+        "grip_L",
+        "grip_R"
+      ],
+      "joint_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "knee_pitch_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "grip_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "knee_pitch_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R",
+        "grip_R"
+      ],
+      "motor_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "k_medial_L",
+        "k_lateral_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "grip_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "k_medial_R",
+        "k_lateral_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R",
+        "grip_R"
+      ],
+      "passive_order": [
+        "wrist_crank_L",
+        "wrist_rod_L",
+        "elbow_crank_L",
+        "elbow_rod_L",
+        "wrist_crank_R",
+        "wrist_rod_R",
+        "elbow_crank_R",
+        "elbow_rod_R",
+        "ankle_output_L",
+        "ankle_roll_L",
+        "forefoot_L",
+        "forefoot_wishbone_L",
+        "heel_L",
+        "heel_wishbone_L",
+        "rod_L",
+        "ankle_output_R",
+        "ankle_roll_R",
+        "forefoot_R",
+        "forefoot_wishbone_R",
+        "heel_R",
+        "heel_wishbone_R",
+        "rod_R"
+      ],
+      "observation_count": 134,
+      "observations": {
+        "gravity_local": [
+          0,
+          3
+        ],
+        "gyro_local_rad_s": [
+          3,
+          6
+        ],
+        "joint_delta_rad": [
+          6,
+          34
+        ],
+        "joint_velocity_rad_s": [
+          34,
+          62
+        ],
+        "previous_target_delta_rad": [
+          62,
+          90
+        ],
+        "passive_delta_si": [
+          90,
+          112
+        ],
+        "passive_velocity_si": [
+          112,
+          134
+        ]
+      },
+      "contacts": [
+        "left_support_N",
+        "right_support_N",
+        "contacts",
+        "penetration_m",
+        "self_contacts",
+        "other_ground_contacts"
+      ],
+      "action_count": 26,
+      "clock_s": 0.02,
+      "physics_s": 0.001,
+      "substeps": 20,
+      "driver": {
+        "revision": "continuous_v1",
+        "controller": "ff + kp*(target_rad-q_rad) - kd*qvel_rad_s, per substep per motor",
+        "grip": "The last two command roles are independent hold references, not policy actions.",
+        "action": "[-1,1] maps piecewise about each neutral angle to its command low/high.",
+        "speed": "Continuous output until rated speed, linear to zero at no-load in either direction.",
+        "peak": "disabled; no qualified peak-duration or copper-temperature model",
+        "thermal": "constant nominal or 0.8 continuous torque scenario; no thermal dynamics",
+        "positive": "aux + sum(max(tau*omega,0)/eta) + sum(hold_loss_est*(tau/continuous)^2)",
+        "hold_loss_est": "continuous * rated_speed * (1/eta - 1), uncalibrated extra loss reserve",
+        "regen": "sum(max(-tau*omega,0)), no internal cancellation credit",
+        "scaling": "First shed only regenerative torque to respect the gross sink. Then apply a common discharge limit.",
+        "units": "rad, rad/s, joint-side Nm, W, J, s",
+        "inputs_are_assumptions": true
+      },
+      "command_ranges_rad": [
+        [
+          -0.19198621771937624,
+          0.19198621771937624
+        ],
+        [
+          -0.15707963267948966,
+          0.29670597283903605
+        ],
+        [
+          -0.3839724354387525,
+          0.17453292519943295
+        ],
+        [
+          -0.3141592653589793,
+          0.17453292519943295
+        ],
+        [
+          -0.47123889803846897,
+          1.3788101090755203
+        ],
+        [
+          -1.4835298641951802,
+          0.0
+        ],
+        [
+          -0.13962634015954636,
+          0.8726646259971648
+        ],
+        [
+          -0.9599310885968813,
+          1.4660765716752369
+        ],
+        [
+          -0.17453292519943295,
+          0.017453292519943295
+        ],
+        [
+          -0.03490658503988659,
+          0.6283185307179586
+        ],
+        [
+          -0.20943951023931956,
+          0.20943951023931956
+        ],
+        [
+          -0.29670597283903605,
+          0.29670597283903605
+        ],
+        [
+          -0.20943951023931956,
+          0.29670597283903605
+        ],
+        [
+          -0.15707963267948966,
+          0.15707963267948966
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.17453292519943295,
+          0.3839724354387525
+        ],
+        [
+          -0.17453292519943295,
+          0.3141592653589793
+        ],
+        [
+          -0.47123889803846897,
+          1.3788101090755203
+        ],
+        [
+          -1.4835298641951802,
+          0.0
+        ],
+        [
+          -0.13962634015954636,
+          0.8726646259971648
+        ],
+        [
+          -0.9599310885968813,
+          1.4660765716752369
+        ],
+        [
+          -0.17453292519943295,
+          0.017453292519943295
+        ],
+        [
+          -0.6283185307179586,
+          0.03490658503988659
+        ],
+        [
+          -0.20943951023931956,
+          0.20943951023931956
+        ],
+        [
+          -0.29670597283903605,
+          0.29670597283903605
+        ],
+        [
+          -0.20943951023931956,
+          0.29670597283903605
+        ],
+        [
+          -0.15707963267948966,
+          0.15707963267948966
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "default_center_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5270894341022875,
+        -0.767944870877505,
+        0.38048177693476387,
+        -0.03490658503988659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5270894341022875,
+        -0.767944870877505,
+        0.38048177693476387,
+        -0.03490658503988659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "caveat": "Ideal simulation measurements. Passive state is not a physical sensor claim. Contacts are diagnostics from the last solved substep, not end-pose measurements."
+    }
+  },
+  "light": {
+    "sha256": {
+      "contract.json": "fb034979be0d040bdf8ff585310111f6946fee0d5e550f26a6c115e16c4ade17",
+      "mci.json": "51e2f741b718fed4a3e8bb7628469e9599504a0d13688bed166c5e45f059c9ab",
+      "robot.xml": "d03643f1e44312aa0ae8271e94eadd2106853613cc6601df9e1266903cf8b4b3"
+    },
+    "model_shape": [
+      57,
+      56,
+      30,
+      52
+    ],
+    "source_stage": "v101_native_component_model_screening_only",
+    "mass_kg": 423.3769447572198,
+    "cad_manifest_sha256": "83d3bd1a24bad69f2cc0a87e081d9ed53a99022a6d4b53fd7a5180c50dd35cb5",
+    "residuals": {
+      "max_mass_kg": 0.0,
+      "max_com_mm": 1.3642420526593924e-12,
+      "max_inertia_kgm2": 1.1368683772161603e-13,
+      "worst_axis": 5.551115123125783e-16,
+      "worst_anchor_mm": 1.413390777901936e-12
+    },
+    "abi": {
+      "version": "gorilla_v101_proprio_v1",
+      "frame": "X right, Y forward, Z up. SI. Base identity is CAD forward-leaning pose.",
+      "dtype": "float32",
+      "input_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "knee_pitch_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "knee_pitch_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R"
+      ],
+      "hold_order": [
+        "grip_L",
+        "grip_R"
+      ],
+      "joint_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "knee_pitch_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "grip_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "knee_pitch_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R",
+        "grip_R"
+      ],
+      "motor_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "k_medial_L",
+        "k_lateral_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "grip_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "k_medial_R",
+        "k_lateral_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R",
+        "grip_R"
+      ],
+      "passive_order": [
+        "wrist_crank_L",
+        "wrist_rod_L",
+        "elbow_crank_L",
+        "elbow_rod_L",
+        "wrist_crank_R",
+        "wrist_rod_R",
+        "elbow_crank_R",
+        "elbow_rod_R",
+        "ankle_output_L",
+        "ankle_roll_L",
+        "forefoot_L",
+        "forefoot_wishbone_L",
+        "heel_L",
+        "heel_wishbone_L",
+        "rod_L",
+        "ankle_output_R",
+        "ankle_roll_R",
+        "forefoot_R",
+        "forefoot_wishbone_R",
+        "heel_R",
+        "heel_wishbone_R",
+        "rod_R"
+      ],
+      "observation_count": 134,
+      "observations": {
+        "gravity_local": [
+          0,
+          3
+        ],
+        "gyro_local_rad_s": [
+          3,
+          6
+        ],
+        "joint_delta_rad": [
+          6,
+          34
+        ],
+        "joint_velocity_rad_s": [
+          34,
+          62
+        ],
+        "previous_target_delta_rad": [
+          62,
+          90
+        ],
+        "passive_delta_si": [
+          90,
+          112
+        ],
+        "passive_velocity_si": [
+          112,
+          134
+        ]
+      },
+      "contacts": [
+        "left_support_N",
+        "right_support_N",
+        "contacts",
+        "penetration_m",
+        "self_contacts",
+        "other_ground_contacts"
+      ],
+      "action_count": 26,
+      "clock_s": 0.02,
+      "physics_s": 0.001,
+      "substeps": 20,
+      "driver": {
+        "revision": "continuous_v1",
+        "controller": "ff + kp*(target_rad-q_rad) - kd*qvel_rad_s, per substep per motor",
+        "grip": "The last two command roles are independent hold references, not policy actions.",
+        "action": "[-1,1] maps piecewise about each neutral angle to its command low/high.",
+        "speed": "Continuous output until rated speed, linear to zero at no-load in either direction.",
+        "peak": "disabled; no qualified peak-duration or copper-temperature model",
+        "thermal": "constant nominal or 0.8 continuous torque scenario; no thermal dynamics",
+        "positive": "aux + sum(max(tau*omega,0)/eta) + sum(hold_loss_est*(tau/continuous)^2)",
+        "hold_loss_est": "continuous * rated_speed * (1/eta - 1), uncalibrated extra loss reserve",
+        "regen": "sum(max(-tau*omega,0)), no internal cancellation credit",
+        "scaling": "First shed only regenerative torque to respect the gross sink. Then apply a common discharge limit.",
+        "units": "rad, rad/s, joint-side Nm, W, J, s",
+        "inputs_are_assumptions": true
+      },
+      "command_ranges_rad": [
+        [
+          -0.19198621771937624,
+          0.19198621771937624
+        ],
+        [
+          -0.15707963267948966,
+          0.29670597283903605
+        ],
+        [
+          -0.3839724354387525,
+          0.17453292519943295
+        ],
+        [
+          -0.3141592653589793,
+          0.17453292519943295
+        ],
+        [
+          -0.47123889803846897,
+          1.3788101090755203
+        ],
+        [
+          -1.4835298641951802,
+          0.0
+        ],
+        [
+          -0.13962634015954636,
+          0.8726646259971648
+        ],
+        [
+          -0.9599310885968813,
+          1.4660765716752369
+        ],
+        [
+          -0.17453292519943295,
+          0.017453292519943295
+        ],
+        [
+          -0.03490658503988659,
+          0.6283185307179586
+        ],
+        [
+          -0.20943951023931956,
+          0.20943951023931956
+        ],
+        [
+          -0.29670597283903605,
+          0.29670597283903605
+        ],
+        [
+          -0.20943951023931956,
+          0.29670597283903605
+        ],
+        [
+          -0.15707963267948966,
+          0.15707963267948966
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.17453292519943295,
+          0.3839724354387525
+        ],
+        [
+          -0.17453292519943295,
+          0.3141592653589793
+        ],
+        [
+          -0.47123889803846897,
+          1.3788101090755203
+        ],
+        [
+          -1.4835298641951802,
+          0.0
+        ],
+        [
+          -0.13962634015954636,
+          0.8726646259971648
+        ],
+        [
+          -0.9599310885968813,
+          1.4660765716752369
+        ],
+        [
+          -0.17453292519943295,
+          0.017453292519943295
+        ],
+        [
+          -0.6283185307179586,
+          0.03490658503988659
+        ],
+        [
+          -0.20943951023931956,
+          0.20943951023931956
+        ],
+        [
+          -0.29670597283903605,
+          0.29670597283903605
+        ],
+        [
+          -0.20943951023931956,
+          0.29670597283903605
+        ],
+        [
+          -0.15707963267948966,
+          0.15707963267948966
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "default_center_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5270894341022875,
+        -0.767944870877505,
+        0.38048177693476387,
+        -0.03490658503988659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5270894341022875,
+        -0.767944870877505,
+        0.38048177693476387,
+        -0.03490658503988659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "caveat": "Ideal simulation measurements. Passive state is not a physical sensor claim. Contacts are diagnostics from the last solved substep, not end-pose measurements."
+    }
+  },
+  "heavy": {
+    "sha256": {
+      "contract.json": "42e91bc29ce430c0fbed8c012253cd854090353466a5a802e35d6ccf196a4424",
+      "mci.json": "8413692b5cdb0a4eba5c6fc492a613ee0f619a4dceb55c225d33473876325232",
+      "robot.xml": "7362bf244351710dabd134607ad1248c07143fd2caf795eba00b6649ecbb26b8"
+    },
+    "model_shape": [
+      57,
+      56,
+      30,
+      52
+    ],
+    "source_stage": "v101_native_component_model_screening_only",
+    "mass_kg": 485.30887468386925,
+    "cad_manifest_sha256": "83d3bd1a24bad69f2cc0a87e081d9ed53a99022a6d4b53fd7a5180c50dd35cb5",
+    "residuals": {
+      "max_mass_kg": 0.0,
+      "max_com_mm": 1.3642420526593924e-12,
+      "max_inertia_kgm2": 1.2789769243681803e-13,
+      "worst_axis": 5.551115123125783e-16,
+      "worst_anchor_mm": 1.413390777901936e-12
+    },
+    "abi": {
+      "version": "gorilla_v101_proprio_v1",
+      "frame": "X right, Y forward, Z up. SI. Base identity is CAD forward-leaning pose.",
+      "dtype": "float32",
+      "input_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "knee_pitch_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "knee_pitch_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R"
+      ],
+      "hold_order": [
+        "grip_L",
+        "grip_R"
+      ],
+      "joint_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "knee_pitch_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "grip_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "knee_pitch_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R",
+        "grip_R"
+      ],
+      "motor_order": [
+        "waist_yaw",
+        "waist_pitch",
+        "hip_yaw_L",
+        "hip_roll_L",
+        "hip_pitch_L",
+        "k_medial_L",
+        "k_lateral_L",
+        "ankle_pitch_L",
+        "shoulder_pitch_L",
+        "shoulder_roll_L",
+        "shoulder_yaw_L",
+        "elbow_pitch_L",
+        "forearm_roll_L",
+        "wrist_pitch_L",
+        "wrist_yaw_L",
+        "grip_L",
+        "hip_yaw_R",
+        "hip_roll_R",
+        "hip_pitch_R",
+        "k_medial_R",
+        "k_lateral_R",
+        "ankle_pitch_R",
+        "shoulder_pitch_R",
+        "shoulder_roll_R",
+        "shoulder_yaw_R",
+        "elbow_pitch_R",
+        "forearm_roll_R",
+        "wrist_pitch_R",
+        "wrist_yaw_R",
+        "grip_R"
+      ],
+      "passive_order": [
+        "wrist_crank_L",
+        "wrist_rod_L",
+        "elbow_crank_L",
+        "elbow_rod_L",
+        "wrist_crank_R",
+        "wrist_rod_R",
+        "elbow_crank_R",
+        "elbow_rod_R",
+        "ankle_output_L",
+        "ankle_roll_L",
+        "forefoot_L",
+        "forefoot_wishbone_L",
+        "heel_L",
+        "heel_wishbone_L",
+        "rod_L",
+        "ankle_output_R",
+        "ankle_roll_R",
+        "forefoot_R",
+        "forefoot_wishbone_R",
+        "heel_R",
+        "heel_wishbone_R",
+        "rod_R"
+      ],
+      "observation_count": 134,
+      "observations": {
+        "gravity_local": [
+          0,
+          3
+        ],
+        "gyro_local_rad_s": [
+          3,
+          6
+        ],
+        "joint_delta_rad": [
+          6,
+          34
+        ],
+        "joint_velocity_rad_s": [
+          34,
+          62
+        ],
+        "previous_target_delta_rad": [
+          62,
+          90
+        ],
+        "passive_delta_si": [
+          90,
+          112
+        ],
+        "passive_velocity_si": [
+          112,
+          134
+        ]
+      },
+      "contacts": [
+        "left_support_N",
+        "right_support_N",
+        "contacts",
+        "penetration_m",
+        "self_contacts",
+        "other_ground_contacts"
+      ],
+      "action_count": 26,
+      "clock_s": 0.02,
+      "physics_s": 0.001,
+      "substeps": 20,
+      "driver": {
+        "revision": "continuous_v1",
+        "controller": "ff + kp*(target_rad-q_rad) - kd*qvel_rad_s, per substep per motor",
+        "grip": "The last two command roles are independent hold references, not policy actions.",
+        "action": "[-1,1] maps piecewise about each neutral angle to its command low/high.",
+        "speed": "Continuous output until rated speed, linear to zero at no-load in either direction.",
+        "peak": "disabled; no qualified peak-duration or copper-temperature model",
+        "thermal": "constant nominal or 0.8 continuous torque scenario; no thermal dynamics",
+        "positive": "aux + sum(max(tau*omega,0)/eta) + sum(hold_loss_est*(tau/continuous)^2)",
+        "hold_loss_est": "continuous * rated_speed * (1/eta - 1), uncalibrated extra loss reserve",
+        "regen": "sum(max(-tau*omega,0)), no internal cancellation credit",
+        "scaling": "First shed only regenerative torque to respect the gross sink. Then apply a common discharge limit.",
+        "units": "rad, rad/s, joint-side Nm, W, J, s",
+        "inputs_are_assumptions": true
+      },
+      "command_ranges_rad": [
+        [
+          -0.19198621771937624,
+          0.19198621771937624
+        ],
+        [
+          -0.15707963267948966,
+          0.29670597283903605
+        ],
+        [
+          -0.3839724354387525,
+          0.17453292519943295
+        ],
+        [
+          -0.3141592653589793,
+          0.17453292519943295
+        ],
+        [
+          -0.47123889803846897,
+          1.3788101090755203
+        ],
+        [
+          -1.4835298641951802,
+          0.0
+        ],
+        [
+          -0.13962634015954636,
+          0.8726646259971648
+        ],
+        [
+          -0.9599310885968813,
+          1.4660765716752369
+        ],
+        [
+          -0.17453292519943295,
+          0.017453292519943295
+        ],
+        [
+          -0.03490658503988659,
+          0.6283185307179586
+        ],
+        [
+          -0.20943951023931956,
+          0.20943951023931956
+        ],
+        [
+          -0.29670597283903605,
+          0.29670597283903605
+        ],
+        [
+          -0.20943951023931956,
+          0.29670597283903605
+        ],
+        [
+          -0.15707963267948966,
+          0.15707963267948966
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.17453292519943295,
+          0.3839724354387525
+        ],
+        [
+          -0.17453292519943295,
+          0.3141592653589793
+        ],
+        [
+          -0.47123889803846897,
+          1.3788101090755203
+        ],
+        [
+          -1.4835298641951802,
+          0.0
+        ],
+        [
+          -0.13962634015954636,
+          0.8726646259971648
+        ],
+        [
+          -0.9599310885968813,
+          1.4660765716752369
+        ],
+        [
+          -0.17453292519943295,
+          0.017453292519943295
+        ],
+        [
+          -0.6283185307179586,
+          0.03490658503988659
+        ],
+        [
+          -0.20943951023931956,
+          0.20943951023931956
+        ],
+        [
+          -0.29670597283903605,
+          0.29670597283903605
+        ],
+        [
+          -0.20943951023931956,
+          0.29670597283903605
+        ],
+        [
+          -0.15707963267948966,
+          0.15707963267948966
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "default_center_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5270894341022875,
+        -0.767944870877505,
+        0.38048177693476387,
+        -0.03490658503988659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5270894341022875,
+        -0.767944870877505,
+        0.38048177693476387,
+        -0.03490658503988659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "caveat": "Ideal simulation measurements. Passive state is not a physical sensor claim. Contacts are diagnostics from the last solved substep, not end-pose measurements."
+    }
+  }
+}

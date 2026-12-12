@@ -1,4 +1,29 @@
-# Gorilla V0.2　/　V10 Frame
+# Gorilla V0.2
+
+## Gorilla V10.1 Amber
+
+[![Gorilla V10.1 Amber 的前侧、侧面和后侧](../../docs/releases/20261212/gorilla_amber.jpg)](images/v10_1_service/02_full_front.png)
+
+Gorilla 面向双手搬运。最新五指版换装黑色掌指和自研腕座，修复腰肩安装，前后格栅边框采用同一琥珀橙 **#FFAD14**。湿态名义质量为 453.666 kg。1,676 个装配件中，54 个掌指件为表面网格，机械 STEP 含其余 1,622 个实体。
+
+[**轻量 GLB · 83 MiB**](cad/exports/v10_1_service/gorilla_service_light.glb) · [完整 GLB](cad/exports/v10_1_service/gorilla_service.glb) · [Blender](cad/source/v10_1_service/gorilla_service.blend) · [机械 STEP](cad/exports/v10_1_service/gorilla_native.step) · [返回首页](../../README.md)
+
+[交付说明](design/v10_1/review_zh.md) · [装机质量台账](hardware/v10_1_service/report_zh.md) · [四组 MuJoCo 模型](models/full/gorilla_v10_1_service/README.md) · [CPU/GPU 复验](evidence/v10_1_service/service/sailab.json)
+
+当前证据覆盖固定手指与腕偏航下的无载双支撑。走跑、负载抓取、机加工和实机通电仍待验证。克隆仓库后可在浏览器打开 [整机交互评审](design/v10_1/hands.html) 和 [检修触屏示例](design/v10_1/console.html)。
+
+<a id="v10-1-c"></a>
+
+## V10.1 修订 C
+
+C 版保存早期联调时的 1,555 件装配、三档质量和独立的 30 路驱动模型。五指版使用 26 路驱动，各自配套的模型、初态与指令顺序须成组使用。
+
+[轻量 GLB](models/full/gorilla_v10_1/preview.glb) · [Blender](cad/source/v10_1/gorilla_v10_1.blend) · [STEP](cad/exports/v10_1/gorilla_v10_1.step) · [MuJoCo 模型](models/full/gorilla_v10_1/) · [速度试验反例](evidence/v10_1/run/review_zh.md) · [联调页面（本地打开）](design/v10_1/index.html)
+
+<a id="v10-frame"></a>
+
+<details>
+<summary><b>V10 Frame · 外观与机械布局基线</b></summary>
 
 [![正弓双足整机。左为前侧，右为后侧。](images/v10_frame/gorilla_frame_studio.jpg)](images/v10_frame/gorilla_frame_studio.jpg)
 
@@ -64,5 +89,7 @@ uv run --locked --extra cad python scripts/diagnostics/gorilla_v10_occt.py \
 <summary>早期外观对照</summary>
 
 [原始背部](images/v10_frame/10_back.png) · [原始整机](images/v10_frame/11_rear_full.png)。这两个旧场景用于比较分色，不参与本版零件计数。
+
+</details>
 
 </details>
